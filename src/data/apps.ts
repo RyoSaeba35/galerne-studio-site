@@ -169,7 +169,7 @@ export const apps: AppEntry[] = [
       fr: 'Une appli de budget tenue comme un livre de comptes. Hors ligne, sans pub, sans compte.',
     },
     // Uncomment when Tallika is public on Google Play (use the final application ID).
-    // playUrl: play('io.github.ryosaeba35.tallika'),
+    // playUrl: play('com.galernestudio.tallika'),
     hasPage: true,
   },
   {
