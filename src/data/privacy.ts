@@ -779,4 +779,185 @@ export const policies: Record<string, Policy> = {
       ],
     },
   },
+  tallika: {
+    updated: '2026-12-01',
+    sections: {
+      en: [
+        controller.en,
+        {
+          h: 'In short',
+          ul: [
+            'Tallika keeps your budget entirely on your phone. Your accounts, transactions and categories are never sent to us or to anyone else.',
+            'No account, no server of ours, no ads, no analytics, no tracking.',
+            'The app does not use the internet. It only opens other apps when you ask it to (share menu, browser, email, Google Play).',
+            'Uninstalling the app deletes everything it stored.',
+          ],
+        },
+        {
+          h: 'Your budget stays on your phone',
+          p: [
+            'The accounts, balances, transactions, payees, notes, categories and monthly budget you enter are stored in a database in the app’s private storage on your phone. Other apps cannot read it, and we never receive it.',
+            'Your settings (language, main currency, home screen, whether amounts are hidden) are also stored only on your phone.',
+          ],
+        },
+        {
+          h: 'Backups',
+          id: 'backups',
+          p: [
+            'A copy of your data leaves Tallika only when you ask for it. “Back up” creates a copy of the database and hands it to the app you choose in Android’s share menu (for example Google Drive, an email app or Files), under that app’s own privacy policy. The backup file is not encrypted, so keep it somewhere you trust.',
+            '“Restore a backup” reads only the file you pick in Android’s file picker, either a Tallika backup or a backup from another budget app, and replaces the data in Tallika with it. Tallika does not browse your other files.',
+          ],
+        },
+        {
+          h: 'Links to other apps',
+          p: [
+            'The Share, Leave a review, Privacy policy and Contact buttons open another app on your phone (the share menu, Google Play, your browser or your email app). Tallika sends nothing itself; what you then do in those apps is covered by their own privacy policies.',
+          ],
+        },
+        {
+          h: 'Permissions',
+          p: [
+            'Tallika asks for no special permission. It does not access your contacts, location, camera, microphone or the internet.',
+          ],
+        },
+        {
+          h: 'Feedback and support',
+          p: [
+            'If you write to contact@galernestudio.com, for example with the Contact button, we receive your email address and your message. We use them only to answer you.',
+          ],
+        },
+        {
+          h: 'Who processes your data',
+          p: ['We do not sell or share your data. Apart from you, only these parties can see anything:'],
+          ul: [
+            'Google (Google Play): installation and updates, under Google’s privacy policy.',
+            'Our email provider: messages you send to contact@galernestudio.com.',
+            'The app you choose to receive a backup, if you make one.',
+          ],
+        },
+        {
+          h: 'Transfers outside the EU',
+          p: [
+            'Google may process data related to installs and updates in the United States, under the European Commission’s standard contractual clauses and the EU-U.S. Data Privacy Framework.',
+          ],
+        },
+        {
+          h: 'Why we process your data (legal bases)',
+          ul: ['Answering your messages: steps you asked us to take, or our legitimate interest in supporting the app.'],
+        },
+        {
+          h: 'How long we keep it',
+          ul: [
+            'Budget data and settings: on your phone only, until you delete them or uninstall the app. We have no copy.',
+            'Support emails: up to 3 years after our last exchange.',
+          ],
+        },
+        {
+          h: 'Delete your data',
+          id: 'delete-data',
+          p: ['Tallika has no account, so there is nothing to close.'],
+          ul: [
+            'Delete a transaction by swiping it left, or an account from its edit screen.',
+            'Delete everything: uninstall Tallika, or go to Android Settings > Apps > Tallika > Storage > Clear data. It is deleted immediately and we keep no copy.',
+            'Backup files you shared or saved are outside the app: delete them where you put them (Drive, email, Files).',
+            'Support emails: ask us at contact@galernestudio.com and we will delete them.',
+          ],
+        },
+        {
+          h: 'Children',
+          p: ['Tallika is not directed at children under 13.'],
+        },
+        rights.en,
+        changes.en,
+      ],
+      fr: [
+        controller.fr,
+        {
+          h: 'En bref',
+          ul: [
+            'Tallika garde votre budget entièrement sur votre téléphone. Vos comptes, opérations et catégories ne sont jamais envoyés, ni à nous ni à personne.',
+            'Pas de compte, pas de serveur chez nous, pas de publicité, pas de statistiques d’usage, pas de pistage.',
+            'L’application n’utilise pas internet. Elle ouvre seulement d’autres applications quand vous le demandez (menu de partage, navigateur, e-mail, Google Play).',
+            'Désinstaller l’application supprime tout ce qu’elle a enregistré.',
+          ],
+        },
+        {
+          h: 'Votre budget reste sur votre téléphone',
+          p: [
+            'Les comptes, soldes, opérations, bénéficiaires, notes, catégories et le budget mensuel que vous saisissez sont enregistrés dans une base de données, dans le stockage privé de l’application sur votre téléphone. Les autres applications ne peuvent pas y accéder et nous ne les recevons jamais.',
+            'Vos réglages (langue, devise principale, écran d’accueil, montants masqués ou non) sont eux aussi enregistrés uniquement sur votre téléphone.',
+          ],
+        },
+        {
+          h: 'Sauvegardes',
+          id: 'backups',
+          p: [
+            'Une copie de vos données ne sort de Tallika que si vous le demandez. « Sauvegarder » crée une copie de la base de données et la transmet à l’application que vous choisissez dans le menu de partage d’Android (par exemple Google Drive, une application d’e-mail ou Fichiers), selon sa propre politique de confidentialité. Le fichier de sauvegarde n’est pas chiffré : conservez-le dans un endroit de confiance.',
+            '« Restaurer une sauvegarde » lit uniquement le fichier choisi dans le sélecteur de fichiers d’Android, une sauvegarde Tallika ou celle d’une autre application de budget, et remplace par son contenu les données de Tallika. Tallika ne parcourt pas vos autres fichiers.',
+          ],
+        },
+        {
+          h: 'Liens vers d’autres applications',
+          p: [
+            'Les boutons Partager, Laisser un avis, Politique de confidentialité et Contact ouvrent une autre application de votre téléphone (menu de partage, Google Play, navigateur ou application d’e-mail). Tallika n’envoie rien elle-même ; ce que vous faites ensuite dans ces applications relève de leur propre politique de confidentialité.',
+          ],
+        },
+        {
+          h: 'Autorisations',
+          p: [
+            'Tallika ne demande aucune autorisation particulière. Elle n’accède ni à vos contacts, ni à votre position, ni à l’appareil photo, ni au micro, ni à internet.',
+          ],
+        },
+        {
+          h: 'Retours et assistance',
+          p: [
+            'Si vous écrivez à contact@galernestudio.com, par exemple avec le bouton Contact, nous recevons votre adresse e-mail et votre message. Nous les utilisons uniquement pour vous répondre.',
+          ],
+        },
+        {
+          h: 'Qui traite vos données',
+          p: ['Nous ne vendons ni ne partageons vos données. En dehors de vous, seuls ces acteurs peuvent voir quelque chose :'],
+          ul: [
+            'Google (Google Play) : installation et mises à jour, selon la politique de confidentialité de Google.',
+            'Notre fournisseur d’e-mail : les messages que vous envoyez à contact@galernestudio.com.',
+            'L’application que vous choisissez pour recevoir une sauvegarde, si vous en faites une.',
+          ],
+        },
+        {
+          h: 'Transferts hors de l’UE',
+          p: [
+            'Google peut traiter aux États-Unis des données liées aux installations et aux mises à jour, sur la base des clauses contractuelles types de la Commission européenne et du cadre de protection des données UE-États-Unis (Data Privacy Framework).',
+          ],
+        },
+        {
+          h: 'Pourquoi nous traitons vos données (bases légales)',
+          ul: ['Réponse à vos messages : mesures prises à votre demande, ou notre intérêt légitime à assurer l’assistance de l’application.'],
+        },
+        {
+          h: 'Durées de conservation',
+          ul: [
+            'Données de budget et réglages : uniquement sur votre téléphone, jusqu’à ce que vous les supprimiez ou désinstalliez l’application. Nous n’en avons aucune copie.',
+            'E-mails d’assistance : jusqu’à 3 ans après notre dernier échange.',
+          ],
+        },
+        {
+          h: 'Supprimer vos données',
+          id: 'delete-data',
+          p: ['Tallika n’a pas de compte, il n’y a donc rien à clôturer.'],
+          ul: [
+            'Supprimez une opération en la faisant glisser vers la gauche, ou un compte depuis son écran de modification.',
+            'Tout supprimer : désinstallez Tallika, ou allez dans Paramètres Android > Applications > Tallika > Stockage > Effacer les données. Tout est supprimé immédiatement et nous n’en gardons aucune copie.',
+            'Les fichiers de sauvegarde partagés ou enregistrés sont hors de l’application : supprimez-les là où vous les avez mis (Drive, e-mail, Fichiers).',
+            'E-mails d’assistance : demandez-le-nous à contact@galernestudio.com et nous les supprimerons.',
+          ],
+        },
+        {
+          h: 'Enfants',
+          p: ['Tallika ne s’adresse pas aux enfants de moins de 13 ans.'],
+        },
+        rights.fr,
+        changes.fr,
+      ],
+    },
+  },
 };

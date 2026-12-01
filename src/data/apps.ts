@@ -157,6 +157,22 @@ export const apps: AppEntry[] = [
     hasPage: true,
   },
   {
+    slug: 'tallika',
+    name: 'Tallika',
+    initial: 'T',
+    bg: '#D9472F',
+    fg: '#FFF6EA',
+    kinds: ['android'],
+    platform: { en: 'Android', fr: 'Android' },
+    desc: {
+      en: 'A budget app kept like an account book. Offline, no ads, no account.',
+      fr: 'Une appli de budget tenue comme un livre de comptes. Hors ligne, sans pub, sans compte.',
+    },
+    // Uncomment when Tallika is public on Google Play (use the final application ID).
+    // playUrl: play('io.github.ryosaeba35.tallika'),
+    hasPage: true,
+  },
+  {
     slug: 'gardien',
     name: 'Gardien',
     initial: 'G',
@@ -218,6 +234,60 @@ export interface AppPageData {
 }
 
 export const appPages: Record<string, AppPageData> = {
+  tallika: {
+    tagline: {
+      en: 'Keep count of every cent. Tallika is a budget app kept like an account book: note an expense in two taps, see where your money goes, and keep everything on your phone.',
+      fr: 'Comptez chaque centime. Tallika est une appli de budget tenue comme un livre de comptes : notez une dépense en deux gestes, voyez où va votre argent, et gardez tout sur votre téléphone.',
+    },
+    meta: { en: 'Free · No ads · Android · 14 languages', fr: 'Gratuit · Sans pub · Android · 14 langues' },
+    iconBg: '#D9472F',
+    iconFg: '#FFF6EA',
+    category: 'FinanceApplication',
+    languages: ['en', 'fr', 'de', 'es', 'it', 'pt-PT', 'pt-BR', 'nl', 'pl', 'el', 'ja', 'ko', 'zh-Hans', 'zh-Hant'],
+    screenshots: [],
+    supportHint: {
+      en: 'A bug, a backup that won’t restore, or a feature you miss? Write to us.',
+      fr: 'Un bug, une sauvegarde qui ne se restaure pas, ou une fonction qui vous manque ? Écrivez-nous.',
+    },
+    privacyBlurb: {
+      en: 'Tallika works offline. No account, no ads, no tracking: your accounts and transactions never leave your phone unless you share a backup yourself. Read exactly what Tallika does with your data.',
+      fr: 'Tallika fonctionne hors ligne. Pas de compte, pas de publicité, pas de pistage : vos comptes et vos opérations ne quittent jamais votre téléphone, sauf si vous partagez vous-même une sauvegarde. Découvrez précisément ce que Tallika fait de vos données.',
+    },
+    features: [
+      {
+        icon: 'calc',
+        title: { en: 'Note it in two taps', fr: 'Notez en deux gestes' },
+        body: {
+          en: 'Type the amount on the keypad, tap one of your usual categories, done. Transfers, payees and notes when you need them.',
+          fr: 'Tapez le montant sur le pavé, touchez une de vos catégories habituelles, c’est noté. Virements, bénéficiaires et notes quand vous en avez besoin.',
+        },
+      },
+      {
+        icon: 'book',
+        title: { en: 'An account book, not a spreadsheet', fr: 'Un livre de comptes, pas un tableur' },
+        body: {
+          en: 'Your month at a glance with a monthly budget, a summary month by month, and categories compared with the previous period.',
+          fr: 'Votre mois d’un coup d’œil avec un budget mensuel, un résumé mois par mois, et des catégories comparées à la période précédente.',
+        },
+      },
+      {
+        icon: 'lock',
+        title: { en: 'Offline and private', fr: 'Hors ligne et privé' },
+        body: {
+          en: 'No account, no ads, no tracking. Back up to Drive, email or Files with one tap, and restore on any phone.',
+          fr: 'Pas de compte, pas de publicité, pas de pistage. Sauvegardez vers Drive, par e-mail ou dans Fichiers en un geste, et restaurez sur n’importe quel téléphone.',
+        },
+      },
+      {
+        icon: 'globe',
+        title: { en: 'Every currency, 14 languages', fr: 'Toutes les devises, 14 langues' },
+        body: {
+          en: 'One account per bank, card or wallet, each in its own currency, with totals in your main one.',
+          fr: 'Un compte par banque, carte ou portefeuille, chacun dans sa devise, avec des totaux dans votre devise principale.',
+        },
+      },
+    ],
+  },
   souffle: {
     tagline: {
       en: 'Speak in any app, Souffle writes it for you. Clean, punctuated, ready-to-send text in WhatsApp, Gmail, ChatGPT and everywhere else, with the keyboard you already use.',

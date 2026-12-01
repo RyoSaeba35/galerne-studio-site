@@ -72,6 +72,14 @@ form. Emails are written to `.wrangler/tmp/email/` instead of being sent.
 - Keep the limits in `src/data/terms-souffle.ts` in sync with the server's environment variables.
 - When Souffle is public on Google Play, uncomment `playUrl` in `src/data/apps.ts`.
 
+## Tallika
+
+- Play Console > App content > Privacy policy: `https://galernestudio.com/privacy/tallika`
+- Data deletion info (Data safety form): `https://galernestudio.com/privacy/tallika#delete-data`
+- Terms of service: `https://galernestudio.com/terms/tallika`
+- Data safety: no data collected, no data shared (everything stays on the device).
+- When Tallika is public on Google Play, uncomment `playUrl` in `src/data/apps.ts` with the final application ID.
+
 ## Adding an app
 
 Add an entry in `src/data/apps.ts` (home page counters update automatically). To give it a page on this site, set `hasPage: true`, add an
