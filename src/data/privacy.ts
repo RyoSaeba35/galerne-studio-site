@@ -569,7 +569,7 @@ export const policies: Record<string, Policy> = {
     },
   },
   plume: {
-    updated: '2026-11-24',
+    updated: '2026-12-04',
     sections: {
       en: [
         controller.en,
@@ -610,7 +610,7 @@ export const policies: Record<string, Policy> = {
         {
           h: 'Speech model downloads',
           p: [
-            'The speech recognition models are downloaded once, when you choose them, from Hugging Face (huggingface.co) and GitHub (github.com). As with any download, these services see your IP address and technical details sent by the phone (user agent). The app sends them nothing else: no recording, no transcript, no identifier.',
+            'The speech recognition models, and the speaker labelling models, are downloaded once, when you choose them, from Hugging Face (huggingface.co) and GitHub (github.com). As with any download, these services see your IP address and technical details sent by the phone (user agent). The app sends them nothing else: no recording, no transcript, no identifier.',
           ],
         },
         {
@@ -713,7 +713,7 @@ export const policies: Record<string, Policy> = {
         {
           h: 'Téléchargement des modèles',
           p: [
-            'Les modèles de reconnaissance vocale sont téléchargés une seule fois, quand vous les choisissez, depuis Hugging Face (huggingface.co) et GitHub (github.com). Comme pour tout téléchargement, ces services voient votre adresse IP et les informations techniques envoyées par le téléphone (user agent). L’application ne leur envoie rien d’autre : aucun enregistrement, aucune transcription, aucun identifiant.',
+            'Les modèles de reconnaissance vocale, ainsi que ceux d’identification des interlocuteurs, sont téléchargés une seule fois, quand vous les choisissez, depuis Hugging Face (huggingface.co) et GitHub (github.com). Comme pour tout téléchargement, ces services voient votre adresse IP et les informations techniques envoyées par le téléphone (user agent). L’application ne leur envoie rien d’autre : aucun enregistrement, aucune transcription, aucun identifiant.',
           ],
         },
         {

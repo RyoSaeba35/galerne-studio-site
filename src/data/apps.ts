@@ -390,6 +390,14 @@ export const appPages: Record<string, AppPageData> = {
           fr: 'Des horodatages à toucher pour réécouter, des corrections rapides, la recherche, et l’export en TXT, sous-titres SRT et VTT ou Word.',
         },
       },
+      {
+        icon: 'sparkle',
+        title: { en: 'Who said what', fr: 'Qui a dit quoi' },
+        body: {
+          en: 'With Pro, Plume tells the speakers apart in meetings and interviews. Rename them once, and the names follow into every export. Still 100% on your phone.',
+          fr: 'Avec Pro, Plume distingue les interlocuteurs dans vos réunions et interviews. Renommez-les une fois, les noms suivent dans tous les exports. Toujours 100 % sur votre téléphone.',
+        },
+      },
     ],
   },
   fidele: {
