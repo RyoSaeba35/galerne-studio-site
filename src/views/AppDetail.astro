@@ -48,8 +48,8 @@ const jsonLd = [
         <h1>{app.name}</h1>
         <p class="lead">{page.tagline[lang]}</p>
         <div class="actions" style="align-items:center;gap:16px 20px">
-          {app.playUrl && <StoreBadge store="play" href={app.playUrl} lang={lang} size="md" />}
-          {app.appStoreUrl && <StoreBadge store="apple" href={app.appStoreUrl} lang={lang} size="md" />}
+          {app.playUrl && <StoreBadge store="play" href={app.playUrl} lang={lang} />}
+          {app.appStoreUrl && <StoreBadge store="apple" href={app.appStoreUrl} lang={lang} />}
           <span class="app-meta">{page.meta[lang]}</span>
         </div>
       </div>
