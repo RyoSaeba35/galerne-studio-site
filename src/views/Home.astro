@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
+import StoreBadge from '../components/StoreBadge.astro';
 import Wind from '../components/Wind.astro';
 import Compass from '../components/Compass.astro';
 import { apps, counts, featured, type Lang } from '../data/apps';
@@ -94,17 +95,21 @@ const jsonLd = [
           <div>
             <h3><a href={appHref(a)}>{a.name}</a></h3>
             <span class="platform">{a.platform[lang]}</span>
+            {(a.hasPage || (a.website && (a.playUrl || a.appStoreUrl || a.msStoreUrl))) && (
+              <span class="entry-more">
+                {a.hasPage && (
+                  <a class="link" href={localePath(lang, `/apps/${a.slug}`)} aria-label={`${s.apps.details}: ${a.name}`}>{s.apps.details}</a>
+                )}
+                {a.website && (a.playUrl || a.appStoreUrl || a.msStoreUrl) && (
+                  <a class="link" href={a.website[lang]} aria-label={s.apps.opensIn(a.name)}>{s.apps.website}</a>
+                )}
+              </span>
+            )}
           </div>
           <p>{a.desc[lang]}</p>
           <div class="entry-links">
-            {a.hasPage && (
-              <a class="link" href={localePath(lang, `/apps/${a.slug}`)} aria-label={`${s.apps.details}: ${a.name}`}>{s.apps.details}</a>
-            )}
-            {a.website && (a.playUrl || a.appStoreUrl || a.msStoreUrl) && (
-              <a class="link" href={a.website[lang]} aria-label={s.apps.opensIn(a.name)}>{s.apps.website}</a>
-            )}
-            {a.playUrl && <a class="btn btn-strong btn-sm" href={a.playUrl}><Icon name="play" size={14} />{s.apps.play}</a>}
-            {a.appStoreUrl && <a class="btn btn-strong btn-sm" href={a.appStoreUrl}><Icon name="apple" size={14} />{s.apps.appStore}</a>}
+            {a.playUrl && <StoreBadge store="play" href={a.playUrl} lang={lang} />}
+            {a.appStoreUrl && <StoreBadge store="apple" href={a.appStoreUrl} lang={lang} />}
             {a.msStoreUrl && <a class="btn btn-strong btn-sm" href={a.msStoreUrl}>{s.apps.msStore}</a>}
             {a.website && !a.playUrl && !a.appStoreUrl && !a.msStoreUrl && (
               <a class="btn btn-strong btn-sm" href={a.website[lang]}>{s.apps.website}</a>

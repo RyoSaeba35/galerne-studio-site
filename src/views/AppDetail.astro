@@ -2,6 +2,7 @@
 import { termsApps } from '../data/terms';
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
+import StoreBadge from '../components/StoreBadge.astro';
 import { apps, appPages, type Lang } from '../data/apps';
 import { t, site, localePath } from '../i18n';
 
@@ -47,8 +48,8 @@ const jsonLd = [
         <h1>{app.name}</h1>
         <p class="lead">{page.tagline[lang]}</p>
         <div class="actions" style="align-items:center;gap:16px 20px">
-          {app.playUrl && <a class="btn btn-store" href={app.playUrl}><Icon name="play" size={16} />{s.appPage.getPlay}</a>}
-          {app.appStoreUrl && <a class="btn btn-store" href={app.appStoreUrl}><Icon name="apple" size={16} />{s.appPage.getAppStore}</a>}
+          {app.playUrl && <StoreBadge store="play" href={app.playUrl} lang={lang} size="md" />}
+          {app.appStoreUrl && <StoreBadge store="apple" href={app.appStoreUrl} lang={lang} size="md" />}
           <span class="app-meta">{page.meta[lang]}</span>
         </div>
       </div>

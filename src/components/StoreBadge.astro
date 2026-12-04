@@ -1,0 +1,27 @@
+---
+/**
+ * Official store badge. Drop the official artwork in /public/badges/:
+ *   google-play-<lang>.svg (or .png)   app-store-<lang>.svg (or .png)
+ * Missing language falls back to -en, missing file falls back to a text badge.
+ */
+import fs from 'node:fs';
+import path from 'node:path';
+
+interface Props { store: 'play' | 'apple'; href: string; lang: string; size?: 'sm' | 'md' }
+const { store, href, lang, size = 'sm' } = Astro.props;
+const base = store === 'play' ? 'google-play' : 'app-store';
+const dir = path.join(process.cwd(), 'public', 'badges');
+const pick = [lang, 'en'].flatMap((l) => ['svg', 'png'].map((ext) => `${base}-${l}.${ext}`)).find((f) => fs.existsSync(path.join(dir, f)));
+
+const TEXT: Record<string, Record<'play' | 'apple', [string, string]>> = {
+  en: { play: ['GET IT ON', 'Google Play'], apple: ['Download on the', 'App Store'] },
+  fr: { play: ['DISPONIBLE SUR', 'Google Play'], apple: ['Télécharger dans l’', 'App Store'] },
+};
+const [small, big] = (TEXT[lang] ?? TEXT.en)[store];
+const label = `${small} ${big}`.replace('’ ', '’');
+---
+<a class:list={['store-badge', `store-badge-${size}`]} href={href} rel="noopener" aria-label={label}>
+  {pick
+    ? <img src={`/badges/${pick}`} alt={label} loading="lazy" />
+    : <span class="store-badge-text"><small>{small}</small><strong>{big}</strong></span>}
+</a>
