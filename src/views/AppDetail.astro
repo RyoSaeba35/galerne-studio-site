@@ -20,7 +20,7 @@ const jsonLd = [
     url,
     applicationCategory: page.category,
     image: `https://galernestudio.com/icons/${slug}-640.webp`,
-    operatingSystem: 'Android',
+    operatingSystem: app.kinds.filter((k) => k !== 'web').map((k) => ({ android: 'Android', ios: 'iOS', windows: 'Windows' })[k]).join(', '),
     inLanguage: page.languages,
     ...(app.playUrl && { downloadUrl: app.playUrl, installUrl: app.playUrl }),
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
@@ -48,6 +48,7 @@ const jsonLd = [
         <p class="lead">{page.tagline[lang]}</p>
         <div class="actions" style="align-items:center;gap:16px 20px">
           {app.playUrl && <a class="btn btn-store" href={app.playUrl}><Icon name="play" size={16} />{s.appPage.getPlay}</a>}
+          {app.appStoreUrl && <a class="btn btn-store" href={app.appStoreUrl}><Icon name="apple" size={16} />{s.appPage.getAppStore}</a>}
           <span class="app-meta">{page.meta[lang]}</span>
         </div>
       </div>

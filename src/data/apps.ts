@@ -1,5 +1,5 @@
 export type Lang = 'en' | 'fr';
-export type Kind = 'android' | 'windows' | 'web';
+export type Kind = 'android' | 'ios' | 'windows' | 'web';
 
 export interface AppEntry {
   slug: string;
@@ -11,6 +11,7 @@ export interface AppEntry {
   platform: Record<Lang, string>;
   desc: Record<Lang, string>;
   playUrl?: string;
+  appStoreUrl?: string;
   msStoreUrl?: string; // fill in when you have the Microsoft Store link
   website?: Record<Lang, string>;
   /** true = has its own page on galernestudio.com */
@@ -20,6 +21,7 @@ export interface AppEntry {
 }
 
 const play = (id: string) => `https://play.google.com/store/apps/details?id=${id}`;
+const appStore = (id: string) => `https://apps.apple.com/app/id${id}`;
 const same = (url: string) => ({ en: url, fr: url });
 
 export const apps: AppEntry[] = [
@@ -44,13 +46,14 @@ export const apps: AppEntry[] = [
     initial: 'S',
     bg: '#1F6B5A',
     fg: '#FFFFFF',
-    kinds: ['android'],
-    platform: { en: 'Android', fr: 'Android' },
+    kinds: ['android', 'ios'],
+    platform: { en: 'Android · iOS', fr: 'Android · iOS' },
     desc: {
       en: 'Offline conversation translator. Talk face to face, each in your own language.',
       fr: 'Traducteur de conversation hors ligne. Parlez face à face, chacun dans sa langue.',
     },
     playUrl: play('com.galernestudio.sideby'),
+    appStoreUrl: appStore('6841928588'),
     website: same('https://www.sidebytranslator.com'),
   },
   {
@@ -211,6 +214,7 @@ const software = apps.filter((a) => !a.content);
 export const counts = {
   total: software.length,
   android: apps.filter((a) => a.kinds.includes('android')).length,
+  ios: apps.filter((a) => a.kinds.includes('ios')).length,
   windows: apps.filter((a) => a.kinds.includes('windows')).length,
 };
 

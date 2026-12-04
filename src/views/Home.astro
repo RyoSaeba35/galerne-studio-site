@@ -31,7 +31,7 @@ const jsonLd = [
       '@type': a.content ? 'WebSite' : 'SoftwareApplication',
       name: a.name,
       url: a.hasPage ? new URL(localePath(lang, `/apps/${a.slug}`), Astro.site).href : a.website?.[lang] ?? a.playUrl,
-      operatingSystem: a.content ? undefined : a.kinds.map((k) => (k === 'android' ? 'Android' : 'Windows')).join(', '),
+      operatingSystem: a.content ? undefined : a.kinds.filter((k) => k !== 'web').map((k) => ({ android: 'Android', ios: 'iOS', windows: 'Windows' })[k]).join(', ') || undefined,
       image: `https://galernestudio.com/icons/${a.slug}.webp`,
     })),
   },
@@ -76,11 +76,12 @@ const jsonLd = [
     <div class="section-head">
       <div>
         <h2 class="h2">{s.apps.title}</h2>
-        <p class="muted">{s.apps.sub(counts.total, counts.android, counts.windows)}</p>
+        <p class="muted">{s.apps.sub(counts.total, counts.android, counts.ios, counts.windows)}</p>
       </div>
       <div class="filters" role="group" aria-label={s.apps.filterLabel}>
         <button type="button" class="filter" data-filter="all" aria-pressed="true">{s.apps.filters.all}</button>
         <button type="button" class="filter" data-filter="android" aria-pressed="false">{s.apps.filters.android}</button>
+        <button type="button" class="filter" data-filter="ios" aria-pressed="false">{s.apps.filters.ios}</button>
         <button type="button" class="filter" data-filter="windows" aria-pressed="false">{s.apps.filters.windows}</button>
         <button type="button" class="filter" data-filter="web" aria-pressed="false">{s.apps.filters.web}</button>
       </div>
@@ -99,12 +100,13 @@ const jsonLd = [
             {a.hasPage && (
               <a class="link" href={localePath(lang, `/apps/${a.slug}`)} aria-label={`${s.apps.details}: ${a.name}`}>{s.apps.details}</a>
             )}
-            {a.website && (a.playUrl || a.msStoreUrl) && (
+            {a.website && (a.playUrl || a.appStoreUrl || a.msStoreUrl) && (
               <a class="link" href={a.website[lang]} aria-label={s.apps.opensIn(a.name)}>{s.apps.website}</a>
             )}
             {a.playUrl && <a class="btn btn-strong btn-sm" href={a.playUrl}><Icon name="play" size={14} />{s.apps.play}</a>}
+            {a.appStoreUrl && <a class="btn btn-strong btn-sm" href={a.appStoreUrl}><Icon name="apple" size={14} />{s.apps.appStore}</a>}
             {a.msStoreUrl && <a class="btn btn-strong btn-sm" href={a.msStoreUrl}>{s.apps.msStore}</a>}
-            {a.website && !a.playUrl && !a.msStoreUrl && (
+            {a.website && !a.playUrl && !a.appStoreUrl && !a.msStoreUrl && (
               <a class="btn btn-strong btn-sm" href={a.website[lang]}>{s.apps.website}</a>
             )}
           </div>
