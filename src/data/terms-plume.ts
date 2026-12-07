@@ -15,7 +15,7 @@ export const plumeLimits = {
   yearlyFr: '19,99 €',
   lifetime: '€39',
   lifetimeFr: '39 €',
-  trialDays: 3,
+  trialDays: 7,
 };
 
 const l = plumeLimits;
@@ -62,7 +62,7 @@ export function plumeTerms(lang: Lang): Section[] {
       {
         h: 'Plume Pro',
         p: [
-          'Plume Pro débloque tous les modèles, la transcription sans limite de durée, les exports SRT, VTT et DOCX, l’import de plusieurs fichiers à la fois, et l’identification des interlocuteurs (qui a dit quoi). Plume Pro est proposée de trois façons :',
+          'Plume Pro débloque tous les modèles, la transcription sans limite de durée, les exports SRT, VTT et DOCX, l’import de plusieurs fichiers à la fois, l’identification des intervenants (qui a dit quoi) et les vidéos avec sous-titres incrustés. Plume Pro est proposée de trois façons :',
         ],
         ul: [
           `un abonnement mensuel, ${l.monthlyFr} par mois ;`,
@@ -196,7 +196,7 @@ export function plumeTerms(lang: Lang): Section[] {
     {
       h: 'Plume Pro',
       p: [
-        'Plume Pro unlocks all models, transcription with no length limit, SRT, VTT and DOCX export, importing several files at once, and speaker labels (who said what). Plume Pro is offered in three ways:',
+        'Plume Pro unlocks all models, transcription with no length limit, SRT, VTT and DOCX export, importing several files at once, speaker labels (who said what) and videos with burned-in subtitles. Plume Pro is offered in three ways:',
       ],
       ul: [
         `a monthly subscription, ${l.monthly} per month;`,

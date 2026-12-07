@@ -569,7 +569,7 @@ export const policies: Record<string, Policy> = {
     },
   },
   plume: {
-    updated: '2026-12-04',
+    updated: '2026-12-07',
     sections: {
       en: [
         controller.en,
@@ -587,6 +587,7 @@ export const policies: Record<string, Policy> = {
           p: [
             'When you record or import an audio or video file, Plume converts it into an audio file in the app’s private storage on your phone and transcribes it there, with a speech recognition model that runs on the device. The audio file, the transcript, its title and any edits you make are stored only in that private storage. Other apps cannot read it, and we never receive it.',
             'When you import a file, Plume reads only the file you picked in Android’s file picker or shared to the app. It does not browse your other files.',
+            'When you import a video, Plume keeps a link to it (not a copy) so it can play it next to the transcript and add subtitles to it. The video stays where it is on your phone and is never sent anywhere.',
             'Your settings (app language, theme, chosen model, spoken language) are also stored only on your phone.',
           ],
         },
@@ -596,6 +597,7 @@ export const policies: Record<string, Policy> = {
           ul: [
             'Export or share: the transcript file (TXT, SRT, VTT or DOCX) is handed to the app you choose in Android’s share menu, under that app’s own privacy policy.',
             'Save recording: the audio file is copied to your phone’s Downloads folder.',
+            'Video with subtitles: the new video is made on your phone, then saved to your Movies/Plume folder or handed to the app you choose.',
             'Copy text: the transcript is placed on your phone’s clipboard.',
           ],
         },
@@ -690,6 +692,7 @@ export const policies: Record<string, Policy> = {
           p: [
             'Quand vous enregistrez ou importez un fichier audio ou vidéo, Plume le convertit en fichier audio dans le stockage privé de l’application, sur votre téléphone, et le transcrit sur place avec un modèle de reconnaissance vocale qui fonctionne sur l’appareil. Le fichier audio, la transcription, son titre et vos modifications sont enregistrés uniquement dans ce stockage privé. Les autres applications ne peuvent pas y accéder et nous ne les recevons jamais.',
             'Quand vous importez un fichier, Plume lit uniquement le fichier choisi dans le sélecteur de fichiers d’Android ou partagé vers l’application. Elle ne parcourt pas vos autres fichiers.',
+            'Quand vous importez une vidéo, Plume garde un lien vers elle (pas une copie) pour la lire à côté de la transcription et y ajouter des sous-titres. La vidéo reste où elle est sur votre téléphone et n’est jamais envoyée.',
             'Vos réglages (langue de l’application, thème, modèle choisi, langue parlée) sont eux aussi enregistrés uniquement sur votre téléphone.',
           ],
         },
@@ -699,6 +702,7 @@ export const policies: Record<string, Policy> = {
           ul: [
             'Exporter ou partager : le fichier de transcription (TXT, SRT, VTT ou DOCX) est transmis à l’application que vous choisissez dans le menu de partage d’Android, selon sa propre politique de confidentialité.',
             'Sauvegarder l’enregistrement : le fichier audio est copié dans le dossier Téléchargements de votre téléphone.',
+            'Vidéo sous-titrée : la nouvelle vidéo est créée sur votre téléphone, puis enregistrée dans votre dossier Movies/Plume ou transmise à l’application que vous choisissez.',
             'Copier le texte : la transcription est placée dans le presse-papiers de votre téléphone.',
           ],
         },
@@ -713,7 +717,7 @@ export const policies: Record<string, Policy> = {
         {
           h: 'Téléchargement des modèles',
           p: [
-            'Les modèles de reconnaissance vocale, ainsi que ceux d’identification des interlocuteurs, sont téléchargés une seule fois, quand vous les choisissez, depuis Hugging Face (huggingface.co) et GitHub (github.com). Comme pour tout téléchargement, ces services voient votre adresse IP et les informations techniques envoyées par le téléphone (user agent). L’application ne leur envoie rien d’autre : aucun enregistrement, aucune transcription, aucun identifiant.',
+            'Les modèles de reconnaissance vocale, ainsi que ceux d’identification des intervenants, sont téléchargés une seule fois, quand vous les choisissez, depuis Hugging Face (huggingface.co) et GitHub (github.com). Comme pour tout téléchargement, ces services voient votre adresse IP et les informations techniques envoyées par le téléphone (user agent). L’application ne leur envoie rien d’autre : aucun enregistrement, aucune transcription, aucun identifiant.',
           ],
         },
         {

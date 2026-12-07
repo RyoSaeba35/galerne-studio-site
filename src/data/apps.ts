@@ -221,7 +221,7 @@ export const counts = {
 export interface AppPageData {
   tagline: Record<Lang, string>;
   meta: Record<Lang, string>;
-  features: { icon: 'scan' | 'cards' | 'lock' | 'book' | 'hint' | 'trophy' | 'calc' | 'globe' | 'mic' | 'sparkle'; title: Record<Lang, string>; body: Record<Lang, string> }[];
+  features: { icon: 'scan' | 'cards' | 'lock' | 'book' | 'hint' | 'trophy' | 'calc' | 'globe' | 'mic' | 'sparkle' | 'play' | 'clock'; title: Record<Lang, string>; body: Record<Lang, string> }[];
   supportHint: Record<Lang, string>;
   /** Optional text for the privacy card (defaults to the ads-and-consent one) */
   privacyBlurb?: Record<Lang, string>;
@@ -395,7 +395,23 @@ export const appPages: Record<string, AppPageData> = {
         title: { en: 'Who said what', fr: 'Qui a dit quoi' },
         body: {
           en: 'With Pro, Plume tells the speakers apart in meetings and interviews. Rename them once, and the names follow into every export. Still 100% on your phone.',
-          fr: 'Avec Pro, Plume distingue les interlocuteurs dans vos réunions et interviews. Renommez-les une fois, les noms suivent dans tous les exports. Toujours 100 % sur votre téléphone.',
+          fr: 'Avec Pro, Plume distingue les intervenants dans vos réunions et interviews. Renommez-les une fois, les noms suivent dans tous les exports. Toujours 100 % sur votre téléphone.',
+        },
+      },
+      {
+        icon: 'play',
+        title: { en: 'Subtitles in your video', fr: 'Des sous-titres dans votre vidéo' },
+        body: {
+          en: 'With Pro, export your video with the subtitles burned in, in 1080p or 720p, ready for TikTok, Reels or YouTube. Preview them first, made on your phone, never uploaded.',
+          fr: 'Avec Pro, exportez votre vidéo avec les sous-titres incrustés, en 1080p ou 720p, prête pour TikTok, Reels ou YouTube. Aperçu avant export, créée sur votre téléphone, jamais envoyée.',
+        },
+      },
+      {
+        icon: 'clock',
+        title: { en: 'Live as you speak', fr: 'En direct pendant que vous parlez' },
+        body: {
+          en: 'While you record, each sentence appears as you finish it. Stop, and the transcript is ready. Bookmark key moments and find any word with search.',
+          fr: 'Pendant l’enregistrement, chaque phrase s’affiche dès que vous la terminez. Arrêtez, la transcription est prête. Marquez les moments clés et retrouvez n’importe quel mot.',
         },
       },
     ],
