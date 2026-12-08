@@ -4,8 +4,9 @@ import { publisher as p } from './publisher';
 
 /**
  * Terms of use for Plume (Kikitori in ja/ko/zh): offline transcription, a free tier with a
- * per-file limit, and Plume Pro sold through Google Play (monthly, yearly with free trial,
- * or lifetime). Keep the numbers in sync with the app (freeLimitMinutes) and the Play Console.
+ * per-file limit, and Plume Pro sold through Google Play and the App Store (monthly, yearly
+ * with free trial, or lifetime). Keep the numbers in sync with the app (freeLimitMinutes),
+ * the Play Console and App Store Connect.
  */
 export const plumeLimits = {
   freeMinutes: 15,
@@ -33,15 +34,15 @@ export function plumeTerms(lang: Lang): Section[] {
       {
         h: 'Objet et acceptation',
         p: [
-          'Les présentes conditions encadrent l’utilisation de l’application Plume, distribuée sur Google Play, et de Plume Pro. En installant ou en utilisant l’application, vous les acceptez. Si vous ne les acceptez pas, n’utilisez pas Plume.',
-          'Les conditions de Google Play s’appliquent aussi au téléchargement et au paiement. Le traitement de vos données est décrit dans la politique de confidentialité de Plume, sur galernestudio.com/fr/privacy/plume.',
+          'Les présentes conditions encadrent l’utilisation de l’application Plume, distribuée sur Google Play (Android) et sur l’App Store (iPhone), et de Plume Pro. En installant ou en utilisant l’application, vous les acceptez. Si vous ne les acceptez pas, n’utilisez pas Plume.',
+          'Les conditions de la boutique d’où vous avez installé Plume (Google Play, ou l’App Store et le contrat de licence standard d’Apple) s’appliquent aussi au téléchargement et au paiement. En cas de contradiction sur la licence d’utilisation, les présentes conditions complètent celles d’Apple sans les écarter. Le traitement de vos données est décrit dans la politique de confidentialité de Plume, sur galernestudio.com/fr/privacy/plume.',
           'Plume est destinée aux personnes âgées de 13 ans et plus. Si vous avez moins de 18 ans, utilisez l’application avec l’accord d’un parent ou d’un tuteur, en particulier avant tout achat.',
         ],
       },
       {
         h: 'Le service',
         p: [
-          'Plume transforme des enregistrements audio et vidéo en texte. La transcription se fait entièrement sur votre téléphone : vos enregistrements et vos transcriptions ne sont jamais envoyés, ni à nous ni à personne. Internet sert uniquement à télécharger les modèles de reconnaissance vocale et à acheter Plume Pro via Google Play.',
+          'Plume transforme des enregistrements audio et vidéo en texte. La transcription se fait entièrement sur votre téléphone : vos enregistrements et vos transcriptions ne sont jamais envoyés, ni à nous ni à personne. Internet sert uniquement à télécharger les modèles de reconnaissance vocale et à acheter Plume Pro via Google Play ou l’App Store.',
           'La reconnaissance vocale automatique peut comporter des erreurs, en particulier avec du bruit, plusieurs personnes qui parlent en même temps, des accents marqués ou un vocabulaire spécialisé. Relisez toujours une transcription avant de vous en servir. Plume n’est pas conçue pour produire, sans relecture, un texte faisant foi (procès-verbal, document juridique ou médical).',
           'La vitesse de transcription dépend de votre téléphone, du modèle choisi et de la durée du fichier. Les modèles occupent de l’espace de stockage (de quelques centaines de Mo à près de 700 Mo chacun), et chaque heure d’audio enregistrée environ 115 Mo.',
         ],
@@ -74,13 +75,14 @@ export function plumeTerms(lang: Lang): Section[] {
         h: 'Prix, paiement et renouvellement',
         id: 'billing',
         p: [
-          'Les prix indiqués sont TTC en France. Le prix applicable dans votre pays, taxes comprises, est affiché par Google Play avant la validation. Le paiement est traité par Google Play : nous ne voyons jamais vos coordonnées bancaires.',
-          `Essai gratuit : pendant les ${l.trialDays} jours d’essai, vous ne payez rien. Sauf résiliation avant la fin de l’essai, l’abonnement annuel démarre automatiquement et le premier paiement est prélevé. L’essai n’est proposé qu’une fois par compte Google.`,
-          'Les abonnements se renouvellent automatiquement, au même prix et pour la même durée, jusqu’à ce que vous les résiliiez. Vous pouvez résilier à tout moment, en quelques clics, dans Google Play (Paiements et abonnements > Abonnements) ou depuis Paramètres > Gérer l’abonnement dans l’application. La résiliation prend effet à la fin de la période déjà payée : Pro reste actif jusque-là, et une période entamée n’est pas remboursée, sauf dans les cas prévus par la loi, par ces conditions ou par Google Play.',
-          'Si un paiement échoue, Google Play peut vous laisser un délai pour mettre à jour votre moyen de paiement, pendant lequel Pro reste actif.',
-          'En cas de hausse de prix d’un abonnement, Google Play vous prévient à l’avance et vous demande votre accord, ou vous permet de résilier sans frais avant son application.',
-          'L’achat à vie donne accès à Plume Pro aussi longtemps que l’application est proposée et reste compatible avec votre téléphone, sur les appareils associés au compte Google utilisé pour l’achat. Il ne couvre pas d’autres applications.',
-          'Plume vérifie auprès de Google Play, sur votre téléphone, que vous possédez Pro. Après une réinstallation ou sur un nouveau téléphone, connectez le même compte Google pour retrouver votre achat.',
+          'Les prix indiqués sont TTC en France. Le prix applicable dans votre pays, taxes comprises, est affiché par la boutique avant la validation. Le paiement est traité par Google Play sur Android, et par Apple sur iPhone, avec le moyen de paiement de votre compte Apple : nous ne voyons jamais vos coordonnées bancaires.',
+          `Essai gratuit : pendant les ${l.trialDays} jours d’essai, vous ne payez rien. Sauf résiliation au moins 24 heures avant la fin de l’essai, l’abonnement annuel démarre automatiquement et le premier paiement est prélevé. L’essai n’est proposé qu’une fois par compte Google ou par compte Apple.`,
+          'Les abonnements se renouvellent automatiquement, au même prix et pour la même durée, sauf résiliation au moins 24 heures avant la fin de la période en cours. Vous pouvez résilier à tout moment, en quelques clics : sur Android, dans Google Play (Paiements et abonnements > Abonnements) ; sur iPhone, dans Réglages > [votre nom] > Abonnements ; ou, sur les deux, depuis Paramètres > Gérer l’abonnement dans l’application.',
+          'La résiliation prend effet à la fin de la période déjà payée : Pro reste actif jusque-là, et une période entamée n’est pas remboursée, sauf dans les cas prévus par la loi, par ces conditions ou par la boutique.',
+          'Si un paiement échoue, Google Play ou Apple peut vous laisser un délai pour mettre à jour votre moyen de paiement, pendant lequel Pro peut rester actif.',
+          'En cas de hausse de prix d’un abonnement, la boutique vous prévient à l’avance et, lorsque ses règles l’exigent, vous demande votre accord ; vous pouvez toujours résilier sans frais avant son application.',
+          'L’achat à vie donne accès à Plume Pro aussi longtemps que l’application est proposée et reste compatible avec votre téléphone, sur les appareils associés au compte Google ou au compte Apple utilisé pour l’achat. Il ne couvre pas d’autres applications, et un achat fait sur Android ne se transfère pas sur iPhone, ni l’inverse, car les deux boutiques sont séparées.',
+          'Plume vérifie auprès de Google Play ou de l’App Store, sur votre téléphone, que vous possédez Pro. Après une réinstallation ou sur un nouveau téléphone, utilisez le même compte, puis touchez « Restaurer les achats » si besoin.',
         ],
       },
       {
@@ -97,20 +99,22 @@ export function plumeTerms(lang: Lang): Section[] {
       {
         h: 'Comment se rétracter',
         p: [
-          `Demandez un remboursement dans Google Play (play.google.com > Historique des commandes) ou envoyez-nous une déclaration claire à ${p.email}, par exemple : « Je vous notifie par la présente ma rétractation du contrat portant sur Plume Pro acheté le [date], numéro de commande Google Play [GPA.…]. » Nous vous remboursons sous 14 jours par le moyen de paiement utilisé. Après un remboursement, Plume Pro est désactivé.`,
+          `Sur Android, demandez un remboursement dans Google Play (play.google.com > Historique des commandes) ou envoyez-nous une déclaration claire à ${p.email}, par exemple : « Je vous notifie par la présente ma rétractation du contrat portant sur Plume Pro acheté le [date], numéro de commande Google Play [GPA.…]. » Nous vous remboursons sous 14 jours par le moyen de paiement utilisé.`,
+          `Sur iPhone, c’est Apple qui encaisse le paiement et effectue les remboursements : demandez-le sur reportaproblem.apple.com (ou depuis l’App Store, Signaler un problème). Vous pouvez aussi nous écrire à ${p.email} : nous vous aiderons dans la démarche.`,
+          'Après un remboursement, Plume Pro est désactivé.',
         ],
       },
       {
         h: 'Licence d’utilisation',
         p: [
           'Nous vous accordons une licence personnelle, non exclusive et non cessible pour utiliser Plume sur vos appareils. Vous pouvez utiliser les transcriptions comme vous le souhaitez, y compris dans votre travail.',
-          'Vous vous engagez à ne pas copier, modifier, décompiler ou redistribuer l’application, à ne pas contourner ses limites ou ses mesures techniques (y compris la vérification de Plume Pro), ni à revendre ou partager un accès Pro en dehors de ce que permet Google Play.',
+          'Vous vous engagez à ne pas copier, modifier, décompiler ou redistribuer l’application, à ne pas contourner ses limites ou ses mesures techniques (y compris la vérification de Plume Pro), ni à revendre ou partager un accès Pro en dehors de ce que permet la boutique.',
         ],
       },
       {
         h: 'Vos contenus et vos données',
         p: [
-          'Vos enregistrements et transcriptions vous appartiennent. Ils restent dans le stockage privé de l’application, sur votre téléphone : nous n’y avons pas accès et ne pouvons pas les récupérer pour vous.',
+          'Vos enregistrements et transcriptions vous appartiennent. Ils restent dans le stockage privé de l’application, sur votre téléphone : nous n’y avons pas accès et ne pouvons pas les récupérer pour vous. Sur iPhone, ils peuvent figurer dans les sauvegardes iCloud ou de votre ordinateur si vous les avez activées, sous votre compte Apple.',
           'Vous êtes donc responsable de leur sauvegarde. Désinstaller l’application, effacer ses données ou changer de téléphone efface tout ce qu’elle contient. Exportez les transcriptions et enregistrements que vous souhaitez garder.',
         ],
       },
@@ -142,7 +146,7 @@ export function plumeTerms(lang: Lang): Section[] {
         h: 'Modification et fin',
         p: [
           'Nous pouvons modifier ces conditions. La nouvelle version est publiée sur cette page avec sa date. Pour un changement important touchant Plume Pro, nous vous prévenons dans l’application au moins 30 jours à l’avance ; si vous êtes abonné, vous pouvez alors résilier sans frais.',
-          'Vous pouvez cesser d’utiliser Plume à tout moment en la désinstallant. Pensez à résilier votre abonnement dans Google Play : la désinstallation ne le résilie pas.',
+          'Vous pouvez cesser d’utiliser Plume à tout moment en la désinstallant. Pensez à résilier votre abonnement dans Google Play ou dans les réglages de votre compte Apple : la désinstallation ne le résilie pas.',
         ],
       },
       {
@@ -167,15 +171,15 @@ export function plumeTerms(lang: Lang): Section[] {
     {
       h: 'Scope and acceptance',
       p: [
-        'These terms govern your use of the Plume app, distributed on Google Play, and of Plume Pro. By installing or using the app, you accept them. If you do not accept them, do not use Plume.',
-        'Google Play’s terms also apply to the download and to payment. How your data is handled is described in Plume’s privacy policy, at galernestudio.com/privacy/plume.',
+        'These terms govern your use of the Plume app, distributed on Google Play (Android) and on the App Store (iPhone), and of Plume Pro. By installing or using the app, you accept them. If you do not accept them, do not use Plume.',
+        'The terms of the store you installed Plume from (Google Play, or the App Store and Apple’s Standard License Agreement) also apply to the download and to payment. For the licence to use the app, these terms supplement Apple’s and do not set them aside. How your data is handled is described in Plume’s privacy policy, at galernestudio.com/privacy/plume.',
         'Plume is intended for people aged 13 and over. If you are under 18, use the app with the agreement of a parent or guardian, especially before making a purchase.',
       ],
     },
     {
       h: 'The service',
       p: [
-        'Plume turns audio and video recordings into text. Transcription runs entirely on your phone: your recordings and transcripts are never sent to us or to anyone else. The internet is used only to download speech recognition models and to buy Plume Pro through Google Play.',
+        'Plume turns audio and video recordings into text. Transcription runs entirely on your phone: your recordings and transcripts are never sent to us or to anyone else. The internet is used only to download speech recognition models and to buy Plume Pro through Google Play or the App Store.',
         'Automatic speech recognition can make mistakes, especially with background noise, several people speaking at once, strong accents or specialised vocabulary. Always read a transcript before relying on it. Plume is not designed to produce, without proofreading, an authoritative record (official minutes, legal or medical documents).',
         'Transcription speed depends on your phone, the model you choose and the length of the file. Models take up storage space (from a few hundred MB to nearly 700 MB each), and each hour of recorded audio about 115 MB.',
       ],
@@ -208,13 +212,14 @@ export function plumeTerms(lang: Lang): Section[] {
       h: 'Price, payment and renewal',
       id: 'billing',
       p: [
-        'Prices shown include VAT in France. The price for your country, taxes included, is shown by Google Play before you confirm. Payment is handled by Google Play: we never see your payment details.',
-        `Free trial: you pay nothing during the ${l.trialDays}-day trial. Unless you cancel before it ends, the yearly subscription starts automatically and the first payment is taken. The trial is offered once per Google account.`,
-        'Subscriptions renew automatically, at the same price and for the same period, until you cancel. You can cancel at any time, in a few taps, in Google Play (Payments & subscriptions > Subscriptions) or from Settings > Manage subscription in the app. Cancellation takes effect at the end of the period already paid: Pro stays active until then, and a started period is not refunded, except where the law, these terms or Google Play provide otherwise.',
-        'If a payment fails, Google Play may give you time to update your payment method, during which Pro stays active.',
-        'If the price of a subscription goes up, Google Play will tell you in advance and ask for your agreement, or let you cancel at no cost before it applies.',
-        'The lifetime purchase gives access to Plume Pro for as long as the app is offered and remains compatible with your phone, on the devices linked to the Google account used for the purchase. It does not cover other apps.',
-        'Plume checks with Google Play, on your phone, that you own Pro. After reinstalling or on a new phone, sign in with the same Google account to get your purchase back.',
+        'Prices shown include VAT in France. The price for your country, taxes included, is shown by the store before you confirm. Payment is handled by Google Play on Android, and by Apple on iPhone, charged to your Apple Account: we never see your payment details.',
+        `Free trial: you pay nothing during the ${l.trialDays}-day trial. Unless you cancel at least 24 hours before it ends, the yearly subscription starts automatically and the first payment is taken. The trial is offered once per Google account or Apple Account.`,
+        'Subscriptions renew automatically, at the same price and for the same period, unless you cancel at least 24 hours before the end of the current period. You can cancel at any time, in a few taps: on Android, in Google Play (Payments & subscriptions > Subscriptions); on iPhone, in Settings > [your name] > Subscriptions; or, on both, from Settings > Manage subscription in the app.',
+        'Cancellation takes effect at the end of the period already paid: Pro stays active until then, and a started period is not refunded, except where the law, these terms or the store provide otherwise.',
+        'If a payment fails, Google Play or Apple may give you time to update your payment method, during which Pro may stay active.',
+        'If the price of a subscription goes up, the store will tell you in advance and, where its rules require it, ask for your agreement; you can always cancel at no cost before it applies.',
+        'The lifetime purchase gives access to Plume Pro for as long as the app is offered and remains compatible with your phone, on the devices linked to the Google account or Apple Account used for the purchase. It does not cover other apps, and a purchase made on Android does not carry over to iPhone or the other way round, because the two stores are separate.',
+        'Plume checks with Google Play or the App Store, on your phone, that you own Pro. After reinstalling or on a new phone, use the same account, then tap “Restore purchases” if needed.',
       ],
     },
     {
@@ -229,20 +234,22 @@ export function plumeTerms(lang: Lang): Section[] {
     {
       h: 'How to withdraw',
       p: [
-        `Request a refund in Google Play (play.google.com > Order history) or send us a clear statement at ${p.email}, for example: “I hereby give notice that I withdraw from my contract for Plume Pro bought on [date], Google Play order number [GPA.…].” We refund you within 14 days using the payment method you used. After a refund, Plume Pro is switched off.`,
+        `On Android, request a refund in Google Play (play.google.com > Order history) or send us a clear statement at ${p.email}, for example: “I hereby give notice that I withdraw from my contract for Plume Pro bought on [date], Google Play order number [GPA.…].” We refund you within 14 days using the payment method you used.`,
+        `On iPhone, Apple takes the payment and handles refunds: request it at reportaproblem.apple.com (or in the App Store, Report a Problem). You can also write to us at ${p.email} and we will help you through it.`,
+        'After a refund, Plume Pro is switched off.',
       ],
     },
     {
       h: 'Licence',
       p: [
         'We grant you a personal, non-exclusive, non-transferable licence to use Plume on your devices. You may use your transcripts however you like, including for work.',
-        'You agree not to copy, modify, decompile or redistribute the app, not to bypass its limits or technical measures (including the Plume Pro check), and not to resell or share Pro access beyond what Google Play allows.',
+        'You agree not to copy, modify, decompile or redistribute the app, not to bypass its limits or technical measures (including the Plume Pro check), and not to resell or share Pro access beyond what the store allows.',
       ],
     },
     {
       h: 'Your content and data',
       p: [
-        'Your recordings and transcripts belong to you. They stay in the app’s private storage on your phone: we have no access to them and cannot recover them for you.',
+        'Your recordings and transcripts belong to you. They stay in the app’s private storage on your phone: we have no access to them and cannot recover them for you. On iPhone, they may be included in your iCloud or computer backups if you have those turned on, under your Apple Account.',
         'You are therefore responsible for backing them up. Uninstalling the app, clearing its data or changing phones erases everything in it. Export the transcripts and recordings you want to keep.',
       ],
     },
@@ -274,7 +281,7 @@ export function plumeTerms(lang: Lang): Section[] {
       h: 'Changes and ending',
       p: [
         'We may change these terms. The new version is published on this page with its date. For a significant change affecting Plume Pro, we will tell you in the app at least 30 days in advance; if you subscribe, you can then cancel at no cost.',
-        'You can stop using Plume at any time by uninstalling it. Remember to cancel your subscription in Google Play: uninstalling does not cancel it.',
+        'You can stop using Plume at any time by uninstalling it. Remember to cancel your subscription in Google Play or in your Apple Account settings: uninstalling does not cancel it.',
       ],
     },
     {

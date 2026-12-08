@@ -135,13 +135,14 @@ export const apps: AppEntry[] = [
     initial: 'P',
     bg: '#15193B',
     fg: '#F4EFE6',
-    kinds: ['android'],
-    platform: { en: 'Android', fr: 'Android' },
+    kinds: ['android', 'ios'],
+    platform: { en: 'Android · iOS', fr: 'Android · iOS' },
     desc: {
       en: 'Offline audio transcription. Lectures, meetings, interviews and voice notes turned into text on your phone, never uploaded.',
       fr: 'Transcription audio hors ligne. Cours, réunions, interviews et vocaux transformés en texte sur votre téléphone, sans jamais être envoyés.',
     },
     playUrl: play('com.galernestudio.plume'),
+    appStoreUrl: appStore('6844108121'),
     hasPage: true,
   },
   {
@@ -343,7 +344,7 @@ export const appPages: Record<string, AppPageData> = {
       en: 'Turn lectures, meetings, interviews and voice notes into text, right on your phone. Plume transcribes offline: your audio is never uploaded.',
       fr: 'Transformez cours, réunions, interviews et vocaux en texte, directement sur votre téléphone. Plume transcrit hors ligne : votre audio n’est jamais envoyé.',
     },
-    meta: { en: 'Free · Pro from €3.99/month · Android · 14 languages', fr: 'Gratuit · Pro dès 3,99 €/mois · Android · 14 langues' },
+    meta: { en: 'Free · Pro from €3.99/month · Android · iOS · 14 languages', fr: 'Gratuit · Pro dès 3,99 €/mois · Android · iOS · 14 langues' },
     iconBg: '#15193B',
     iconFg: '#F4EFE6',
     category: 'ProductivityApplication',
@@ -362,8 +363,8 @@ export const appPages: Record<string, AppPageData> = {
         icon: 'mic',
         title: { en: 'Record or import', fr: 'Enregistrez ou importez' },
         body: {
-          en: 'Record with the screen off, import any audio or video file, or share a voice note to Plume from WhatsApp or any app.',
-          fr: 'Enregistrez écran éteint, importez n’importe quel fichier audio ou vidéo, ou partagez un vocal vers Plume depuis WhatsApp ou une autre appli.',
+          en: 'Record with the screen off, import any audio or video file, or send a voice note to Plume from WhatsApp or any app.',
+          fr: 'Enregistrez écran éteint, importez n’importe quel fichier audio ou vidéo, ou envoyez un vocal vers Plume depuis WhatsApp ou une autre appli.',
         },
       },
       {

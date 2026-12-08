@@ -569,7 +569,7 @@ export const policies: Record<string, Policy> = {
     },
   },
   plume: {
-    updated: '2026-12-07',
+    updated: '2026-12-08',
     sections: {
       en: [
         controller.en,
@@ -578,7 +578,7 @@ export const policies: Record<string, Policy> = {
           ul: [
             'Plume (called Kikitori in Japanese, Korean and Chinese) transcribes audio entirely on your phone. Your recordings and transcripts are never sent to us or to anyone else.',
             'No account, no server of ours, no ads, no analytics, no tracking.',
-            'The internet is used only to download the speech models and to buy Plume Pro through Google Play.',
+            'The internet is used only to download the speech models and to buy Plume Pro through Google Play or the App Store.',
             'Uninstalling the app deletes everything it stored.',
           ],
         },
@@ -586,27 +586,29 @@ export const policies: Record<string, Policy> = {
           h: 'Your recordings and transcripts stay on your phone',
           p: [
             'When you record or import an audio or video file, Plume converts it into an audio file in the app’s private storage on your phone and transcribes it there, with a speech recognition model that runs on the device. The audio file, the transcript, its title and any edits you make are stored only in that private storage. Other apps cannot read it, and we never receive it.',
-            'When you import a file, Plume reads only the file you picked in Android’s file picker or shared to the app. It does not browse your other files.',
-            'When you import a video, Plume keeps a link to it (not a copy) so it can play it next to the transcript and add subtitles to it. The video stays where it is on your phone and is never sent anywhere.',
+            'When you import a file, Plume reads only the file you picked in your phone’s file or photo picker, or sent to the app. It does not browse your other files or your photo library.',
+            'On Android, when you import a video, Plume keeps a link to it (not a copy) so it can play it next to the transcript and add subtitles to it. On iPhone, Plume copies the file you picked into its private storage for the same purpose. Either way, the video stays on your phone and is never sent anywhere.',
             'Your settings (app language, theme, chosen model, spoken language) are also stored only on your phone.',
+            'On iPhone, recordings, transcripts and settings are included in your iCloud or computer backups if you have turned those on. Apple makes these backups under your Apple Account; we have no access to them. The speech models are left out of backups.',
           ],
         },
         {
           h: 'When files leave the app',
           p: ['A file leaves Plume only when you ask for it:'],
           ul: [
-            'Export or share: the transcript file (TXT, SRT, VTT or DOCX) is handed to the app you choose in Android’s share menu, under that app’s own privacy policy.',
-            'Save recording: the audio file is copied to your phone’s Downloads folder.',
-            'Video with subtitles: the new video is made on your phone, then saved to your Movies/Plume folder or handed to the app you choose.',
+            'Export or share: the transcript file (TXT, SRT, VTT or DOCX) is handed to the app you choose in your phone’s share menu, under that app’s own privacy policy.',
+            'Save recording: on Android, the audio file is copied to your phone’s Downloads folder. On iPhone, the share menu opens and you choose where to save it, for example in Files.',
+            'Video with subtitles: the new video is made on your phone, then saved to your Movies/Plume folder (Android) or your photo library (iPhone), or handed to the app you choose.',
             'Copy text: the transcript is placed on your phone’s clipboard.',
           ],
         },
         {
           h: 'Permissions',
           ul: [
-            'Microphone: used only on the Record screen, while you are recording. A notification shows that Plume is recording.',
-            'Notifications and foreground service: to show the progress of a transcription or recording and let it continue while the screen is off. The app also keeps the processor awake during this time.',
-            'Internet: to download speech models and for Google Play purchases.',
+            'Microphone: used only on the Record screen, while you are recording. Android shows a notification, and iPhone a recording indicator, while Plume records.',
+            'Notifications and running in the background: to show the progress of a transcription or recording and let it continue while the screen is off or you use another app. On Android, the app also keeps the processor awake during this time.',
+            'Photos, add only (iPhone): to save the videos with subtitles you create. Plume cannot see the photos and videos already in your library.',
+            'Internet: to download speech models and for Google Play or App Store purchases.',
           ],
         },
         {
@@ -618,8 +620,8 @@ export const policies: Record<string, Policy> = {
         {
           h: 'Plume Pro and payments',
           p: [
-            'Plume Pro is sold as a monthly or yearly subscription, or as a one-time lifetime purchase, through Google Play, which handles the payment. The app asks Google Play on your phone whether you own Pro; we run no server for this. We never see your payment details.',
-            'For accounting, Google Play gives us an order record for each purchase (order number, product, date, price, country). We do not receive your name or email address from it. Google’s privacy policy applies to the payment: policies.google.com/privacy.',
+            'Plume Pro is sold as a monthly or yearly subscription, or as a one-time lifetime purchase, through Google Play on Android and the App Store on iPhone. The store handles the payment. The app asks the store on your phone whether you own Pro; we run no server for this. We never see your payment details.',
+            'For accounting, Google Play gives us an order record for each purchase (order number, product, date, price, country), and Apple gives us sales reports (product, date, price, country). We do not receive your name or email address from them. The store’s privacy policy applies to the payment: policies.google.com/privacy or apple.com/legal/privacy.',
           ],
         },
         {
@@ -632,7 +634,7 @@ export const policies: Record<string, Policy> = {
           h: 'Who processes your data',
           p: ['We do not sell or share your data. Apart from you, only these parties can see anything:'],
           ul: [
-            'Google (Google Play): installation, updates and payments, under Google’s privacy policy.',
+            'Google (Google Play) on Android and Apple (App Store) on iPhone: installation, updates and payments, under their own privacy policies.',
             'Hugging Face, Inc. and GitHub, Inc. (United States): they see your IP address when the app downloads a speech model.',
             'Our email provider: messages you send to contact@galernestudio.com.',
           ],
@@ -640,7 +642,7 @@ export const policies: Record<string, Policy> = {
         {
           h: 'Transfers outside the EU',
           p: [
-            'Google, Hugging Face and GitHub may process IP addresses and order records in the United States. These transfers rely on the European Commission’s standard contractual clauses and, where the provider is certified, on the EU-U.S. Data Privacy Framework.',
+            'Google, Apple, Hugging Face and GitHub may process IP addresses and order records in the United States. These transfers rely on the European Commission’s standard contractual clauses and, where the provider is certified, on the EU-U.S. Data Privacy Framework.',
           ],
         },
         {
@@ -664,8 +666,9 @@ export const policies: Record<string, Policy> = {
           p: ['Plume has no account, so there is nothing to close.'],
           ul: [
             'Delete a transcript and its audio from the transcript screen (menu > Delete).',
-            'Delete everything: uninstall Plume, or go to Android Settings > Apps > Plume > Storage > Clear data. It is deleted immediately and we keep no copy.',
-            'Files you exported or saved to Downloads are outside the app: delete them in your Files app.',
+            'Delete everything on Android: uninstall Plume, or go to Settings > Apps > Plume > Storage > Clear data.',
+            'Delete everything on iPhone: touch and hold the Plume icon > Remove App > Delete App, or go to Settings > General > iPhone Storage > Plume > Delete App. Copies in your iCloud backups go as Apple replaces old backups, or delete them in Settings > [your name] > iCloud.',
+            'It is deleted immediately and we keep no copy. Files you exported, saved to Downloads or Files, or saved to your photo library are outside the app: delete them where you saved them.',
             'Support emails: ask us at contact@galernestudio.com and we will delete them.',
           ],
         },
@@ -683,7 +686,7 @@ export const policies: Record<string, Policy> = {
           ul: [
             'Plume (appelée Kikitori en japonais, coréen et chinois) transcrit l’audio entièrement sur votre téléphone. Vos enregistrements et transcriptions ne sont jamais envoyés, ni à nous ni à personne.',
             'Pas de compte, pas de serveur chez nous, pas de publicité, pas de statistiques d’usage, pas de pistage.',
-            'Internet sert uniquement à télécharger les modèles de reconnaissance vocale et à acheter Plume Pro via Google Play.',
+            'Internet sert uniquement à télécharger les modèles de reconnaissance vocale et à acheter Plume Pro via Google Play ou l’App Store.',
             'Désinstaller l’application supprime tout ce qu’elle a enregistré.',
           ],
         },
@@ -691,27 +694,29 @@ export const policies: Record<string, Policy> = {
           h: 'Vos enregistrements et transcriptions restent sur votre téléphone',
           p: [
             'Quand vous enregistrez ou importez un fichier audio ou vidéo, Plume le convertit en fichier audio dans le stockage privé de l’application, sur votre téléphone, et le transcrit sur place avec un modèle de reconnaissance vocale qui fonctionne sur l’appareil. Le fichier audio, la transcription, son titre et vos modifications sont enregistrés uniquement dans ce stockage privé. Les autres applications ne peuvent pas y accéder et nous ne les recevons jamais.',
-            'Quand vous importez un fichier, Plume lit uniquement le fichier choisi dans le sélecteur de fichiers d’Android ou partagé vers l’application. Elle ne parcourt pas vos autres fichiers.',
-            'Quand vous importez une vidéo, Plume garde un lien vers elle (pas une copie) pour la lire à côté de la transcription et y ajouter des sous-titres. La vidéo reste où elle est sur votre téléphone et n’est jamais envoyée.',
+            'Quand vous importez un fichier, Plume lit uniquement le fichier choisi dans le sélecteur de fichiers ou de photos de votre téléphone, ou envoyé vers l’application. Elle ne parcourt ni vos autres fichiers ni votre photothèque.',
+            'Sur Android, quand vous importez une vidéo, Plume garde un lien vers elle (pas une copie) pour la lire à côté de la transcription et y ajouter des sous-titres. Sur iPhone, Plume copie le fichier choisi dans son stockage privé dans le même but. Dans les deux cas, la vidéo reste sur votre téléphone et n’est jamais envoyée.',
             'Vos réglages (langue de l’application, thème, modèle choisi, langue parlée) sont eux aussi enregistrés uniquement sur votre téléphone.',
+            'Sur iPhone, enregistrements, transcriptions et réglages figurent dans vos sauvegardes iCloud ou sur ordinateur si vous les avez activées. Ces sauvegardes sont faites par Apple, sous votre compte Apple ; nous n’y avons pas accès. Les modèles de reconnaissance vocale sont exclus des sauvegardes.',
           ],
         },
         {
           h: 'Quand des fichiers sortent de l’application',
           p: ['Un fichier ne sort de Plume que si vous le demandez :'],
           ul: [
-            'Exporter ou partager : le fichier de transcription (TXT, SRT, VTT ou DOCX) est transmis à l’application que vous choisissez dans le menu de partage d’Android, selon sa propre politique de confidentialité.',
-            'Sauvegarder l’enregistrement : le fichier audio est copié dans le dossier Téléchargements de votre téléphone.',
-            'Vidéo sous-titrée : la nouvelle vidéo est créée sur votre téléphone, puis enregistrée dans votre dossier Movies/Plume ou transmise à l’application que vous choisissez.',
+            'Exporter ou partager : le fichier de transcription (TXT, SRT, VTT ou DOCX) est transmis à l’application que vous choisissez dans le menu de partage de votre téléphone, selon sa propre politique de confidentialité.',
+            'Sauvegarder l’enregistrement : sur Android, le fichier audio est copié dans le dossier Téléchargements de votre téléphone. Sur iPhone, le menu de partage s’ouvre et vous choisissez où l’enregistrer, par exemple dans Fichiers.',
+            'Vidéo sous-titrée : la nouvelle vidéo est créée sur votre téléphone, puis enregistrée dans votre dossier Movies/Plume (Android) ou votre photothèque (iPhone), ou transmise à l’application que vous choisissez.',
             'Copier le texte : la transcription est placée dans le presse-papiers de votre téléphone.',
           ],
         },
         {
           h: 'Autorisations',
           ul: [
-            'Micro : utilisé uniquement sur l’écran Enregistrer, pendant l’enregistrement. Une notification indique que Plume enregistre.',
-            'Notifications et service de premier plan : pour afficher la progression d’une transcription ou d’un enregistrement et lui permettre de continuer écran éteint. L’application maintient aussi le processeur actif pendant ce temps.',
-            'Internet : pour télécharger les modèles de reconnaissance vocale et pour les achats Google Play.',
+            'Micro : utilisé uniquement sur l’écran Enregistrer, pendant l’enregistrement. Android affiche une notification, et l’iPhone un indicateur d’enregistrement, tant que Plume enregistre.',
+            'Notifications et fonctionnement en arrière-plan : pour afficher la progression d’une transcription ou d’un enregistrement et lui permettre de continuer écran éteint ou pendant que vous utilisez une autre application. Sur Android, l’application maintient aussi le processeur actif pendant ce temps.',
+            'Photos, ajout uniquement (iPhone) : pour enregistrer les vidéos sous-titrées que vous créez. Plume ne peut pas voir les photos et vidéos déjà présentes dans votre photothèque.',
+            'Internet : pour télécharger les modèles de reconnaissance vocale et pour les achats Google Play ou App Store.',
           ],
         },
         {
@@ -723,8 +728,8 @@ export const policies: Record<string, Policy> = {
         {
           h: 'Plume Pro et paiements',
           p: [
-            'Plume Pro est vendu sous forme d’abonnement mensuel ou annuel, ou d’achat unique à vie, via Google Play, qui gère le paiement. L’application demande à Google Play, sur votre téléphone, si vous possédez Pro ; nous n’utilisons aucun serveur pour cela. Nous ne voyons jamais vos informations de paiement.',
-            'Pour notre comptabilité, Google Play nous fournit un relevé de chaque commande (numéro de commande, produit, date, prix, pays). Il ne contient ni votre nom ni votre adresse e-mail. La politique de confidentialité de Google s’applique au paiement : policies.google.com/privacy.',
+            'Plume Pro est vendu sous forme d’abonnement mensuel ou annuel, ou d’achat unique à vie, via Google Play sur Android et l’App Store sur iPhone. La boutique gère le paiement. L’application lui demande, sur votre téléphone, si vous possédez Pro ; nous n’utilisons aucun serveur pour cela. Nous ne voyons jamais vos informations de paiement.',
+            'Pour notre comptabilité, Google Play nous fournit un relevé de chaque commande (numéro de commande, produit, date, prix, pays), et Apple des rapports de ventes (produit, date, prix, pays). Ils ne contiennent ni votre nom ni votre adresse e-mail. La politique de confidentialité de la boutique s’applique au paiement : policies.google.com/privacy ou apple.com/fr/legal/privacy.',
           ],
         },
         {
@@ -737,7 +742,7 @@ export const policies: Record<string, Policy> = {
           h: 'Qui traite vos données',
           p: ['Nous ne vendons ni ne partageons vos données. En dehors de vous, seuls ces acteurs peuvent voir quelque chose :'],
           ul: [
-            'Google (Google Play) : installation, mises à jour et paiements, selon la politique de confidentialité de Google.',
+            'Google (Google Play) sur Android et Apple (App Store) sur iPhone : installation, mises à jour et paiements, selon leurs propres politiques de confidentialité.',
             'Hugging Face, Inc. et GitHub, Inc. (États-Unis) : ils voient votre adresse IP quand l’application télécharge un modèle.',
             'Notre fournisseur d’e-mail : les messages que vous envoyez à contact@galernestudio.com.',
           ],
@@ -745,7 +750,7 @@ export const policies: Record<string, Policy> = {
         {
           h: 'Transferts hors de l’UE',
           p: [
-            'Google, Hugging Face et GitHub peuvent traiter les adresses IP et les relevés de commande aux États-Unis. Ces transferts reposent sur les clauses contractuelles types de la Commission européenne et, lorsque le prestataire est certifié, sur le cadre de protection des données UE-États-Unis (Data Privacy Framework).',
+            'Google, Apple, Hugging Face et GitHub peuvent traiter les adresses IP et les relevés de commande aux États-Unis. Ces transferts reposent sur les clauses contractuelles types de la Commission européenne et, lorsque le prestataire est certifié, sur le cadre de protection des données UE-États-Unis (Data Privacy Framework).',
           ],
         },
         {
@@ -769,8 +774,9 @@ export const policies: Record<string, Policy> = {
           p: ['Plume n’a pas de compte, il n’y a donc rien à clôturer.'],
           ul: [
             'Supprimez une transcription et son audio depuis l’écran de la transcription (menu > Supprimer).',
-            'Tout supprimer : désinstallez Plume, ou allez dans Paramètres Android > Applications > Plume > Stockage > Effacer les données. Tout est supprimé immédiatement et nous n’en gardons aucune copie.',
-            'Les fichiers exportés ou sauvegardés dans Téléchargements sont hors de l’application : supprimez-les dans votre application Fichiers.',
+            'Tout supprimer sur Android : désinstallez Plume, ou allez dans Paramètres > Applications > Plume > Stockage > Effacer les données.',
+            'Tout supprimer sur iPhone : maintenez l’icône de Plume > Supprimer l’app > Supprimer l’app, ou allez dans Réglages > Général > Stockage iPhone > Plume > Supprimer l’app. Les copies dans vos sauvegardes iCloud disparaissent quand Apple remplace les anciennes sauvegardes, ou supprimez-les dans Réglages > [votre nom] > iCloud.',
+            'Tout est supprimé immédiatement et nous n’en gardons aucune copie. Les fichiers exportés, enregistrés dans Téléchargements ou Fichiers, ou dans votre photothèque, sont hors de l’application : supprimez-les là où vous les avez enregistrés.',
             'E-mails d’assistance : demandez-le-nous à contact@galernestudio.com et nous les supprimerons.',
           ],
         },

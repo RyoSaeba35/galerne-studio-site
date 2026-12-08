@@ -29,7 +29,7 @@ export const termsApps: Record<string, AppTerms> = {
   // Souffle has an account and a subscription: its own text, in terms-souffle.ts.
   souffle: { name: 'Souffle', updated: '2026-11-10', ads: false },
   // Plume has a subscription and a lifetime purchase: its own text, in terms-plume.ts.
-  plume: { name: 'Plume', updated: '2026-12-07', ads: false, minAge: 13 },
+  plume: { name: 'Plume', updated: '2026-12-08', ads: false, minAge: 13 },
   tallika: { name: 'Tallika', updated: '2026-12-01', ads: false },
 };
 
