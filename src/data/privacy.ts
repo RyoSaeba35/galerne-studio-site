@@ -970,4 +970,185 @@ export const policies: Record<string, Policy> = {
       ],
     },
   },
+  pintsu: {
+    updated: '2026-12-09',
+    sections: {
+      en: [
+        controller.en,
+        {
+          h: 'In short',
+          ul: [
+            'Pintsu makes collages entirely on your phone. Your photos and collages are never sent to us or to anyone else.',
+            'No account, no server of ours, no ads, no analytics, no tracking.',
+            'The app does not use the internet. It only opens other apps when you ask it to (share menu).',
+            'Uninstalling the app deletes everything it stored.',
+          ],
+        },
+        {
+          h: 'Your photos',
+          p: [
+            'Pintsu only sees the photos you pick in the system photo picker. It does not browse the rest of your library.',
+            'To let you reopen a collage later, Pintsu keeps a copy of the photos you used, your layout and edits, and a small preview in the app’s private storage on your phone. Other apps cannot read it, and we never receive it.',
+            'When you tap Save, the finished collage is added to your photo library (Photos on iPhone, Gallery on Android). Pintsu asks for permission to add photos only for this.',
+          ],
+        },
+        {
+          h: 'Sharing',
+          p: [
+            'The Share button hands the finished collage to the app you choose in your phone’s share menu. Pintsu sends nothing itself; what you then do in that app is covered by its own privacy policy.',
+          ],
+        },
+        {
+          h: 'Permissions',
+          ul: [
+            'Photos: to pick the photos for a collage (system picker) and to save the finished collage to your library.',
+            'Pintsu does not access your contacts, location, camera, microphone or the internet.',
+          ],
+        },
+        {
+          h: 'Backups',
+          p: [
+            'On iPhone, your saved collages may be included in your iCloud or computer backups if you have turned those on. On Android, they may be included in your Google device backup. These backups are made by Apple or Google under your account; we have no access to them.',
+          ],
+        },
+        {
+          h: 'Feedback and support',
+          p: [
+            'If you write to contact@galernestudio.com, we receive your email address and your message. We use them only to answer you.',
+          ],
+        },
+        {
+          h: 'Who processes your data',
+          p: ['We do not sell or share your data. Apart from you, only these parties can see anything:'],
+          ul: [
+            'Google (Google Play) on Android and Apple (App Store) on iPhone: installation and updates, under their own privacy policies.',
+            'Our email provider: messages you send to contact@galernestudio.com.',
+            'The app you choose to share a collage with, if you share one.',
+          ],
+        },
+        {
+          h: 'Transfers outside the EU',
+          p: [
+            'Google and Apple may process data related to installs and updates in the United States, under the European Commission’s standard contractual clauses and the EU-U.S. Data Privacy Framework.',
+          ],
+        },
+        {
+          h: 'Why we process your data (legal bases)',
+          ul: ['Answering your messages: steps you asked us to take, or our legitimate interest in supporting the app.'],
+        },
+        {
+          h: 'How long we keep it',
+          ul: [
+            'Photos, collages and settings: on your phone only, until you delete them or uninstall the app. We have no copy.',
+            'Support emails: up to 3 years after our last exchange.',
+          ],
+        },
+        {
+          h: 'Delete your data',
+          id: 'delete-data',
+          p: ['Pintsu has no account, so there is nothing to close.'],
+          ul: [
+            'Delete a saved collage from the Recent list on the home screen.',
+            'Delete everything on iPhone: touch and hold the Pintsu icon > Remove App > Delete App. On Android: Settings > Apps > Pintsu > Storage > Clear data, or uninstall. It is deleted immediately and we keep no copy.',
+            'Collages saved to your photo library or shared with other apps stay there: delete them in Photos, Gallery or the app you shared them with.',
+            'Support emails: ask us at contact@galernestudio.com and we will delete them.',
+          ],
+        },
+        {
+          h: 'Children',
+          p: ['Pintsu is not directed at children under 13.'],
+        },
+        rights.en,
+        changes.en,
+      ],
+      fr: [
+        controller.fr,
+        {
+          h: 'En bref',
+          ul: [
+            'Pintsu crée vos collages entièrement sur votre téléphone. Vos photos et vos collages ne sont jamais envoyés, ni à nous ni à personne.',
+            'Pas de compte, pas de serveur chez nous, pas de publicité, pas de statistiques d’usage, pas de pistage.',
+            'L’application n’utilise pas internet. Elle ouvre seulement d’autres applications quand vous le demandez (menu de partage).',
+            'Désinstaller l’application supprime tout ce qu’elle a enregistré.',
+          ],
+        },
+        {
+          h: 'Vos photos',
+          p: [
+            'Pintsu voit uniquement les photos que vous choisissez dans le sélecteur de photos du système. Elle ne parcourt pas le reste de votre photothèque.',
+            'Pour vous permettre de rouvrir un collage plus tard, Pintsu conserve une copie des photos utilisées, votre mise en page et vos retouches, ainsi qu’un petit aperçu, dans le stockage privé de l’application sur votre téléphone. Les autres applications ne peuvent pas y accéder et nous ne les recevons jamais.',
+            'Quand vous touchez Enregistrer, le collage terminé est ajouté à votre photothèque (Photos sur iPhone, Galerie sur Android). Pintsu demande l’autorisation d’ajouter des photos uniquement pour cela.',
+          ],
+        },
+        {
+          h: 'Partage',
+          p: [
+            'Le bouton Partager transmet le collage terminé à l’application que vous choisissez dans le menu de partage de votre téléphone. Pintsu n’envoie rien elle-même ; ce que vous faites ensuite dans cette application relève de sa propre politique de confidentialité.',
+          ],
+        },
+        {
+          h: 'Autorisations',
+          ul: [
+            'Photos : pour choisir les photos d’un collage (sélecteur du système) et enregistrer le collage terminé dans votre photothèque.',
+            'Pintsu n’accède ni à vos contacts, ni à votre position, ni à l’appareil photo, ni au micro, ni à internet.',
+          ],
+        },
+        {
+          h: 'Sauvegardes',
+          p: [
+            'Sur iPhone, vos collages enregistrés peuvent être inclus dans vos sauvegardes iCloud ou sur ordinateur si vous les avez activées. Sur Android, ils peuvent être inclus dans la sauvegarde Google de l’appareil. Ces sauvegardes sont réalisées par Apple ou Google sous votre compte ; nous n’y avons pas accès.',
+          ],
+        },
+        {
+          h: 'Retours et assistance',
+          p: [
+            'Si vous écrivez à contact@galernestudio.com, nous recevons votre adresse e-mail et votre message. Nous les utilisons uniquement pour vous répondre.',
+          ],
+        },
+        {
+          h: 'Qui traite vos données',
+          p: ['Nous ne vendons ni ne partageons vos données. En dehors de vous, seuls ces acteurs peuvent voir quelque chose :'],
+          ul: [
+            'Google (Google Play) sur Android et Apple (App Store) sur iPhone : installation et mises à jour, selon leurs propres politiques de confidentialité.',
+            'Notre fournisseur d’e-mail : les messages que vous envoyez à contact@galernestudio.com.',
+            'L’application avec laquelle vous partagez un collage, si vous en partagez un.',
+          ],
+        },
+        {
+          h: 'Transferts hors de l’UE',
+          p: [
+            'Google et Apple peuvent traiter aux États-Unis des données liées aux installations et aux mises à jour, sur la base des clauses contractuelles types de la Commission européenne et du cadre de protection des données UE-États-Unis (Data Privacy Framework).',
+          ],
+        },
+        {
+          h: 'Pourquoi nous traitons vos données (bases légales)',
+          ul: ['Réponse à vos messages : mesures prises à votre demande, ou notre intérêt légitime à assurer l’assistance de l’application.'],
+        },
+        {
+          h: 'Durées de conservation',
+          ul: [
+            'Photos, collages et réglages : uniquement sur votre téléphone, jusqu’à ce que vous les supprimiez ou désinstalliez l’application. Nous n’en avons aucune copie.',
+            'E-mails d’assistance : jusqu’à 3 ans après notre dernier échange.',
+          ],
+        },
+        {
+          h: 'Supprimer vos données',
+          id: 'delete-data',
+          p: ['Pintsu n’a pas de compte, il n’y a donc rien à clôturer.'],
+          ul: [
+            'Supprimez un collage enregistré depuis la liste Récents de l’écran d’accueil.',
+            'Tout supprimer sur iPhone : maintenez l’icône Pintsu > Supprimer l’app > Supprimer l’app. Sur Android : Paramètres > Applications > Pintsu > Stockage > Effacer les données, ou désinstallez. Tout est supprimé immédiatement et nous n’en gardons aucune copie.',
+            'Les collages enregistrés dans votre photothèque ou partagés avec d’autres applications y restent : supprimez-les dans Photos, Galerie ou l’application concernée.',
+            'E-mails d’assistance : demandez-le-nous à contact@galernestudio.com et nous les supprimerons.',
+          ],
+        },
+        {
+          h: 'Enfants',
+          p: ['Pintsu ne s’adresse pas aux enfants de moins de 13 ans.'],
+        },
+        rights.fr,
+        changes.fr,
+      ],
+    },
+  },
 };

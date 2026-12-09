@@ -177,6 +177,23 @@ export const apps: AppEntry[] = [
     hasPage: true,
   },
   {
+    slug: 'pintsu',
+    name: 'Pintsu',
+    initial: 'P',
+    bg: '#1B1A1F',
+    fg: '#FF5B4E',
+    kinds: ['android', 'ios'],
+    platform: { en: 'Android · iOS', fr: 'Android · iOS' },
+    desc: {
+      en: 'Photo collage maker. Up to 12 photos, layouts you resize by dragging the lines, and per-photo edits. No ads, no account.',
+      fr: 'Créateur de collages photo. Jusqu’à 12 photos, des mises en page à redimensionner en glissant les lignes, et des retouches photo par photo. Sans pub, sans compte.',
+    },
+    // Uncomment when Pintsu is public (App Store ID from App Store Connect > App Information > Apple ID).
+    // playUrl: play('com.galernestudio.pintsu'),
+    // appStoreUrl: appStore('XXXXXXXXXX'),
+    hasPage: true,
+  },
+  {
     slug: 'gardien',
     name: 'Gardien',
     initial: 'G',
@@ -222,7 +239,7 @@ export const counts = {
 export interface AppPageData {
   tagline: Record<Lang, string>;
   meta: Record<Lang, string>;
-  features: { icon: 'scan' | 'cards' | 'lock' | 'book' | 'hint' | 'trophy' | 'calc' | 'globe' | 'mic' | 'sparkle' | 'play' | 'clock'; title: Record<Lang, string>; body: Record<Lang, string> }[];
+  features: { icon: 'scan' | 'cards' | 'lock' | 'book' | 'hint' | 'trophy' | 'calc' | 'globe' | 'mic' | 'sparkle' | 'play' | 'clock' | 'grid' | 'share'; title: Record<Lang, string>; body: Record<Lang, string> }[];
   supportHint: Record<Lang, string>;
   /** Optional text for the privacy card (defaults to the ads-and-consent one) */
   privacyBlurb?: Record<Lang, string>;
@@ -239,6 +256,60 @@ export interface AppPageData {
 }
 
 export const appPages: Record<string, AppPageData> = {
+  pintsu: {
+    tagline: {
+      en: 'Turn your photos into clean, balanced collages in seconds. Pick up to 12 photos, drag the lines to resize, tap a photo to edit it.',
+      fr: 'Transformez vos photos en collages nets et équilibrés en quelques secondes. Choisissez jusqu’à 12 photos, glissez les lignes pour redimensionner, touchez une photo pour la retoucher.',
+    },
+    meta: { en: 'Free · No ads · Android · iOS', fr: 'Gratuit · Sans pub · Android · iOS' },
+    iconBg: '#1B1A1F',
+    iconFg: '#FF5B4E',
+    category: 'PhotographyApplication',
+    languages: ['en'],
+    screenshots: [],
+    supportHint: {
+      en: 'A layout you would like, a bug, or a photo that won’t load? Write to us.',
+      fr: 'Une mise en page qui vous manque, un bug, ou une photo qui ne se charge pas ? Écrivez-nous.',
+    },
+    privacyBlurb: {
+      en: 'Pintsu works offline. No account, no ads, no tracking: your photos and collages never leave your phone unless you share them yourself. Read exactly what Pintsu does with your data.',
+      fr: 'Pintsu fonctionne hors ligne. Pas de compte, pas de publicité, pas de pistage : vos photos et vos collages ne quittent jamais votre téléphone, sauf si vous les partagez vous-même. Découvrez précisément ce que Pintsu fait de vos données.',
+    },
+    features: [
+      {
+        icon: 'grid',
+        title: { en: 'Layouts that adapt', fr: 'Des mises en page qui s’adaptent' },
+        body: {
+          en: 'Grids, big + small and strips for 1 to 12 photos, in 1:1, 4:5, 3:4, 9:16, 2:3, 4:3 or 3:2. Drag the dividers to resize each part freely.',
+          fr: 'Grilles, grande + petites et bandes pour 1 à 12 photos, en 1:1, 4:5, 3:4, 9:16, 2:3, 4:3 ou 3:2. Glissez les séparateurs pour redimensionner chaque zone librement.',
+        },
+      },
+      {
+        icon: 'sparkle',
+        title: { en: 'Edit each photo', fr: 'Retouchez chaque photo' },
+        body: {
+          en: 'Zoom, reposition, rotate and flip. Seven filters, brightness, contrast and saturation. Swap or replace a photo in one tap.',
+          fr: 'Zoom, recadrage, rotation et symétrie. Sept filtres, luminosité, contraste et saturation. Échangez ou remplacez une photo en un geste.',
+        },
+      },
+      {
+        icon: 'share',
+        title: { en: 'Save and share', fr: 'Enregistrez et partagez' },
+        body: {
+          en: 'Spacing, rounded corners, border and background color, then a high resolution export to your photos or any app. Recent collages stay editable.',
+          fr: 'Espacement, coins arrondis, bordure et couleur de fond, puis un export haute résolution vers vos photos ou n’importe quelle appli. Les collages récents restent modifiables.',
+        },
+      },
+      {
+        icon: 'lock',
+        title: { en: 'Offline and private', fr: 'Hors ligne et privé' },
+        body: {
+          en: 'No account, no ads, no tracking. Pintsu only sees the photos you pick, and nothing is ever uploaded.',
+          fr: 'Pas de compte, pas de publicité, pas de pistage. Pintsu ne voit que les photos que vous choisissez, et rien n’est jamais envoyé.',
+        },
+      },
+    ],
+  },
   tallika: {
     tagline: {
       en: 'Keep count of every cent. Tallika is a budget app kept like an account book: note an expense in two taps, see where your money goes, and keep everything on your phone.',

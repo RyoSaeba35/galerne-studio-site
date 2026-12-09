@@ -20,6 +20,8 @@ interface AppTerms {
   tips?: boolean;
   /** Minimum age set in the Play Console target audience */
   minAge?: number;
+  /** Also distributed on the App Store (iOS) */
+  appStore?: boolean;
 }
 
 export const termsApps: Record<string, AppTerms> = {
@@ -31,6 +33,7 @@ export const termsApps: Record<string, AppTerms> = {
   // Plume has a subscription and a lifetime purchase: its own text, in terms-plume.ts.
   plume: { name: 'Plume', updated: '2026-12-08', ads: false, minAge: 13 },
   tallika: { name: 'Tallika', updated: '2026-12-01', ads: false },
+  pintsu: { name: 'Pintsu', updated: '2026-12-09', ads: false, appStore: true },
 };
 
 const p = publisher;
@@ -40,6 +43,7 @@ export function termsFor(slug: string, lang: Lang): Section[] {
   if (slug === 'plume') return plumeTerms(lang);
   const app = termsApps[slug];
   const n = app.name;
+  const ios = !!app.appStore;
 
   if (lang === 'fr') {
     return [
@@ -53,8 +57,10 @@ export function termsFor(slug: string, lang: Lang): Section[] {
       {
         h: 'Objet et acceptation',
         p: [
-          `Les présentes conditions d’utilisation encadrent l’utilisation de l’application ${n}, distribuée sur Google Play. En installant ou en utilisant l’application, vous les acceptez. Si vous ne les acceptez pas, n’utilisez pas l’application.`,
-          'Les conditions de Google Play s’appliquent également au téléchargement et à tout achat effectué via Google Play.',
+          `Les présentes conditions d’utilisation encadrent l’utilisation de l’application ${n}, distribuée sur ${ios ? 'Google Play et l’App Store' : 'Google Play'}. En installant ou en utilisant l’application, vous les acceptez. Si vous ne les acceptez pas, n’utilisez pas l’application.`,
+          ios
+            ? 'Les conditions de Google Play ou de l’App Store (dont le contrat de licence d’utilisateur final standard d’Apple) s’appliquent également au téléchargement et à tout achat effectué via ces boutiques.'
+            : 'Les conditions de Google Play s’appliquent également au téléchargement et à tout achat effectué via Google Play.',
           ...(app.minAge
             ? [`${n} est destinée aux personnes âgées de ${app.minAge} ans et plus. Si vous avez moins de 18 ans, utilisez l’application avec l’accord d’un parent ou d’un tuteur, en particulier avant tout pourboire.`]
             : []),
@@ -63,7 +69,7 @@ export function termsFor(slug: string, lang: Lang): Section[] {
       {
         h: 'Prix',
         p: [
-          `${n} est gratuite. ${app.ads ? 'Elle est financée par la publicité, comme indiqué dans sa politique de confidentialité. ' : ''}Si un achat intégré est proposé un jour, son prix et son contenu seront affichés avant la validation, et le paiement sera traité par Google Play.`,
+          `${n} est gratuite. ${app.ads ? 'Elle est financée par la publicité, comme indiqué dans sa politique de confidentialité. ' : ''}Si un achat intégré est proposé un jour, son prix et son contenu seront affichés avant la validation, et le paiement sera traité par ${ios ? 'Google Play ou l’App Store' : 'Google Play'}.`,
           ...(app.tips
             ? ['Vous pouvez, si vous le souhaitez, laisser un pourboire pour soutenir le développement. Il est entièrement facultatif, ne débloque aucune fonction ni aucun contenu, et toute l’application reste disponible sans pourboire. Le montant, taxes comprises, est affiché par Google Play avant la validation, et le paiement est traité par Google Play. Les remboursements suivent la politique de Google Play et les droits que vous accorde la loi.']
             : []),
@@ -108,7 +114,7 @@ export function termsFor(slug: string, lang: Lang): Section[] {
       {
         h: 'Modification et fin',
         p: [
-          'Nous pouvons modifier ces conditions. La nouvelle version est publiée sur cette page avec sa date. En cas de changement important, nous l’indiquerons dans l’application ou sur sa fiche Google Play.',
+          `Nous pouvons modifier ces conditions. La nouvelle version est publiée sur cette page avec sa date. En cas de changement important, nous l’indiquerons dans l’application ou sur sa fiche ${ios ? 'Google Play ou App Store' : 'Google Play'}.`,
           'Vous pouvez cesser d’utiliser l’application à tout moment en la désinstallant.',
         ],
       },
@@ -134,8 +140,10 @@ export function termsFor(slug: string, lang: Lang): Section[] {
     {
       h: 'Scope and acceptance',
       p: [
-        `These terms of use govern your use of the ${n} app, distributed on Google Play. By installing or using the app, you accept them. If you do not accept them, do not use the app.`,
-        'Google Play’s terms also apply to the download and to any purchase made through Google Play.',
+        `These terms of use govern your use of the ${n} app, distributed on ${ios ? 'Google Play and the App Store' : 'Google Play'}. By installing or using the app, you accept them. If you do not accept them, do not use the app.`,
+        ios
+          ? 'The terms of Google Play or the App Store (including Apple’s standard Licensed Application End User License Agreement) also apply to the download and to any purchase made through these stores.'
+          : 'Google Play’s terms also apply to the download and to any purchase made through Google Play.',
         ...(app.minAge
           ? [`${n} is intended for people aged ${app.minAge} and over. If you are under 18, use the app with the agreement of a parent or guardian, especially before giving a tip.`]
           : []),
@@ -144,7 +152,7 @@ export function termsFor(slug: string, lang: Lang): Section[] {
     {
       h: 'Price',
       p: [
-        `${n} is free. ${app.ads ? 'It is funded by advertising, as described in its privacy policy. ' : ''}If an in-app purchase is ever offered, its price and content will be shown before you confirm, and payment will be handled by Google Play.`,
+        `${n} is free. ${app.ads ? 'It is funded by advertising, as described in its privacy policy. ' : ''}If an in-app purchase is ever offered, its price and content will be shown before you confirm, and payment will be handled by ${ios ? 'Google Play or the App Store' : 'Google Play'}.`,
         ...(app.tips
           ? ['You can, if you wish, leave a tip to support development. Tips are entirely optional, unlock no feature or content, and the whole app stays available without one. The amount, taxes included, is shown by Google Play before you confirm, and payment is handled by Google Play. Refunds follow Google Play’s policy and your statutory rights.']
           : []),
@@ -189,7 +197,7 @@ export function termsFor(slug: string, lang: Lang): Section[] {
     {
       h: 'Changes and ending',
       p: [
-        'We may change these terms. The new version is published on this page with its date. For significant changes, we will say so in the app or on its Google Play listing.',
+        `We may change these terms. The new version is published on this page with its date. For significant changes, we will say so in the app or on its ${ios ? 'Google Play or App Store' : 'Google Play'} listing.`,
         'You can stop using the app at any time by uninstalling it.',
       ],
     },
