@@ -27,6 +27,7 @@ interface AppTerms {
 export const termsApps: Record<string, AppTerms> = {
   fidele: { name: 'Fidèle', updated: '2026-11-05', ads: true },
   'kotoba-ciphers': { name: 'Kotoba Ciphers', updated: '2026-11-05', ads: true },
+  flecheo: { name: 'Fléchéo', updated: '2026-12-12', ads: true },
   kioku: { name: 'Kioku', updated: '2026-11-13', ads: true, tips: true, minAge: 13 },
   // Souffle has an account and a subscription: its own text, in terms-souffle.ts.
   souffle: { name: 'Souffle', updated: '2026-11-10', ads: false },

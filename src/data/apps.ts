@@ -115,6 +115,21 @@ export const apps: AppEntry[] = [
     hasPage: true,
   },
   {
+    slug: 'flecheo',
+    name: 'Fléchéo',
+    initial: 'F',
+    bg: '#1E3A5F',
+    fg: '#FFFFFF',
+    kinds: ['android'],
+    platform: { en: 'Android · Game · French only', fr: 'Android · Jeu' },
+    desc: {
+      en: 'French arrow-word puzzles (mots fléchés): over a thousand grids in three levels, with a daily grid and a keyboard made for the game.',
+      fr: 'Des mots fléchés en français : plus de mille grilles en trois niveaux, une grille du jour et un clavier pensé pour le jeu.',
+    },
+    playUrl: play('com.galernestudio.flecheo'),
+    hasPage: true,
+  },
+  {
     slug: 'souffle',
     name: 'Souffle',
     initial: 'S',
@@ -568,6 +583,48 @@ export const appPages: Record<string, AppPageData> = {
         body: {
           en: 'Points, completion rate, best times and achievements. Play in English, French or Japanese.',
           fr: 'Points, taux de réussite, meilleurs temps et succès. Jouez en anglais, français ou japonais.',
+        },
+      },
+    ],
+  },
+  flecheo: {
+    tagline: {
+      en: 'French arrow words, made for your phone. Over a thousand grids, a daily grid and a keyboard built for the game.',
+      fr: 'Les mots fléchés, pensés pour le téléphone. Plus de mille grilles, une grille du jour et un clavier fait pour le jeu.',
+    },
+    meta: { en: 'Free with ads · Android · French', fr: 'Gratuit avec publicités · Android · Français' },
+    iconBg: '#1E3A5F',
+    iconFg: '#FFFFFF',
+    category: 'GameApplication',
+    languages: ['fr'],
+    screenshots: [],
+    supportHint: {
+      en: 'A wrong clue or a bug? Write to us.',
+      fr: 'Une définition fausse ou un bug ? Écrivez-nous.',
+    },
+    features: [
+      {
+        icon: 'grid',
+        title: { en: 'Three levels', fr: 'Trois niveaux' },
+        body: {
+          en: 'Easy, medium and hard grids, with new grids added regularly.',
+          fr: 'Des grilles faciles, moyennes et difficiles, avec de nouvelles grilles ajoutées régulièrement.',
+        },
+      },
+      {
+        icon: 'clock',
+        title: { en: 'Daily grid', fr: 'Grille du jour' },
+        body: {
+          en: 'A new grid every day, with your streak and stats saved on your phone.',
+          fr: 'Une nouvelle grille chaque jour, avec votre série et vos statistiques enregistrées sur votre téléphone.',
+        },
+      },
+      {
+        icon: 'hint',
+        title: { en: 'A keyboard for the game', fr: 'Un clavier pour le jeu' },
+        body: {
+          en: 'AZERTY, QWERTY or ABC, with direction, check and hint keys. Works on phones and tablets.',
+          fr: 'AZERTY, QWERTY ou ABC, avec touches de direction, de vérification et d’indice. Sur téléphone et tablette.',
         },
       },
     ],

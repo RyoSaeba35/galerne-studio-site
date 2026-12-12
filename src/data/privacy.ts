@@ -198,6 +198,63 @@ export const policies: Record<string, Policy> = {
       ],
     },
   },
+  flecheo: {
+    updated: '2026-12-12',
+    sections: {
+      en: [
+        controller.en,
+        {
+          h: 'Gameplay data',
+          p: ['Fléchéo has no account. Your grids in progress, completed grids, times, hints used, daily streak, statistics and settings are stored only on your device. We never receive your game data.'],
+        },
+        {
+          h: 'Grid server',
+          p: ['The app downloads new grid packs from our server. Our server sees your IP address as part of the network connection. It appears only in short-lived technical logs, used for security and troubleshooting and automatically overwritten. No identifier and no game data is sent with these requests.'],
+        },
+        {
+          h: 'Service providers',
+          ul: [
+            'Oracle (Oracle Cloud Infrastructure): hosting of our grid and ad servers, in France.',
+            'Wasabi: storage of our own ad images.',
+            'Unity Technologies (LevelPlay) and its partner networks: advertising, see below.',
+          ],
+        },
+        ads.en,
+        {
+          h: 'Children',
+          p: ['Fléchéo is not directed at children under 13.'],
+        },
+        rights.en,
+        changes.en,
+      ],
+      fr: [
+        controller.fr,
+        {
+          h: 'Données de jeu',
+          p: ['Fléchéo n’a pas de compte. Vos grilles en cours, grilles terminées, temps, indices utilisés, série de grilles du jour, statistiques et réglages sont stockés uniquement sur votre appareil. Nous ne recevons jamais vos données de jeu.'],
+        },
+        {
+          h: 'Serveur des grilles',
+          p: ['L’application télécharge de nouveaux paquets de grilles depuis notre serveur. Notre serveur voit votre adresse IP du fait de la connexion réseau. Elle n’apparaît que dans des journaux techniques de courte durée, utilisés pour la sécurité et le dépannage et écrasés automatiquement. Aucun identifiant ni aucune donnée de jeu n’est envoyé avec ces requêtes.'],
+        },
+        {
+          h: 'Prestataires',
+          ul: [
+            'Oracle (Oracle Cloud Infrastructure) : hébergement de nos serveurs de grilles et de publicités, en France.',
+            'Wasabi : stockage des images de nos propres publicités.',
+            'Unity Technologies (LevelPlay) et ses régies partenaires : publicité, voir ci-dessous.',
+          ],
+        },
+        ads.fr,
+        {
+          h: 'Enfants',
+          p: ['Fléchéo ne s’adresse pas aux enfants de moins de 13 ans.'],
+        },
+        rights.fr,
+        changes.fr,
+      ],
+    },
+  },
   souffle: {
     updated: '2026-11-10',
     sections: {
