@@ -72,8 +72,8 @@ const pintsuAds = {
     id: 'ads',
     p: [
       'Pintsu shows one ad, on the screen that appears after you save a collage. Ads come from two sources: Unity LevelPlay, an ad mediation service operated by Unity Technologies that selects ads from several advertising networks (including Google AdMob, Unity Ads and ironSource Ads), and Galerne Studio’s own ad server, which promotes our apps and partner offers. Ads never see your photos or collages.',
-      'When you first open the app in the European Economic Area, the United Kingdom or Switzerland, a consent form from Google lets you choose whether ads can be personalised. With your consent, LevelPlay and its partner networks may use your device’s advertising ID (Android), your IP address, approximate location derived from it, device information and your interactions with ads to personalise ads and measure their performance. Without consent, ads are not personalised, and limited data is still used for frequency capping, fraud prevention and aggregated reporting.',
-      'On iPhone, Pintsu never asks for permission to track you, so the advertising identifier (IDFA) is not available to the app or to ad networks, and ads are not based on your activity in other companies’ apps or websites.',
+      'When you first open the app in the European Economic Area, the United Kingdom or Switzerland, a consent form from Google lets you choose whether ads can be personalised. With your consent, LevelPlay and its partner networks may use your device’s advertising ID, your IP address, approximate location derived from it, device information and your interactions with ads to personalise ads and measure their performance. Without consent, ads are not personalised, and limited data is still used for frequency capping, fraud prevention and aggregated reporting.',
+      'On iPhone, Pintsu shows Apple’s “Allow Pintsu to track your activity” prompt once, after the consent form. If you allow it, the advertising identifier (IDFA) is shared with LevelPlay and its partner networks to personalise ads and measure them across apps and websites of other companies. If you ask Pintsu not to track, the IDFA is not available and ads are not personalised with it. You can change this at any time in Settings > Privacy & Security > Tracking.',
       'Our own ad server receives the app name and ad placement with each request, and sees your IP address as part of the network connection. It counts impressions and clicks per ad and does not build a profile of you. Ad images are downloaded from our storage provider.',
       'To recognise our own test devices, the app reads your advertising ID on Android, or the vendor identifier that iOS gives to our apps on iPhone, and compares it on the device with a built-in list. It is never sent to us.',
       'You can change your consent choice at any time in Pintsu > Settings > Ad privacy choices (shown where the law requires it). On Android you can reset or delete your advertising ID in your device settings. Unity’s privacy policy: unity.com/legal/game-player-and-app-user-privacy-policy. Google’s: policies.google.com/privacy.',
@@ -84,8 +84,8 @@ const pintsuAds = {
     id: 'ads',
     p: [
       'Pintsu affiche une publicité, sur l’écran qui apparaît après l’enregistrement d’un collage. Les publicités proviennent de deux sources : Unity LevelPlay, un service de médiation publicitaire exploité par Unity Technologies qui sélectionne des annonces auprès de plusieurs régies (dont Google AdMob, Unity Ads et ironSource Ads), et le serveur publicitaire de Galerne Studio, qui fait la promotion de nos applications et d’offres partenaires. Les publicités n’ont jamais accès à vos photos ni à vos collages.',
-      'À la première ouverture de l’application dans l’Espace économique européen, au Royaume-Uni ou en Suisse, un formulaire de consentement de Google vous permet de choisir si les publicités peuvent être personnalisées. Avec votre consentement, LevelPlay et ses régies partenaires peuvent utiliser l’identifiant publicitaire de votre appareil (Android), votre adresse IP, la localisation approximative qui en découle, des informations sur l’appareil et vos interactions avec les publicités pour les personnaliser et en mesurer les performances. Sans consentement, les publicités ne sont pas personnalisées, et des données limitées restent utilisées pour plafonner leur fréquence, lutter contre la fraude et produire des statistiques agrégées.',
-      'Sur iPhone, Pintsu ne demande jamais l’autorisation de vous suivre : l’identifiant publicitaire (IDFA) n’est donc accessible ni à l’application ni aux régies, et les publicités ne reposent pas sur votre activité dans les applications ou sites d’autres entreprises.',
+      'À la première ouverture de l’application dans l’Espace économique européen, au Royaume-Uni ou en Suisse, un formulaire de consentement de Google vous permet de choisir si les publicités peuvent être personnalisées. Avec votre consentement, LevelPlay et ses régies partenaires peuvent utiliser l’identifiant publicitaire de votre appareil, votre adresse IP, la localisation approximative qui en découle, des informations sur l’appareil et vos interactions avec les publicités pour les personnaliser et en mesurer les performances. Sans consentement, les publicités ne sont pas personnalisées, et des données limitées restent utilisées pour plafonner leur fréquence, lutter contre la fraude et produire des statistiques agrégées.',
+      'Sur iPhone, Pintsu affiche une fois la demande d’Apple « Autoriser Pintsu à suivre votre activité », après le formulaire de consentement. Si vous l’autorisez, l’identifiant publicitaire (IDFA) est partagé avec LevelPlay et ses régies partenaires pour personnaliser les publicités et les mesurer dans les applications et sites d’autres entreprises. Si vous demandez à Pintsu de ne pas vous suivre, l’IDFA n’est pas accessible et les publicités ne sont pas personnalisées avec lui. Vous pouvez changer ce choix à tout moment dans Réglages > Confidentialité et sécurité > Suivi.',
       'Notre propre serveur publicitaire reçoit, à chaque requête, le nom de l’application et l’emplacement publicitaire, et voit votre adresse IP du fait de la connexion réseau. Il compte les affichages et les clics par publicité et ne constitue aucun profil vous concernant. Les images publicitaires sont téléchargées depuis notre prestataire de stockage.',
       'Pour reconnaître nos propres appareils de test, l’application lit votre identifiant publicitaire sur Android, ou l’identifiant fournisseur qu’iOS attribue à nos applications sur iPhone, et le compare sur l’appareil à une liste intégrée. Il ne nous est jamais transmis.',
       'Vous pouvez modifier votre choix à tout moment dans Pintsu > Réglages > Confidentialité des annonces (affiché lorsque la loi l’exige). Sur Android, vous pouvez réinitialiser ou supprimer votre identifiant publicitaire dans les réglages de l’appareil. Politique de confidentialité de Unity : unity.com/legal/game-player-and-app-user-privacy-policy. Celle de Google : policies.google.com/privacy.',
@@ -1064,7 +1064,7 @@ export const policies: Record<string, Policy> = {
           h: 'In short',
           ul: [
             'Pintsu makes collages entirely on your phone. Your photos and collages are never sent to us or to anyone else.',
-            'No account and no analytics. The app shows ads (see Advertising); on iPhone it never asks to track you.',
+            'No account and no analytics. The app shows ads (see Advertising); on iPhone, ads are personalised only if you allow tracking.',
             'The app uses the internet only for ads. Sharing opens other apps only when you ask (share menu).',
             'Uninstalling the app deletes everything it stored.',
           ],
@@ -1088,7 +1088,7 @@ export const policies: Record<string, Policy> = {
           ul: [
             'Photos: to pick the photos for a collage (system picker) and to save the finished collage to your library.',
             'Internet: only to load ads.',
-            'Advertising ID (Android): used by the ad networks, see Advertising.',
+            'Advertising ID (Android) and Tracking (iPhone, only if you allow it): used by the ad networks, see Advertising.',
             'Pintsu does not access your contacts, precise location, camera or microphone.',
           ],
         },
@@ -1125,7 +1125,7 @@ export const policies: Record<string, Policy> = {
         {
           h: 'Why we process your data (legal bases)',
           ul: [
-            'Personalised ads: your consent, which you can withdraw at any time.',
+            'Personalised ads and, on iPhone, tracking: your consent, which you can withdraw at any time.',
             'Non-personalised ads, our own ads, ad measurement and fraud prevention: our legitimate interest in funding a free app.',
             'Answering your messages: steps you asked us to take, or our legitimate interest in supporting the app.',
           ],
@@ -1164,7 +1164,7 @@ export const policies: Record<string, Policy> = {
           h: 'En bref',
           ul: [
             'Pintsu crée vos collages entièrement sur votre téléphone. Vos photos et vos collages ne sont jamais envoyés, ni à nous ni à personne.',
-            'Pas de compte et pas de statistiques d’usage. L’application affiche des publicités (voir Publicité) ; sur iPhone, elle ne demande jamais à vous suivre.',
+            'Pas de compte et pas de statistiques d’usage. L’application affiche des publicités (voir Publicité) ; sur iPhone, elles ne sont personnalisées que si vous autorisez le suivi.',
             'L’application utilise internet uniquement pour les publicités. Le partage ouvre d’autres applications seulement quand vous le demandez (menu de partage).',
             'Désinstaller l’application supprime tout ce qu’elle a enregistré.',
           ],
@@ -1188,7 +1188,7 @@ export const policies: Record<string, Policy> = {
           ul: [
             'Photos : pour choisir les photos d’un collage (sélecteur du système) et enregistrer le collage terminé dans votre photothèque.',
             'Internet : uniquement pour charger les publicités.',
-            'Identifiant publicitaire (Android) : utilisé par les régies, voir Publicité.',
+            'Identifiant publicitaire (Android) et Suivi (iPhone, seulement si vous l’autorisez) : utilisés par les régies, voir Publicité.',
             'Pintsu n’accède ni à vos contacts, ni à votre position précise, ni à l’appareil photo, ni au micro.',
           ],
         },
@@ -1225,7 +1225,7 @@ export const policies: Record<string, Policy> = {
         {
           h: 'Pourquoi nous traitons vos données (bases légales)',
           ul: [
-            'Publicités personnalisées : votre consentement, que vous pouvez retirer à tout moment.',
+            'Publicités personnalisées et, sur iPhone, suivi : votre consentement, que vous pouvez retirer à tout moment.',
             'Publicités non personnalisées, nos propres publicités, mesure des publicités et lutte contre la fraude : notre intérêt légitime à financer une application gratuite.',
             'Réponse à vos messages : mesures prises à votre demande, ou notre intérêt légitime à assurer l’assistance de l’application.',
           ],

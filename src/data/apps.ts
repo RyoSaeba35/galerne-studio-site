@@ -287,8 +287,8 @@ export const appPages: Record<string, AppPageData> = {
       fr: 'Une mise en page qui vous manque, un bug, ou une photo qui ne se charge pas ? Écrivez-nous.',
     },
     privacyBlurb: {
-      en: 'No account, and your photos and collages never leave your phone unless you share them yourself. Pintsu is free thanks to one ad after you save a collage; on iPhone it never asks to track you. Read exactly what Pintsu does with your data.',
-      fr: 'Pas de compte, et vos photos et vos collages ne quittent jamais votre téléphone, sauf si vous les partagez vous-même. Pintsu est gratuite grâce à une publicité après l’enregistrement d’un collage ; sur iPhone, elle ne demande jamais à vous suivre. Découvrez précisément ce que Pintsu fait de vos données.',
+      en: 'No account, and your photos and collages never leave your phone unless you share them yourself. Pintsu is free thanks to one ad after you save a collage, personalised only if you agree. Read exactly what Pintsu does with your data.',
+      fr: 'Pas de compte, et vos photos et vos collages ne quittent jamais votre téléphone, sauf si vous les partagez vous-même. Pintsu est gratuite grâce à une publicité après l’enregistrement d’un collage, personnalisée seulement si vous l’acceptez. Découvrez précisément ce que Pintsu fait de vos données.',
     },
     features: [
       {
