@@ -287,8 +287,8 @@ export const appPages: Record<string, AppPageData> = {
       fr: 'Une mise en page qui vous manque, un bug, ou une photo qui ne se charge pas ? Écrivez-nous.',
     },
     privacyBlurb: {
-      en: 'Pintsu works offline. No account, no ads, no tracking: your photos and collages never leave your phone unless you share them yourself. Read exactly what Pintsu does with your data.',
-      fr: 'Pintsu fonctionne hors ligne. Pas de compte, pas de publicité, pas de pistage : vos photos et vos collages ne quittent jamais votre téléphone, sauf si vous les partagez vous-même. Découvrez précisément ce que Pintsu fait de vos données.',
+      en: 'No account, and your photos and collages never leave your phone unless you share them yourself. Pintsu is free thanks to one ad after you save a collage; on iPhone it never asks to track you. Read exactly what Pintsu does with your data.',
+      fr: 'Pas de compte, et vos photos et vos collages ne quittent jamais votre téléphone, sauf si vous les partagez vous-même. Pintsu est gratuite grâce à une publicité après l’enregistrement d’un collage ; sur iPhone, elle ne demande jamais à vous suivre. Découvrez précisément ce que Pintsu fait de vos données.',
     },
     features: [
       {
@@ -303,8 +303,8 @@ export const appPages: Record<string, AppPageData> = {
         icon: 'sparkle',
         title: { en: 'Edit each photo', fr: 'Retouchez chaque photo' },
         body: {
-          en: 'Zoom, reposition, rotate and flip. Seven filters, brightness, contrast and saturation. Swap or replace a photo in one tap.',
-          fr: 'Zoom, recadrage, rotation et symétrie. Sept filtres, luminosité, contraste et saturation. Échangez ou remplacez une photo en un geste.',
+          en: 'Zoom, reposition, rotate and flip. Seven filters, brightness, contrast and saturation. Add text in your own font and color, and swap or replace a photo in one tap.',
+          fr: 'Zoom, recadrage, rotation et symétrie. Sept filtres, luminosité, contraste et saturation. Ajoutez du texte avec la police et la couleur de votre choix, et échangez ou remplacez une photo en un geste.',
         },
       },
       {
@@ -317,10 +317,10 @@ export const appPages: Record<string, AppPageData> = {
       },
       {
         icon: 'lock',
-        title: { en: 'Offline and private', fr: 'Hors ligne et privé' },
+        title: { en: 'Private by design', fr: 'Privé par conception' },
         body: {
-          en: 'No account, no ads, no tracking. Pintsu only sees the photos you pick, and nothing is ever uploaded.',
-          fr: 'Pas de compte, pas de publicité, pas de pistage. Pintsu ne voit que les photos que vous choisissez, et rien n’est jamais envoyé.',
+          en: 'No account. Pintsu only sees the photos you pick, and your photos and collages are never uploaded.',
+          fr: 'Pas de compte. Pintsu ne voit que les photos que vous choisissez, et vos photos et collages ne sont jamais envoyés.',
         },
       },
     ],

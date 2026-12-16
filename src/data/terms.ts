@@ -34,7 +34,7 @@ export const termsApps: Record<string, AppTerms> = {
   // Plume has a subscription and a lifetime purchase: its own text, in terms-plume.ts.
   plume: { name: 'Plume', updated: '2026-12-08', ads: false, minAge: 13 },
   tallika: { name: 'Tallika', updated: '2026-12-01', ads: false },
-  pintsu: { name: 'Pintsu', updated: '2026-12-09', ads: false, appStore: true },
+  pintsu: { name: 'Pintsu', updated: '2026-12-16', ads: true, appStore: true },
 };
 
 const p = publisher;

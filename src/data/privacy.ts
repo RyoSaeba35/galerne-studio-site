@@ -65,6 +65,34 @@ const changes = {
   fr: { h: 'Modifications', p: ['En cas de modification, la nouvelle version sera publiée sur cette page avec une date mise à jour.'] },
 };
 
+// Pintsu runs on Android and iPhone, so its ad section covers both.
+const pintsuAds = {
+  en: {
+    h: 'Advertising',
+    id: 'ads',
+    p: [
+      'Pintsu shows one ad, on the screen that appears after you save a collage. Ads come from two sources: Unity LevelPlay, an ad mediation service operated by Unity Technologies that selects ads from several advertising networks (including Google AdMob, Unity Ads and ironSource Ads), and Galerne Studio’s own ad server, which promotes our apps and partner offers. Ads never see your photos or collages.',
+      'When you first open the app in the European Economic Area, the United Kingdom or Switzerland, a consent form from Google lets you choose whether ads can be personalised. With your consent, LevelPlay and its partner networks may use your device’s advertising ID (Android), your IP address, approximate location derived from it, device information and your interactions with ads to personalise ads and measure their performance. Without consent, ads are not personalised, and limited data is still used for frequency capping, fraud prevention and aggregated reporting.',
+      'On iPhone, Pintsu never asks for permission to track you, so the advertising identifier (IDFA) is not available to the app or to ad networks, and ads are not based on your activity in other companies’ apps or websites.',
+      'Our own ad server receives the app name and ad placement with each request, and sees your IP address as part of the network connection. It counts impressions and clicks per ad and does not build a profile of you. Ad images are downloaded from our storage provider.',
+      'To recognise our own test devices, the app reads your advertising ID on Android, or the vendor identifier that iOS gives to our apps on iPhone, and compares it on the device with a built-in list. It is never sent to us.',
+      'You can change your consent choice at any time in Pintsu > Settings > Ad privacy choices (shown where the law requires it). On Android you can reset or delete your advertising ID in your device settings. Unity’s privacy policy: unity.com/legal/game-player-and-app-user-privacy-policy. Google’s: policies.google.com/privacy.',
+    ],
+  },
+  fr: {
+    h: 'Publicité',
+    id: 'ads',
+    p: [
+      'Pintsu affiche une publicité, sur l’écran qui apparaît après l’enregistrement d’un collage. Les publicités proviennent de deux sources : Unity LevelPlay, un service de médiation publicitaire exploité par Unity Technologies qui sélectionne des annonces auprès de plusieurs régies (dont Google AdMob, Unity Ads et ironSource Ads), et le serveur publicitaire de Galerne Studio, qui fait la promotion de nos applications et d’offres partenaires. Les publicités n’ont jamais accès à vos photos ni à vos collages.',
+      'À la première ouverture de l’application dans l’Espace économique européen, au Royaume-Uni ou en Suisse, un formulaire de consentement de Google vous permet de choisir si les publicités peuvent être personnalisées. Avec votre consentement, LevelPlay et ses régies partenaires peuvent utiliser l’identifiant publicitaire de votre appareil (Android), votre adresse IP, la localisation approximative qui en découle, des informations sur l’appareil et vos interactions avec les publicités pour les personnaliser et en mesurer les performances. Sans consentement, les publicités ne sont pas personnalisées, et des données limitées restent utilisées pour plafonner leur fréquence, lutter contre la fraude et produire des statistiques agrégées.',
+      'Sur iPhone, Pintsu ne demande jamais l’autorisation de vous suivre : l’identifiant publicitaire (IDFA) n’est donc accessible ni à l’application ni aux régies, et les publicités ne reposent pas sur votre activité dans les applications ou sites d’autres entreprises.',
+      'Notre propre serveur publicitaire reçoit, à chaque requête, le nom de l’application et l’emplacement publicitaire, et voit votre adresse IP du fait de la connexion réseau. Il compte les affichages et les clics par publicité et ne constitue aucun profil vous concernant. Les images publicitaires sont téléchargées depuis notre prestataire de stockage.',
+      'Pour reconnaître nos propres appareils de test, l’application lit votre identifiant publicitaire sur Android, ou l’identifiant fournisseur qu’iOS attribue à nos applications sur iPhone, et le compare sur l’appareil à une liste intégrée. Il ne nous est jamais transmis.',
+      'Vous pouvez modifier votre choix à tout moment dans Pintsu > Réglages > Confidentialité des annonces (affiché lorsque la loi l’exige). Sur Android, vous pouvez réinitialiser ou supprimer votre identifiant publicitaire dans les réglages de l’appareil. Politique de confidentialité de Unity : unity.com/legal/game-player-and-app-user-privacy-policy. Celle de Google : policies.google.com/privacy.',
+    ],
+  },
+};
+
 // Policies ------------------------------------------------------------------
 
 export const policies: Record<string, Policy> = {
@@ -1028,7 +1056,7 @@ export const policies: Record<string, Policy> = {
     },
   },
   pintsu: {
-    updated: '2026-12-09',
+    updated: '2026-12-16',
     sections: {
       en: [
         controller.en,
@@ -1036,8 +1064,8 @@ export const policies: Record<string, Policy> = {
           h: 'In short',
           ul: [
             'Pintsu makes collages entirely on your phone. Your photos and collages are never sent to us or to anyone else.',
-            'No account, no server of ours, no ads, no analytics, no tracking.',
-            'The app does not use the internet. It only opens other apps when you ask it to (share menu).',
+            'No account and no analytics. The app shows ads (see Advertising); on iPhone it never asks to track you.',
+            'The app uses the internet only for ads. Sharing opens other apps only when you ask (share menu).',
             'Uninstalling the app deletes everything it stored.',
           ],
         },
@@ -1059,7 +1087,9 @@ export const policies: Record<string, Policy> = {
           h: 'Permissions',
           ul: [
             'Photos: to pick the photos for a collage (system picker) and to save the finished collage to your library.',
-            'Pintsu does not access your contacts, location, camera, microphone or the internet.',
+            'Internet: only to load ads.',
+            'Advertising ID (Android): used by the ad networks, see Advertising.',
+            'Pintsu does not access your contacts, precise location, camera or microphone.',
           ],
         },
         {
@@ -1079,6 +1109,9 @@ export const policies: Record<string, Policy> = {
           p: ['We do not sell or share your data. Apart from you, only these parties can see anything:'],
           ul: [
             'Google (Google Play) on Android and Apple (App Store) on iPhone: installation and updates, under their own privacy policies.',
+            'Unity Technologies (LevelPlay) and its partner networks, including Google AdMob: advertising and consent management, see Advertising.',
+            'Oracle (Oracle Cloud Infrastructure): hosting of our ad server, in France.',
+            'Wasabi: storage of our own ad images.',
             'Our email provider: messages you send to contact@galernestudio.com.',
             'The app you choose to share a collage with, if you share one.',
           ],
@@ -1086,17 +1119,23 @@ export const policies: Record<string, Policy> = {
         {
           h: 'Transfers outside the EU',
           p: [
-            'Google and Apple may process data related to installs and updates in the United States, under the European Commission’s standard contractual clauses and the EU-U.S. Data Privacy Framework.',
+            'Google, Apple, Unity and its advertising partners may process data in the United States and other countries outside the EU, under the European Commission’s standard contractual clauses and, where applicable, the EU-U.S. Data Privacy Framework.',
           ],
         },
         {
           h: 'Why we process your data (legal bases)',
-          ul: ['Answering your messages: steps you asked us to take, or our legitimate interest in supporting the app.'],
+          ul: [
+            'Personalised ads: your consent, which you can withdraw at any time.',
+            'Non-personalised ads, our own ads, ad measurement and fraud prevention: our legitimate interest in funding a free app.',
+            'Answering your messages: steps you asked us to take, or our legitimate interest in supporting the app.',
+          ],
         },
         {
           h: 'How long we keep it',
           ul: [
             'Photos, collages and settings: on your phone only, until you delete them or uninstall the app. We have no copy.',
+            'Our ad server: counts of impressions and clicks per ad, with no identifier. IP addresses appear only in short-lived technical logs, automatically overwritten.',
+            'Ad networks: according to their own privacy policies.',
             'Support emails: up to 3 years after our last exchange.',
           ],
         },
@@ -1111,6 +1150,7 @@ export const policies: Record<string, Policy> = {
             'Support emails: ask us at contact@galernestudio.com and we will delete them.',
           ],
         },
+        pintsuAds.en,
         {
           h: 'Children',
           p: ['Pintsu is not directed at children under 13.'],
@@ -1124,8 +1164,8 @@ export const policies: Record<string, Policy> = {
           h: 'En bref',
           ul: [
             'Pintsu crée vos collages entièrement sur votre téléphone. Vos photos et vos collages ne sont jamais envoyés, ni à nous ni à personne.',
-            'Pas de compte, pas de serveur chez nous, pas de publicité, pas de statistiques d’usage, pas de pistage.',
-            'L’application n’utilise pas internet. Elle ouvre seulement d’autres applications quand vous le demandez (menu de partage).',
+            'Pas de compte et pas de statistiques d’usage. L’application affiche des publicités (voir Publicité) ; sur iPhone, elle ne demande jamais à vous suivre.',
+            'L’application utilise internet uniquement pour les publicités. Le partage ouvre d’autres applications seulement quand vous le demandez (menu de partage).',
             'Désinstaller l’application supprime tout ce qu’elle a enregistré.',
           ],
         },
@@ -1147,7 +1187,9 @@ export const policies: Record<string, Policy> = {
           h: 'Autorisations',
           ul: [
             'Photos : pour choisir les photos d’un collage (sélecteur du système) et enregistrer le collage terminé dans votre photothèque.',
-            'Pintsu n’accède ni à vos contacts, ni à votre position, ni à l’appareil photo, ni au micro, ni à internet.',
+            'Internet : uniquement pour charger les publicités.',
+            'Identifiant publicitaire (Android) : utilisé par les régies, voir Publicité.',
+            'Pintsu n’accède ni à vos contacts, ni à votre position précise, ni à l’appareil photo, ni au micro.',
           ],
         },
         {
@@ -1167,6 +1209,9 @@ export const policies: Record<string, Policy> = {
           p: ['Nous ne vendons ni ne partageons vos données. En dehors de vous, seuls ces acteurs peuvent voir quelque chose :'],
           ul: [
             'Google (Google Play) sur Android et Apple (App Store) sur iPhone : installation et mises à jour, selon leurs propres politiques de confidentialité.',
+            'Unity Technologies (LevelPlay) et ses régies partenaires, dont Google AdMob : publicité et gestion du consentement, voir Publicité.',
+            'Oracle (Oracle Cloud Infrastructure) : hébergement de notre serveur publicitaire, en France.',
+            'Wasabi : stockage des images de nos propres publicités.',
             'Notre fournisseur d’e-mail : les messages que vous envoyez à contact@galernestudio.com.',
             'L’application avec laquelle vous partagez un collage, si vous en partagez un.',
           ],
@@ -1174,17 +1219,23 @@ export const policies: Record<string, Policy> = {
         {
           h: 'Transferts hors de l’UE',
           p: [
-            'Google et Apple peuvent traiter aux États-Unis des données liées aux installations et aux mises à jour, sur la base des clauses contractuelles types de la Commission européenne et du cadre de protection des données UE-États-Unis (Data Privacy Framework).',
+            'Google, Apple, Unity et ses partenaires publicitaires peuvent traiter des données aux États-Unis et dans d’autres pays hors de l’UE, sur la base des clauses contractuelles types de la Commission européenne et, le cas échéant, du cadre de protection des données UE-États-Unis (Data Privacy Framework).',
           ],
         },
         {
           h: 'Pourquoi nous traitons vos données (bases légales)',
-          ul: ['Réponse à vos messages : mesures prises à votre demande, ou notre intérêt légitime à assurer l’assistance de l’application.'],
+          ul: [
+            'Publicités personnalisées : votre consentement, que vous pouvez retirer à tout moment.',
+            'Publicités non personnalisées, nos propres publicités, mesure des publicités et lutte contre la fraude : notre intérêt légitime à financer une application gratuite.',
+            'Réponse à vos messages : mesures prises à votre demande, ou notre intérêt légitime à assurer l’assistance de l’application.',
+          ],
         },
         {
           h: 'Durées de conservation',
           ul: [
             'Photos, collages et réglages : uniquement sur votre téléphone, jusqu’à ce que vous les supprimiez ou désinstalliez l’application. Nous n’en avons aucune copie.',
+            'Notre serveur publicitaire : nombre d’affichages et de clics par publicité, sans identifiant. Les adresses IP n’apparaissent que dans des journaux techniques de courte durée, écrasés automatiquement.',
+            'Régies publicitaires : selon leurs propres politiques de confidentialité.',
             'E-mails d’assistance : jusqu’à 3 ans après notre dernier échange.',
           ],
         },
@@ -1199,6 +1250,7 @@ export const policies: Record<string, Policy> = {
             'E-mails d’assistance : demandez-le-nous à contact@galernestudio.com et nous les supprimerons.',
           ],
         },
+        pintsuAds.fr,
         {
           h: 'Enfants',
           p: ['Pintsu ne s’adresse pas aux enfants de moins de 13 ans.'],
