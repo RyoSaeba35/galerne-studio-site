@@ -227,27 +227,60 @@ export const policies: Record<string, Policy> = {
     },
   },
   flecheo: {
-    updated: '2026-12-12',
+    updated: '2026-12-18',
     sections: {
       en: [
         controller.en,
         {
-          h: 'Gameplay data',
-          p: ['Fléchéo has no account. Your grids in progress, completed grids, times, hints used, daily streak, statistics and settings are stored only on your device. We never receive your game data.'],
+          h: 'Two versions',
+          p: ['Fléchéo exists as an Android app and as a web version at games.galernestudio.com/flecheo. The Android app has no account. The web version requires an account, so that your progress follows you from one device to another. This policy covers both; where they differ, it says so.'],
+        },
+        {
+          h: 'Gameplay data in the Android app',
+          p: ['In the Android app, your grids in progress, completed grids, times, hints used, daily streak, statistics and settings are stored only on your device. We never receive them.'],
+        },
+        {
+          h: 'Your account on the web version',
+          p: [
+            'To create an account we ask for your email address and a password. The password is stored only as a one-way hash (bcrypt): nobody, including us, can read it.',
+            'While you play, we store your progress on each grid (letters typed, time, hints used, whether it is finished), the last grid you played, and your signed-in sessions (browser type and date of last use), so that you can find your progress on any device.',
+            'Legal basis: the performance of the service you sign up for (Article 6(1)(b) GDPR).',
+            'Retention: your data is kept as long as your account exists. You can delete your account at any time in Mon compte > Supprimer mon compte: the account, its progress and its sessions are deleted immediately. A session that has not been used for a year stops working.',
+          ],
+        },
+        {
+          h: 'Password reset emails',
+          p: ['If you use “Mot de passe oublié”, we send you an email with a link valid for 30 minutes. The email is sent through Google’s Gmail service, which therefore processes your email address and the message. Google may process data outside the European Union under appropriate safeguards (EU-US Data Privacy Framework and standard contractual clauses).'],
+        },
+        {
+          h: 'Cookies and browser storage (web version)',
+          p: [
+            'The web version uses a single cookie, flecheo_session, which keeps you signed in for up to one year. It is strictly necessary for the service and is not used for anything else.',
+            'Your browser’s local storage keeps your settings, a copy of your progress, the list of grids already seen (to show new grids) and a counter used to space out ads. This data stays in your browser.',
+            'There are no tracking, analytics or advertising cookies, which is why no consent banner is shown.',
+          ],
         },
         {
           h: 'Grid server',
-          p: ['The app downloads new grid packs from our server. Our server sees your IP address as part of the network connection. It appears only in short-lived technical logs, used for security and troubleshooting and automatically overwritten. No identifier and no game data is sent with these requests.'],
+          p: ['Both versions download grid packs from our server. Our server sees your IP address as part of the network connection. It appears only in short-lived technical logs, used for security and troubleshooting and automatically overwritten.'],
         },
         {
           h: 'Service providers',
           ul: [
-            'Oracle (Oracle Cloud Infrastructure): hosting of our grid and ad servers, in France.',
+            'Oracle (Oracle Cloud Infrastructure): hosting of our grid, account and ad servers, in France.',
             'Wasabi: storage of our own ad images.',
-            'Unity Technologies (LevelPlay) and its partner networks: advertising, see below.',
+            'Google (Gmail): sending of password reset emails, web version only.',
+            'Unity Technologies (LevelPlay) and its partner networks: advertising in the Android app, see below.',
           ],
         },
         ads.en,
+        {
+          h: 'Advertising on the web version',
+          p: [
+            'The web version shows only ads from Galerne Studio’s own ad server: no advertising network, no advertising ID and no personalisation. The ad server receives the name of the app and the ad placement, and sees your IP address as part of the network connection. It counts impressions and clicks per ad and does not build a profile of you.',
+            'We keep a short list of email addresses whose accounts see no ads (for example our testers). It is used for nothing else.',
+          ],
+        },
         {
           h: 'Children',
           p: ['Fléchéo is not directed at children under 13.'],
@@ -258,22 +291,55 @@ export const policies: Record<string, Policy> = {
       fr: [
         controller.fr,
         {
-          h: 'Données de jeu',
-          p: ['Fléchéo n’a pas de compte. Vos grilles en cours, grilles terminées, temps, indices utilisés, série de grilles du jour, statistiques et réglages sont stockés uniquement sur votre appareil. Nous ne recevons jamais vos données de jeu.'],
+          h: 'Deux versions',
+          p: ['Fléchéo existe en application Android et en version web sur games.galernestudio.com/flecheo. L’application Android n’a pas de compte. La version web nécessite un compte, pour que votre progression vous suive d’un appareil à l’autre. Cette politique couvre les deux ; quand elles diffèrent, elle le précise.'],
+        },
+        {
+          h: 'Données de jeu dans l’application Android',
+          p: ['Dans l’application Android, vos grilles en cours, grilles terminées, temps, indices utilisés, série de grilles du jour, statistiques et réglages sont stockés uniquement sur votre appareil. Nous ne les recevons jamais.'],
+        },
+        {
+          h: 'Votre compte sur la version web',
+          p: [
+            'Pour créer un compte, nous vous demandons votre adresse email et un mot de passe. Le mot de passe n’est conservé que sous forme d’empreinte irréversible (bcrypt) : personne, nous compris, ne peut le lire.',
+            'Pendant que vous jouez, nous enregistrons votre progression sur chaque grille (lettres saisies, temps, indices utilisés, grille terminée ou non), la dernière grille jouée et vos sessions de connexion (type de navigateur et date de dernière utilisation), afin que vous retrouviez votre progression sur tous vos appareils.',
+            'Base légale : l’exécution du service auquel vous vous inscrivez (article 6.1.b du RGPD).',
+            'Durée de conservation : vos données sont conservées tant que votre compte existe. Vous pouvez supprimer votre compte à tout moment dans Mon compte > Supprimer mon compte : le compte, sa progression et ses sessions sont supprimés immédiatement. Une session inutilisée pendant un an cesse de fonctionner.',
+          ],
+        },
+        {
+          h: 'Emails de réinitialisation du mot de passe',
+          p: ['Si vous utilisez « Mot de passe oublié », nous vous envoyons un email contenant un lien valable 30 minutes. L’email est envoyé par le service Gmail de Google, qui traite donc votre adresse email et le message. Google peut traiter des données hors de l’Union européenne avec des garanties appropriées (cadre de protection des données UE-États-Unis et clauses contractuelles types).'],
+        },
+        {
+          h: 'Cookies et stockage du navigateur (version web)',
+          p: [
+            'La version web utilise un seul cookie, flecheo_session, qui vous garde connecté jusqu’à un an. Il est strictement nécessaire au service et ne sert à rien d’autre.',
+            'Le stockage local de votre navigateur conserve vos réglages, une copie de votre progression, la liste des grilles déjà vues (pour signaler les nouvelles grilles) et un compteur servant à espacer les publicités. Ces données restent dans votre navigateur.',
+            'Il n’y a aucun cookie de suivi, de mesure d’audience ou de publicité, c’est pourquoi aucun bandeau de consentement n’est affiché.',
+          ],
         },
         {
           h: 'Serveur des grilles',
-          p: ['L’application télécharge de nouveaux paquets de grilles depuis notre serveur. Notre serveur voit votre adresse IP du fait de la connexion réseau. Elle n’apparaît que dans des journaux techniques de courte durée, utilisés pour la sécurité et le dépannage et écrasés automatiquement. Aucun identifiant ni aucune donnée de jeu n’est envoyé avec ces requêtes.'],
+          p: ['Les deux versions téléchargent les paquets de grilles depuis notre serveur. Notre serveur voit votre adresse IP du fait de la connexion réseau. Elle n’apparaît que dans des journaux techniques de courte durée, utilisés pour la sécurité et le dépannage et écrasés automatiquement.'],
         },
         {
           h: 'Prestataires',
           ul: [
-            'Oracle (Oracle Cloud Infrastructure) : hébergement de nos serveurs de grilles et de publicités, en France.',
+            'Oracle (Oracle Cloud Infrastructure) : hébergement de nos serveurs de grilles, de comptes et de publicités, en France.',
             'Wasabi : stockage des images de nos propres publicités.',
-            'Unity Technologies (LevelPlay) et ses régies partenaires : publicité, voir ci-dessous.',
+            'Google (Gmail) : envoi des emails de réinitialisation du mot de passe, version web uniquement.',
+            'Unity Technologies (LevelPlay) et ses régies partenaires : publicité dans l’application Android, voir ci-dessous.',
           ],
         },
         ads.fr,
+        {
+          h: 'Publicité sur la version web',
+          p: [
+            'La version web n’affiche que des publicités de notre propre serveur publicitaire : aucune régie, aucun identifiant publicitaire, aucune personnalisation. Le serveur reçoit le nom de l’application et l’emplacement publicitaire, et voit votre adresse IP du fait de la connexion réseau. Il compte les affichages et les clics par publicité et ne constitue aucun profil vous concernant.',
+            'Nous tenons une courte liste d’adresses email dont les comptes ne voient pas de publicité (par exemple nos testeurs). Elle ne sert à rien d’autre.',
+          ],
+        },
         {
           h: 'Enfants',
           p: ['Fléchéo ne s’adresse pas aux enfants de moins de 13 ans.'],

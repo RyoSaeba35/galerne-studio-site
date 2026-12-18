@@ -14,6 +14,8 @@ export interface AppEntry {
   appStoreUrl?: string;
   msStoreUrl?: string;
   website?: Record<Lang, string>;
+  /** Playable in a web browser at this URL (shown as a button on the app page) */
+  webAppUrl?: string;
   /** true = has its own page on galernestudio.com */
   hasPage?: boolean;
   /** true = a content site, not software (not counted as an app) */
@@ -123,13 +125,14 @@ export const apps: AppEntry[] = [
     initial: 'F',
     bg: '#1E3A5F',
     fg: '#FFFFFF',
-    kinds: ['android'],
-    platform: { en: 'Android · Game · French only', fr: 'Android · Jeu' },
+    kinds: ['android', 'web'],
+    platform: { en: 'Android · Web · Game · French only', fr: 'Android · Web · Jeu' },
     desc: {
       en: 'French arrow-word puzzles (mots fléchés): over a thousand grids in three levels, with a daily grid and a keyboard made for the game.',
       fr: 'Des mots fléchés en français : plus de mille grilles en trois niveaux, une grille du jour et un clavier pensé pour le jeu.',
     },
     playUrl: play('com.galernestudio.flecheo'),
+    webAppUrl: 'https://games.galernestudio.com/flecheo/',
     hasPage: true,
   },
   {
@@ -593,7 +596,7 @@ export const appPages: Record<string, AppPageData> = {
       en: 'French arrow words, made for your phone. Over a thousand grids, a daily grid and a keyboard built for the game.',
       fr: 'Les mots fléchés, pensés pour le téléphone. Plus de mille grilles, une grille du jour et un clavier fait pour le jeu.',
     },
-    meta: { en: 'Free with ads · Android · French', fr: 'Gratuit avec publicités · Android · Français' },
+    meta: { en: 'Free with ads · Android and web browser · French', fr: 'Gratuit avec publicités · Android et navigateur · Français' },
     iconBg: '#1E3A5F',
     iconFg: '#FFFFFF',
     category: 'GameApplication',
