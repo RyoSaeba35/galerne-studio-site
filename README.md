@@ -17,7 +17,7 @@ npm run build    # output in dist/
 | `public/app-ads.txt` | Replace `pub-XXXXXXXXXXXXXXXX` with your AdMob publisher ID |
 | `src/data/terms.ts` | `mediator` (consumer mediator name + URL) once you have signed up with one |
 | `src/data/privacy.ts` | Check the ads section matches each app (AdMob + consent form, "privacy options" entry in the app) |
-| `src/data/apps.ts` | Optional: `msStoreUrl` for Topotree / Duplicate Finder, screenshots for app pages |
+| `src/data/apps.ts` | Pintsu `appStoreUrl` once live, screenshots for app pages |
 
 ## Deploy on Cloudflare Pages
 

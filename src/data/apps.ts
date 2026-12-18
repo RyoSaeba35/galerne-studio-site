@@ -12,7 +12,7 @@ export interface AppEntry {
   desc: Record<Lang, string>;
   playUrl?: string;
   appStoreUrl?: string;
-  msStoreUrl?: string; // fill in when you have the Microsoft Store link
+  msStoreUrl?: string;
   website?: Record<Lang, string>;
   /** true = has its own page on galernestudio.com */
   hasPage?: boolean;
@@ -22,6 +22,7 @@ export interface AppEntry {
 
 const play = (id: string) => `https://play.google.com/store/apps/details?id=${id}`;
 const appStore = (id: string) => `https://apps.apple.com/app/id${id}`;
+const msStore = (id: string) => `https://apps.microsoft.com/detail/${id}`;
 const same = (url: string) => ({ en: url, fr: url });
 
 export const apps: AppEntry[] = [
@@ -68,6 +69,7 @@ export const apps: AppEntry[] = [
       en: 'See exactly what is filling your drive. Full-disk scans in seconds, treemap and sunburst views.',
       fr: 'Voyez exactement ce qui remplit votre disque. Analyse complète en quelques secondes, vues treemap et sunburst.',
     },
+    msStoreUrl: msStore('9NVT8Q45KNG5'),
     website: same('https://www.topotree.app'),
   },
   {
@@ -82,6 +84,7 @@ export const apps: AppEntry[] = [
       en: 'Find and remove duplicate files fast. 14-day free trial, lifetime license.',
       fr: 'Trouvez et supprimez vos fichiers en double. Essai gratuit 14 jours, licence à vie.',
     },
+    msStoreUrl: msStore('9N4QQ50QK0R6'),
     website: { en: 'https://getduplicatefinder.app', fr: 'https://getduplicatefinder.app/fr' },
   },
   {
@@ -187,8 +190,7 @@ export const apps: AppEntry[] = [
       en: 'A budget app kept like an account book. Offline, no ads, no account.',
       fr: 'Une appli de budget tenue comme un livre de comptes. Hors ligne, sans pub, sans compte.',
     },
-    // Uncomment when Tallika is public on Google Play (use the final application ID).
-    // playUrl: play('com.galernestudio.tallika'),
+    playUrl: play('com.galernestudio.tallika'),
     hasPage: true,
   },
   {
@@ -203,8 +205,8 @@ export const apps: AppEntry[] = [
       en: 'Photo collage maker. Up to 12 photos, layouts you resize by dragging the lines, and per-photo edits. No ads, no account.',
       fr: 'Créateur de collages photo. Jusqu’à 12 photos, des mises en page à redimensionner en glissant les lignes, et des retouches photo par photo. Sans pub, sans compte.',
     },
-    // Uncomment when Pintsu is public (App Store ID from App Store Connect > App Information > Apple ID).
-    // playUrl: play('com.galernestudio.pintsu'),
+    playUrl: play('com.galernestudio.pintsu'),
+    // App Store ID from App Store Connect > App Information > Apple ID.
     // appStoreUrl: appStore('XXXXXXXXXX'),
     hasPage: true,
   },
