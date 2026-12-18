@@ -206,8 +206,7 @@ export const apps: AppEntry[] = [
       fr: 'Créateur de collages photo. Jusqu’à 12 photos, des mises en page à redimensionner en glissant les lignes, et des retouches photo par photo. Sans pub, sans compte.',
     },
     playUrl: play('com.galernestudio.pintsu'),
-    // App Store ID from App Store Connect > App Information > Apple ID.
-    // appStoreUrl: appStore('XXXXXXXXXX'),
+    appStoreUrl: appStore('6844682542'),
     hasPage: true,
   },
   {

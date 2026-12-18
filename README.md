@@ -17,7 +17,7 @@ npm run build    # output in dist/
 | `public/app-ads.txt` | Replace `pub-XXXXXXXXXXXXXXXX` with your AdMob publisher ID |
 | `src/data/terms.ts` | `mediator` (consumer mediator name + URL) once you have signed up with one |
 | `src/data/privacy.ts` | Check the ads section matches each app (AdMob + consent form, "privacy options" entry in the app) |
-| `src/data/apps.ts` | Pintsu `appStoreUrl` once live, screenshots for app pages |
+| `src/data/apps.ts` | Optional: screenshots for app pages |
 
 ## Deploy on Cloudflare Pages
 
@@ -90,7 +90,6 @@ form. Emails are written to `.wrangler/tmp/email/` instead of being sent.
 - Data safety: no data collected, no data shared (everything stays on the device).
 - Terms of service: `https://galernestudio.com/terms/pintsu`
 - Store listing website: `https://galernestudio.com/apps/pintsu`
-- When Pintsu is public, uncomment `playUrl` and `appStoreUrl` in `src/data/apps.ts` (Apple ID from App Store Connect > App Information).
 
 ## Adding an app
 

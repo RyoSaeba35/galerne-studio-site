@@ -110,7 +110,7 @@ const jsonLd = [
           <div class="entry-links">
             {a.playUrl && <StoreBadge store="play" href={a.playUrl} lang={lang} />}
             {a.appStoreUrl && <StoreBadge store="apple" href={a.appStoreUrl} lang={lang} />}
-            {a.msStoreUrl && <a class="btn btn-strong btn-sm" href={a.msStoreUrl}>{s.apps.msStore}</a>}
+            {a.msStoreUrl && <StoreBadge store="microsoft" href={a.msStoreUrl} lang={lang} />}
             {a.website && !a.playUrl && !a.appStoreUrl && !a.msStoreUrl && (
               <a class="btn btn-strong btn-sm" href={a.website[lang]}>{s.apps.website}</a>
             )}

@@ -1,12 +1,18 @@
 ---
-/** Official store badges (unmodified artwork from Apple and Google), in /public/badges/. */
-interface Props { store: 'play' | 'apple'; href: string; lang: string }
+/** Official store badges. Apple and Google artwork is in /public/badges/; the Microsoft one is served by Microsoft (as their badge script does). */
+type Store = 'play' | 'apple' | 'microsoft';
+interface Props { store: Store; href: string; lang: string }
 const { store, href, lang } = Astro.props;
 const l = lang === 'fr' ? 'fr' : 'en';
-const file = `/badges/${store === 'play' ? 'google-play' : 'app-store'}-${l}.svg`;
-const LABEL: Record<string, Record<'play' | 'apple', string>> = {
-  en: { play: 'Get it on Google Play', apple: 'Download on the App Store' },
-  fr: { play: 'Disponible sur Google Play', apple: 'Télécharger dans l’App Store' },
+const FILE: Record<'play' | 'apple', string> = { play: 'google-play', apple: 'app-store' };
+const MS_IMG: Record<'en' | 'fr', string> = {
+  en: 'https://get.microsoft.com/images/en-us%20dark.svg',
+  fr: 'https://get.microsoft.com/images/fr%20dark.svg',
+};
+const file = store === 'microsoft' ? MS_IMG[l] : `/badges/${FILE[store as 'play' | 'apple']}-${l}.svg`;
+const LABEL: Record<string, Record<Store, string>> = {
+  en: { play: 'Get it on Google Play', apple: 'Download on the App Store', microsoft: 'Get it from Microsoft' },
+  fr: { play: 'Disponible sur Google Play', apple: 'Télécharger dans l’App Store', microsoft: 'Obtenir auprès de Microsoft' },
 };
 const label = LABEL[l][store];
 ---

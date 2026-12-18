@@ -50,6 +50,7 @@ const jsonLd = [
         <div class="actions" style="align-items:center;gap:16px 20px">
           {app.playUrl && <StoreBadge store="play" href={app.playUrl} lang={lang} />}
           {app.appStoreUrl && <StoreBadge store="apple" href={app.appStoreUrl} lang={lang} />}
+          {app.msStoreUrl && <StoreBadge store="microsoft" href={app.msStoreUrl} lang={lang} />}
           <span class="app-meta">{page.meta[lang]}</span>
         </div>
       </div>
