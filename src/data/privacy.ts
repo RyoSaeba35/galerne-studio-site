@@ -426,6 +426,7 @@ export const policies: Record<string, Policy> = {
             'Groq, Inc. (United States): speech recognition of your spoken sentences. Groq does not keep recordings or transcripts after processing.',
             'Google (Gemini API, paid service): translation of texts and photos. Google does not use this data to improve its products; it keeps it for a limited period only to detect abuse and meet legal obligations.',
             'Google (Sign in with Google, Google Play): sign-in and subscription payments, under Google’s own privacy policy.',
+            'Wasabi Technologies: storage of the nightly database backups, in Paris, France. Backups are encrypted on our server before they are sent, so Wasabi cannot read them.',
           ],
         },
         {
@@ -447,10 +448,11 @@ export const policies: Record<string, Policy> = {
           ul: [
             'Recordings, texts and photos: not kept (deleted as soon as the translation is done).',
             'Account (Google ID, email, plan): until you delete it, or automatically after 24 months without any use, unless a paid plan is still active.',
-            'Sessions: until you sign out, or after 12 months without use.',
+            'Sessions: until you sign out, or after 90 days without use.',
             'Minute counters: 13 months. Free-minute counters per phone: 5 weeks.',
             'Subscription records: as long as the account exists, and at most 13 months after the subscription ended.',
             'Logs: a short time only, see above.',
+            'Backups: the database is backed up every night; each backup is kept 14 days, then deleted.',
           ],
         },
         {
@@ -557,6 +559,7 @@ export const policies: Record<string, Policy> = {
             'Groq, Inc. (États-Unis) : reconnaissance vocale de vos phrases. Groq ne conserve ni les enregistrements ni les transcriptions après traitement.',
             'Google (API Gemini, service payant) : traduction des textes et des photos. Google n’utilise pas ces données pour améliorer ses produits ; il ne les conserve que pour une durée limitée, afin de détecter les abus et de respecter ses obligations légales.',
             'Google (Se connecter avec Google, Google Play) : connexion et paiement des abonnements, selon la politique de confidentialité de Google.',
+            'Wasabi Technologies : stockage des sauvegardes nocturnes de la base de données, à Paris, en France. Les sauvegardes sont chiffrées sur notre serveur avant leur envoi : Wasabi ne peut pas les lire.',
           ],
         },
         {
@@ -578,10 +581,11 @@ export const policies: Record<string, Policy> = {
           ul: [
             'Enregistrements, textes et photos : non conservés (supprimés dès la traduction terminée).',
             'Compte (identifiant Google, e-mail, offre) : jusqu’à sa suppression, ou automatiquement après 24 mois sans utilisation, sauf offre payante encore active.',
-            'Sessions : jusqu’à la déconnexion, ou après 12 mois sans utilisation.',
+            'Sessions : jusqu’à la déconnexion, ou après 90 jours sans utilisation.',
             'Compteurs de minutes : 13 mois. Compteurs de minutes gratuites par téléphone : 5 semaines.',
             'Données d’abonnement : tant que le compte existe, et au plus 13 mois après la fin de l’abonnement.',
             'Journaux : peu de temps, voir ci-dessus.',
+            'Sauvegardes : la base de données est sauvegardée chaque nuit ; chaque sauvegarde est conservée 14 jours, puis supprimée.',
           ],
         },
         {
