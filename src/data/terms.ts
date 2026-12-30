@@ -3,6 +3,7 @@ import type { Section } from './privacy';
 import { publisher } from './publisher';
 import { souffleTerms } from './terms-souffle';
 import { plumeTerms } from './terms-plume';
+import { hashiTerms } from './terms-hashi';
 
 /**
  * Terms of use for the apps that have a page on galernestudio.com.
@@ -31,6 +32,8 @@ export const termsApps: Record<string, AppTerms> = {
   kioku: { name: 'Kioku', updated: '2026-11-13', ads: true, tips: true, minAge: 13 },
   // Souffle has an account and a subscription: its own text, in terms-souffle.ts.
   souffle: { name: 'Souffle', updated: '2026-11-10', ads: false },
+  // Hashi has an account and two subscriptions: its own text, in terms-hashi.ts.
+  hashi: { name: 'Hashi', updated: '2026-12-30', ads: false },
   // Plume has a subscription and a lifetime purchase: its own text, in terms-plume.ts.
   plume: { name: 'Plume', updated: '2026-12-08', ads: false, minAge: 13 },
   tallika: { name: 'Tallika', updated: '2026-12-01', ads: false },
@@ -42,6 +45,7 @@ const p = publisher;
 export function termsFor(slug: string, lang: Lang): Section[] {
   if (slug === 'souffle') return souffleTerms(lang);
   if (slug === 'plume') return plumeTerms(lang);
+  if (slug === 'hashi') return hashiTerms(lang);
   const app = termsApps[slug];
   const n = app.name;
   const ios = !!app.appStore;

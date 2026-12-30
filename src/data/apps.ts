@@ -151,6 +151,20 @@ export const apps: AppEntry[] = [
     hasPage: true,
   },
   {
+    slug: 'hashi',
+    name: 'Hashi',
+    initial: 'H',
+    bg: '#166A7C',
+    fg: '#FFFFFF',
+    kinds: ['android'],
+    platform: { en: 'Android', fr: 'Android' },
+    desc: {
+      en: 'An AI interpreter in your pocket: talk face to face in 80+ languages, and translate menus, signs and labels from a photo.',
+      fr: 'Un interprète IA dans votre poche : discutez face à face dans plus de 80 langues, et traduisez menus, panneaux et étiquettes en photo.',
+    },
+    playUrl: play('com.galernestudio.hashi'),
+  },
+  {
     slug: 'plume',
     name: 'Plume',
     initial: 'P',
