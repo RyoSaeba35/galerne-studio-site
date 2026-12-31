@@ -350,7 +350,7 @@ export const policies: Record<string, Policy> = {
     },
   },
   hashi: {
-    updated: '2026-12-30',
+    updated: '2026-12-31',
     sections: {
       en: [
         controller.en,
@@ -360,7 +360,7 @@ export const policies: Record<string, Policy> = {
             'Hashi listens only while you hold or turn on the microphone, and takes photos only when you press the shutter.',
             'Your voice, your texts and your photos are never stored on our server, never written to our logs, and never used to train AI models.',
             'Your conversation history stays on your phone.',
-            'We keep only what an account needs: your Google account ID, your email address, your plan and minute counters.',
+            'We keep only what an account needs: your Google or Apple account ID, your email address, your plan and minute counters.',
             'No ads, no analytics, no tracking in the app.',
             'You can delete your account and its data at any time from the app.',
           ],
@@ -374,16 +374,17 @@ export const policies: Record<string, Policy> = {
         {
           h: 'Your account',
           p: [
-            'You sign in with your Google account. Google sends us your Google account ID and your email address. We store them, together with your plan (Free, Standard or Pro), the end date of your paid period, the day of the month your minutes renew, the language of your phone, the last time you used Hashi, and a random billing identifier that links Google Play purchases to your account. We never receive your Google password.',
-            'Each phone where you are signed in has a session. We store a fingerprint (SHA-256 hash) of its session token, never the token itself, the type of device (Android) and the last time it was used.',
+            'You sign in with your Google account or, on iPhone, with your Apple Account. Google or Apple sends us your account ID and your email address. With Sign in with Apple, you can choose to hide your email: we then receive only a relay address made by Apple. We store them, together with your plan (Free, Standard or Pro), the end date of your paid period, the day of the month your minutes renew, the language of your phone, the last time you used Hashi, and a random billing identifier that links Google Play or App Store purchases to your account. We never receive your Google or Apple password.',
+            'Each phone where you are signed in has a session. We store a fingerprint (SHA-256 hash) of its session token, never the token itself, the type of device (Android or iPhone) and the last time it was used.',
+            'With Sign in with Apple, we also keep, encrypted, a token given by Apple. It is used for one thing only: telling Apple to end the link with Hashi when you delete your account.',
           ],
         },
         {
           h: 'Device identifier (free minutes)',
           id: 'device',
           p: [
-            'The free minutes are counted per phone, so that creating several accounts on one phone does not give more free minutes. When you sign in, the app sends a value derived on your phone from Android’s app-specific identifier (a SHA-256 hash; the identifier itself never leaves your phone). Our server stores only a keyed hash (HMAC) of that value with your session, and a counter of free minutes used on that phone each week.',
-            'This value cannot be used to identify you or your phone outside Hashi, is different for every app, and changes after a factory reset. It is used only to prevent abuse of the free plan. Weekly counters per phone are deleted after 5 weeks.',
+            'The free minutes are counted per phone, so that creating several accounts on one phone does not give more free minutes. When you sign in, the app sends a SHA-256 hash of an identifier; the identifier itself never leaves your phone. On Android, it is the app-specific identifier given by Android. On iPhone, it is a random number created by Hashi and kept in the iPhone’s Keychain. Our server stores only a keyed hash (HMAC) of that value with your session, and a counter of free minutes used on that phone each week.',
+            'This value cannot be used to identify you or your phone outside Hashi, is different for every app, and changes after a factory reset. On iPhone, the random number stays in the Keychain when you uninstall Hashi, so that reinstalling the app does not give new free minutes; it is not synced to your other devices. It is used only to prevent abuse of the free plan. Weekly counters per phone are deleted after 5 weeks.',
           ],
         },
         {
@@ -393,19 +394,23 @@ export const policies: Record<string, Policy> = {
             'Text: when you type a message, it is sent to the server and translated by the Gemini API in the same way.',
             'Photos: when you take a photo with Hashi’s camera or pick one from your gallery, the app straightens and shrinks it on your phone, then sends it to the server, which sends it to the Gemini API to read and translate the text on it. Photo translation is available on paid plans.',
             'None of this is stored on our server. Recordings, texts and photos only pass through the server’s memory for the few seconds of the request. They are not written to our logs or our database. For each request we only count its length (seconds of speech, number of characters, number of photos), to apply your plan’s minutes, and we record AI costs per day for all users together, without any personal data.',
-            'Your conversation history (the sentences and their translations) is stored only on your phone, in the app’s own storage. You can delete it from the History tab, and it is deleted when you uninstall Hashi.',
+            'Your conversation history (the sentences and their translations) is stored only on your phone, in the app’s own storage. You can delete it from the History tab, and it is deleted when you uninstall Hashi. It is left out of your phone’s backups (Google or iCloud).',
+            'On iPhone, before anything is sent, Hashi tells you which AI services are used and asks for your permission. You can withdraw it at any time by signing out: Hashi asks again at the next sign-in.',
           ],
         },
         {
           h: 'Microphone and camera',
           p: [
-            'The microphone is used only while Hashi is listening in a conversation, which the screen always shows. The camera is used only on Hashi’s camera screen, after you tap “Take a photo”. Android asks for your permission the first time; you can withdraw it at any time in Android’s settings. Hashi never records or takes photos in the background.',
+            'The microphone is used only while Hashi is listening in a conversation, which the screen always shows. The camera is used only on Hashi’s camera screen, after you tap “Take a photo”. Your phone asks for your permission the first time; you can withdraw it at any time in its settings. Hashi never records or takes photos in the background.',
           ],
         },
         {
           h: 'Paid plans and payments',
           p: [
-            'Hashi Standard and Hashi Pro are sold as subscriptions through Google Play, which handles the payment. We receive the purchase token, the product, the subscription state, the renewal date and whether it will renew, and check them with Google to unlock your plan. We never see your payment details. Google’s privacy policy applies to the payment: policies.google.com/privacy.',
+            'Hashi Standard and Hashi Pro are sold as subscriptions through Google Play on Android and the App Store on iPhone, which handle the payment. We never see your payment details.',
+            'Google Play: we receive the purchase token, the product, the subscription state, the renewal date and whether it will renew, and check them with Google to unlock your plan.',
+            'App Store: we receive the transaction signed by Apple (transaction number, product, purchase and expiry dates) and Apple’s notices of renewal, cancellation, payment problem or refund.',
+            'The store’s privacy policy applies to the payment: policies.google.com/privacy or apple.com/legal/privacy.',
           ],
         },
         {
@@ -426,13 +431,14 @@ export const policies: Record<string, Policy> = {
             'Groq, Inc. (United States): speech recognition of your spoken sentences. Groq does not keep recordings or transcripts after processing.',
             'Google (Gemini API, paid service): translation of texts and photos. Google does not use this data to improve its products; it keeps it for a limited period only to detect abuse and meet legal obligations.',
             'Google (Sign in with Google, Google Play): sign-in and subscription payments, under Google’s own privacy policy.',
+            'Apple (Sign in with Apple, App Store), on iPhone: sign-in and subscription payments, under Apple’s own privacy policy.',
             'Wasabi Technologies: storage of the nightly database backups, in Paris, France. Backups are encrypted on our server before they are sent, so Wasabi cannot read them.',
           ],
         },
         {
           h: 'Transfers outside the EU',
           p: [
-            'Groq and Google may process data in the United States. These transfers rely on the European Commission’s standard contractual clauses and, where the provider is certified, on the EU-U.S. Data Privacy Framework. You can ask us for a copy of the safeguards.',
+            'Groq, Google and Apple may process data in the United States. These transfers rely on the European Commission’s standard contractual clauses and, where the provider is certified, on the EU-U.S. Data Privacy Framework. You can ask us for a copy of the safeguards.',
           ],
         },
         {
@@ -447,7 +453,7 @@ export const policies: Record<string, Policy> = {
           h: 'How long we keep it',
           ul: [
             'Recordings, texts and photos: not kept (deleted as soon as the translation is done).',
-            'Account (Google ID, email, plan): until you delete it, or automatically after 24 months without any use, unless a paid plan is still active.',
+            'Account (Google or Apple ID, email, plan): until you delete it, or automatically after 24 months without any use, unless a paid plan is still active.',
             'Sessions: until you sign out, or after 90 days without use.',
             'Minute counters: 13 months. Free-minute counters per phone: 5 weeks.',
             'Subscription records: as long as the account exists, and at most 13 months after the subscription ended.',
@@ -468,7 +474,8 @@ export const policies: Record<string, Policy> = {
           ul: [
             'In the app: Settings > Delete my account. Your account, sessions, minute counters and subscription records are deleted immediately from our database.',
             'Without the app: write to contact@galernestudio.com from the email address of your Hashi account, with the subject “Delete my Hashi account”. We delete it within 30 days and confirm by email.',
-            'Deleting your account does not cancel a subscription: cancel it first in Google Play (Payments & subscriptions > Subscriptions).',
+            'Deleting your account does not cancel a subscription: cancel it first in Google Play (Payments & subscriptions > Subscriptions) or, on iPhone, in Settings > [your name] > Subscriptions.',
+            'If you used Sign in with Apple, we also ask Apple to end the link between Hashi and your Apple Account.',
             'Your history and settings stored on your phone are deleted when you uninstall Hashi.',
           ],
         },
@@ -493,7 +500,7 @@ export const policies: Record<string, Policy> = {
             'Hashi n’écoute que lorsque le micro est activé, et ne prend une photo que lorsque vous appuyez sur le déclencheur.',
             'Votre voix, vos textes et vos photos ne sont jamais conservés sur notre serveur, jamais écrits dans nos journaux, et ne servent jamais à entraîner des modèles d’IA.',
             'L’historique de vos conversations reste sur votre téléphone.',
-            'Nous gardons seulement ce qu’un compte exige : votre identifiant Google, votre adresse e-mail, votre offre et des compteurs de minutes.',
+            'Nous gardons seulement ce qu’un compte exige : votre identifiant Google ou Apple, votre adresse e-mail, votre offre et des compteurs de minutes.',
             'Aucune publicité, aucune mesure d’audience, aucun pistage dans l’application.',
             'Vous pouvez supprimer votre compte et ses données à tout moment depuis l’application.',
           ],
@@ -507,16 +514,17 @@ export const policies: Record<string, Policy> = {
         {
           h: 'Votre compte',
           p: [
-            'Vous vous connectez avec votre compte Google. Google nous transmet votre identifiant de compte Google et votre adresse e-mail. Nous les conservons, avec votre offre (Gratuite, Standard ou Pro), la date de fin de votre période payante, le jour du mois où vos minutes se renouvellent, la langue de votre téléphone, la date de votre dernière utilisation et un identifiant de facturation aléatoire qui relie vos achats Google Play à votre compte. Nous ne recevons jamais votre mot de passe Google.',
-            'Chaque téléphone connecté dispose d’une session. Nous conservons une empreinte (hachage SHA-256) de son jeton de session, jamais le jeton lui-même, le type d’appareil (Android) et sa date de dernière utilisation.',
+            'Vous vous connectez avec votre compte Google ou, sur iPhone, avec votre compte Apple. Google ou Apple nous transmet votre identifiant de compte et votre adresse e-mail. Avec Se connecter avec Apple, vous pouvez masquer votre e-mail : nous ne recevons alors qu’une adresse relais créée par Apple. Nous les conservons, avec votre offre (Gratuite, Standard ou Pro), la date de fin de votre période payante, le jour du mois où vos minutes se renouvellent, la langue de votre téléphone, la date de votre dernière utilisation et un identifiant de facturation aléatoire qui relie vos achats Google Play ou App Store à votre compte. Nous ne recevons jamais votre mot de passe Google ou Apple.',
+            'Chaque téléphone connecté dispose d’une session. Nous conservons une empreinte (hachage SHA-256) de son jeton de session, jamais le jeton lui-même, le type d’appareil (Android ou iPhone) et sa date de dernière utilisation.',
+            'Avec Se connecter avec Apple, nous conservons aussi, sous forme chiffrée, un jeton fourni par Apple. Il ne sert qu’à une chose : demander à Apple de rompre le lien avec Hashi quand vous supprimez votre compte.',
           ],
         },
         {
           h: 'Identifiant de l’appareil (minutes gratuites)',
           id: 'device',
           p: [
-            'Les minutes gratuites sont comptées par téléphone, pour que créer plusieurs comptes sur un même téléphone ne donne pas plus de minutes gratuites. À la connexion, l’application envoie une valeur calculée sur votre téléphone à partir de l’identifiant qu’Android attribue à l’application (un hachage SHA-256 ; l’identifiant lui-même ne quitte jamais votre téléphone). Notre serveur ne conserve qu’un hachage à clé (HMAC) de cette valeur avec votre session, et un compteur des minutes gratuites utilisées sur ce téléphone chaque semaine.',
-            'Cette valeur ne permet pas de vous identifier, ni votre téléphone, en dehors de Hashi ; elle est différente pour chaque application et change après une réinitialisation d’usine. Elle sert uniquement à empêcher les abus de l’offre gratuite. Les compteurs hebdomadaires par téléphone sont supprimés après 5 semaines.',
+            'Les minutes gratuites sont comptées par téléphone, pour que créer plusieurs comptes sur un même téléphone ne donne pas plus de minutes gratuites. À la connexion, l’application envoie le hachage SHA-256 d’un identifiant ; l’identifiant lui-même ne quitte jamais votre téléphone. Sur Android, c’est celui qu’Android attribue à l’application. Sur iPhone, c’est un nombre aléatoire créé par Hashi et conservé dans le trousseau de l’iPhone. Notre serveur ne conserve qu’un hachage à clé (HMAC) de cette valeur avec votre session, et un compteur des minutes gratuites utilisées sur ce téléphone chaque semaine.',
+            'Cette valeur ne permet pas de vous identifier, ni votre téléphone, en dehors de Hashi ; elle est différente pour chaque application et change après une réinitialisation d’usine. Sur iPhone, le nombre aléatoire reste dans le trousseau quand vous désinstallez Hashi, pour que réinstaller l’application ne redonne pas de minutes gratuites ; il n’est pas synchronisé avec vos autres appareils. Elle sert uniquement à empêcher les abus de l’offre gratuite. Les compteurs hebdomadaires par téléphone sont supprimés après 5 semaines.',
           ],
         },
         {
@@ -526,19 +534,23 @@ export const policies: Record<string, Policy> = {
             'Texte : quand vous écrivez un message, il est envoyé au serveur et traduit par l’API Gemini de la même façon.',
             'Photos : quand vous prenez une photo avec l’appareil photo de Hashi ou en choisissez une dans votre galerie, l’application la redresse et la réduit sur votre téléphone, puis l’envoie au serveur, qui la transmet à l’API Gemini pour lire et traduire le texte qu’elle contient. La traduction de photos est disponible avec les offres payantes.',
             'Rien de tout cela n’est conservé sur notre serveur. Les enregistrements, les textes et les photos ne font que passer dans la mémoire du serveur le temps de la requête, quelques secondes. Ils ne sont écrits ni dans nos journaux ni dans notre base de données. Pour chaque requête, nous comptons seulement sa taille (secondes de parole, nombre de caractères, nombre de photos), pour appliquer les minutes de votre offre, et nous enregistrons le coût de l’IA par jour pour l’ensemble des utilisateurs, sans aucune donnée personnelle.',
-            'L’historique de vos conversations (les phrases et leurs traductions) n’est conservé que sur votre téléphone, dans l’espace de stockage de l’application. Vous pouvez l’effacer depuis l’onglet Historique, et il est supprimé quand vous désinstallez Hashi.',
+            'L’historique de vos conversations (les phrases et leurs traductions) n’est conservé que sur votre téléphone, dans l’espace de stockage de l’application. Vous pouvez l’effacer depuis l’onglet Historique, et il est supprimé quand vous désinstallez Hashi. Il est exclu des sauvegardes de votre téléphone (Google ou iCloud).',
+            'Sur iPhone, avant tout envoi, Hashi vous indique quels services d’IA sont utilisés et vous demande votre autorisation. Vous pouvez la retirer à tout moment en vous déconnectant : Hashi vous la redemande à la connexion suivante.',
           ],
         },
         {
           h: 'Micro et appareil photo',
           p: [
-            'Le micro n’est utilisé que lorsque Hashi écoute pendant une conversation, ce que l’écran indique toujours. L’appareil photo n’est utilisé que sur l’écran photo de Hashi, après avoir touché « Prendre une photo ». Android vous demande votre autorisation la première fois ; vous pouvez la retirer à tout moment dans les réglages d’Android. Hashi n’enregistre jamais et ne prend jamais de photo en arrière-plan.',
+            'Le micro n’est utilisé que lorsque Hashi écoute pendant une conversation, ce que l’écran indique toujours. L’appareil photo n’est utilisé que sur l’écran photo de Hashi, après avoir touché « Prendre une photo ». Votre téléphone vous demande votre autorisation la première fois ; vous pouvez la retirer à tout moment dans ses réglages. Hashi n’enregistre jamais et ne prend jamais de photo en arrière-plan.',
           ],
         },
         {
           h: 'Offres payantes et paiements',
           p: [
-            'Hashi Standard et Hashi Pro sont vendus sous forme d’abonnements via Google Play, qui gère le paiement. Nous recevons le jeton d’achat, le produit, l’état de l’abonnement, la date de renouvellement et s’il sera renouvelé, et les vérifions auprès de Google pour activer votre offre. Nous ne voyons jamais vos données de paiement. La politique de confidentialité de Google s’applique au paiement : policies.google.com/privacy.',
+            'Hashi Standard et Hashi Pro sont vendus sous forme d’abonnements via Google Play sur Android et l’App Store sur iPhone, qui gèrent le paiement. Nous ne voyons jamais vos données de paiement.',
+            'Google Play : nous recevons le jeton d’achat, le produit, l’état de l’abonnement, la date de renouvellement et s’il sera renouvelé, et les vérifions auprès de Google pour activer votre offre.',
+            'App Store : nous recevons la transaction signée par Apple (numéro de transaction, produit, dates d’achat et d’expiration) et les avis d’Apple en cas de renouvellement, résiliation, problème de paiement ou remboursement.',
+            'La politique de confidentialité de la boutique s’applique au paiement : policies.google.com/privacy ou apple.com/fr/legal/privacy.',
           ],
         },
         {
@@ -559,13 +571,14 @@ export const policies: Record<string, Policy> = {
             'Groq, Inc. (États-Unis) : reconnaissance vocale de vos phrases. Groq ne conserve ni les enregistrements ni les transcriptions après traitement.',
             'Google (API Gemini, service payant) : traduction des textes et des photos. Google n’utilise pas ces données pour améliorer ses produits ; il ne les conserve que pour une durée limitée, afin de détecter les abus et de respecter ses obligations légales.',
             'Google (Se connecter avec Google, Google Play) : connexion et paiement des abonnements, selon la politique de confidentialité de Google.',
+            'Apple (Se connecter avec Apple, App Store), sur iPhone : connexion et paiement des abonnements, selon la politique de confidentialité d’Apple.',
             'Wasabi Technologies : stockage des sauvegardes nocturnes de la base de données, à Paris, en France. Les sauvegardes sont chiffrées sur notre serveur avant leur envoi : Wasabi ne peut pas les lire.',
           ],
         },
         {
           h: 'Transferts hors de l’UE',
           p: [
-            'Groq et Google peuvent traiter des données aux États-Unis. Ces transferts reposent sur les clauses contractuelles types de la Commission européenne et, lorsque le prestataire est certifié, sur le cadre de protection des données UE-États-Unis (Data Privacy Framework). Vous pouvez nous demander une copie de ces garanties.',
+            'Groq, Google et Apple peuvent traiter des données aux États-Unis. Ces transferts reposent sur les clauses contractuelles types de la Commission européenne et, lorsque le prestataire est certifié, sur le cadre de protection des données UE-États-Unis (Data Privacy Framework). Vous pouvez nous demander une copie de ces garanties.',
           ],
         },
         {
@@ -580,7 +593,7 @@ export const policies: Record<string, Policy> = {
           h: 'Durées de conservation',
           ul: [
             'Enregistrements, textes et photos : non conservés (supprimés dès la traduction terminée).',
-            'Compte (identifiant Google, e-mail, offre) : jusqu’à sa suppression, ou automatiquement après 24 mois sans utilisation, sauf offre payante encore active.',
+            'Compte (identifiant Google ou Apple, e-mail, offre) : jusqu’à sa suppression, ou automatiquement après 24 mois sans utilisation, sauf offre payante encore active.',
             'Sessions : jusqu’à la déconnexion, ou après 90 jours sans utilisation.',
             'Compteurs de minutes : 13 mois. Compteurs de minutes gratuites par téléphone : 5 semaines.',
             'Données d’abonnement : tant que le compte existe, et au plus 13 mois après la fin de l’abonnement.',
@@ -601,7 +614,8 @@ export const policies: Record<string, Policy> = {
           ul: [
             'Dans l’application : Réglages > Supprimer mon compte. Votre compte, vos sessions, vos compteurs de minutes et vos données d’abonnement sont immédiatement supprimés de notre base de données.',
             'Sans l’application : écrivez à contact@galernestudio.com depuis l’adresse e-mail de votre compte Hashi, avec l’objet « Supprimer mon compte Hashi ». Nous le supprimons sous 30 jours et vous le confirmons par e-mail.',
-            'Supprimer votre compte ne résilie pas un abonnement : résiliez-le d’abord dans Google Play (Paiements et abonnements > Abonnements).',
+            'Supprimer votre compte ne résilie pas un abonnement : résiliez-le d’abord dans Google Play (Paiements et abonnements > Abonnements) ou, sur iPhone, dans Réglages > [votre nom] > Abonnements.',
+            'Si vous avez utilisé Se connecter avec Apple, nous demandons aussi à Apple de rompre le lien entre Hashi et votre compte Apple.',
             'L’historique et les réglages conservés sur votre téléphone sont supprimés quand vous désinstallez Hashi.',
           ],
         },

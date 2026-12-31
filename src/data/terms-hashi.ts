@@ -4,7 +4,7 @@ import { publisher as p } from './publisher';
 
 /**
  * Terms of use for Hashi: an account, a free weekly allowance and two paid monthly
- * subscriptions (Hashi Standard and Hashi Pro, sold through Google Play). Keep the numbers in
+ * subscriptions (Hashi Standard and Hashi Pro, sold through Google Play and the App Store). Keep the numbers in
  * sync with the server and the gateway (FREE_WEEKLY_SECONDS, STANDARD_MONTHLY_SECONDS,
  * PRO_MONTHLY_SECONDS, TEXT_CHARS_PER_MINUTE, PHOTO_SECONDS).
  */
@@ -37,7 +37,7 @@ export function hashiTerms(lang: Lang): Section[] {
         h: 'Objet et acceptation',
         p: [
           'Les présentes conditions encadrent l’utilisation de l’application Hashi et de son service de traduction en ligne, ainsi que les abonnements Hashi Standard et Hashi Pro. En créant un compte, vous les acceptez. Si vous ne les acceptez pas, n’utilisez pas Hashi.',
-          'Les conditions de Google Play s’appliquent aussi au téléchargement et au paiement. Le traitement de vos données est décrit dans la politique de confidentialité de Hashi, sur galernestudio.com/fr/privacy/hashi.',
+          'Les conditions de la boutique d’où vous avez installé Hashi (Google Play, ou l’App Store et le contrat de licence standard d’Apple) s’appliquent aussi au téléchargement et au paiement. Pour la licence d’utilisation, les présentes conditions complètent celles d’Apple sans les écarter. Le traitement de vos données est décrit dans la politique de confidentialité de Hashi, sur galernestudio.com/fr/privacy/hashi.',
         ],
       },
       {
@@ -50,8 +50,8 @@ export function hashiTerms(lang: Lang): Section[] {
       {
         h: 'Votre compte',
         p: [
-          'Un compte Hashi est créé avec votre compte Google. Il est personnel : vous ne pouvez ni le partager ni le revendre. Vous êtes responsable de l’accès à vos appareils connectés.',
-          'Vous pouvez supprimer votre compte à tout moment depuis l’application (Réglages > Supprimer mon compte). La suppression du compte ne résilie pas un abonnement en cours : résiliez-le d’abord dans Google Play.',
+          'Un compte Hashi est créé avec votre compte Google ou, sur iPhone, avec votre compte Apple. Se connecter avec Google et avec Apple crée deux comptes distincts, chacun avec son offre : utilisez toujours le même pour retrouver votre abonnement. Votre compte est personnel : vous ne pouvez ni le partager ni le revendre. Vous êtes responsable de l’accès à vos appareils connectés.',
+          'Vous pouvez supprimer votre compte à tout moment depuis l’application (Réglages > Supprimer mon compte). La suppression du compte ne résilie pas un abonnement en cours : résiliez-le d’abord dans Google Play ou dans les réglages de votre compte Apple.',
         ],
       },
       {
@@ -74,11 +74,12 @@ export function hashiTerms(lang: Lang): Section[] {
       {
         h: 'Hashi Standard et Hashi Pro',
         p: [
-          `Hashi Standard (${l.standardMinutes} minutes par mois, ${l.standardPriceFr} par mois TTC en France) et Hashi Pro (${l.proMinutesFr} minutes par mois, ${l.proPriceFr} par mois TTC en France) sont des abonnements mensuels, qui comprennent la traduction de photos. Le prix applicable dans votre pays, taxes comprises, est affiché par Google Play avant la validation.`,
+          `Hashi Standard (${l.standardMinutes} minutes par mois, ${l.standardPriceFr} par mois TTC en France) et Hashi Pro (${l.proMinutesFr} minutes par mois, ${l.proPriceFr} par mois TTC en France) sont des abonnements mensuels, qui comprennent la traduction de photos. Le prix applicable dans votre pays, taxes comprises, est affiché par la boutique avant la validation.`,
           'Les minutes se renouvellent chaque mois à la date anniversaire de l’abonnement. Les minutes non utilisées ne sont pas reportées sur le mois suivant. Quand elles sont épuisées, la traduction est en pause jusqu’au renouvellement, ou jusqu’à ce que vous passiez à une offre supérieure.',
-          'Le paiement est traité par Google Play. L’abonnement se renouvelle automatiquement chaque mois, au même prix, jusqu’à ce que vous le résiliiez. Vous pouvez le résilier à tout moment, en quelques clics, dans Google Play (Paiements et abonnements > Abonnements) ou depuis le bouton Gérer de l’application. La résiliation prend effet à la fin de la période déjà payée : l’offre reste active jusque-là, et aucun mois entamé n’est remboursé, sauf dans les cas prévus par la loi ou par Google Play.',
-          'Si le paiement échoue, Google Play vous laisse quelques jours pour mettre à jour votre moyen de paiement, pendant lesquels votre offre reste active.',
-          'En cas de hausse de prix, vous serez prévenu à l’avance par Google Play, qui vous demandera votre accord ou vous permettra de résilier sans frais avant son application. Des offres de lancement ou d’essai peuvent être proposées ; leurs conditions sont affichées avant l’achat.',
+          'Le paiement est traité par Google Play sur Android, et par Apple sur iPhone, avec le moyen de paiement de votre compte Apple. L’abonnement se renouvelle automatiquement chaque mois, au même prix, jusqu’à ce que vous le résiliiez ; sur iPhone, résiliez au moins 24 heures avant la fin de la période pour éviter le renouvellement. Vous pouvez le résilier à tout moment, en quelques clics, dans Google Play (Paiements et abonnements > Abonnements), sur iPhone dans Réglages > [votre nom] > Abonnements, ou depuis le bouton Gérer de l’application. La résiliation prend effet à la fin de la période déjà payée : l’offre reste active jusque-là, et aucun mois entamé n’est remboursé, sauf dans les cas prévus par la loi ou par la boutique.',
+          'Un abonnement se modifie et se résilie dans la boutique où il a été souscrit. Votre offre reste utilisable sur vos autres téléphones, Android ou iPhone, avec le même compte Hashi.',
+          'Si le paiement échoue, la boutique peut vous laisser quelques jours pour mettre à jour votre moyen de paiement, pendant lesquels votre offre peut rester active.',
+          'En cas de hausse de prix, vous serez prévenu à l’avance par la boutique, qui vous demandera votre accord ou vous permettra de résilier sans frais avant son application. Des offres de lancement ou d’essai peuvent être proposées ; leurs conditions sont affichées avant l’achat.',
         ],
       },
       {
@@ -86,7 +87,8 @@ export function hashiTerms(lang: Lang): Section[] {
         id: 'withdrawal',
         p: [
           'Vous disposez de 14 jours à compter de la souscription pour vous rétracter, sans avoir à vous justifier. En souscrivant, vous demandez que l’abonnement commence immédiatement. Si vous vous rétractez, vous êtes remboursé, déduction faite d’un montant proportionnel à la période déjà écoulée (article L221-25 du Code de la consommation).',
-          `Pour vous rétracter, demandez un remboursement dans Google Play (play.google.com > Historique des commandes) ou envoyez-nous une déclaration claire à ${p.email}, par exemple : « Je vous notifie par la présente ma rétractation du contrat portant sur l’abonnement Hashi souscrit le [date], compte [adresse e-mail], numéro de commande Google Play [GPA.…]. » Nous vous remboursons sous 14 jours par le moyen de paiement utilisé.`,
+          `Pour vous rétracter, demandez un remboursement dans Google Play (play.google.com > Historique des commandes) ou, sur iPhone, à Apple (reportaproblem.apple.com), ou envoyez-nous une déclaration claire à ${p.email}, par exemple : « Je vous notifie par la présente ma rétractation du contrat portant sur l’abonnement Hashi souscrit le [date], compte [adresse e-mail], numéro de commande [Google Play ou Apple]. » Pour un achat Google Play, nous vous remboursons sous 14 jours par le moyen de paiement utilisé.`,
+          `Sur iPhone, c’est Apple qui encaisse le paiement et effectue les remboursements. Si vous nous écrivez à ${p.email}, nous vous aiderons dans la démarche.`,
         ],
       },
       {
@@ -108,7 +110,7 @@ export function hashiTerms(lang: Lang): Section[] {
       {
         h: 'Disponibilité et évolutions',
         p: [
-          'Hashi dépend d’internet, de Google Play et de nos prestataires d’IA. Nous faisons notre possible pour que le service soit disponible, sans pouvoir garantir un fonctionnement ininterrompu, la prise en charge de chaque langue avec la même qualité, ni la présence d’une voix de synthèse pour chaque langue sur votre téléphone. Une interruption prolongée d’une offre payante par notre faute donne droit, sur demande, à un geste proportionné.',
+          'Hashi dépend d’internet, de Google Play, de l’App Store et de nos prestataires d’IA. Nous faisons notre possible pour que le service soit disponible, sans pouvoir garantir un fonctionnement ininterrompu, la prise en charge de chaque langue avec la même qualité, ni la présence d’une voix de synthèse pour chaque langue sur votre téléphone. Une interruption prolongée d’une offre payante par notre faute donne droit, sur demande, à un geste proportionné.',
           'Nous pouvons faire évoluer Hashi (corrections, nouvelles fonctions, changement de prestataire) et fournissons les mises à jour nécessaires pour qu’il reste conforme pendant la durée de votre abonnement.',
         ],
       },
@@ -159,7 +161,7 @@ export function hashiTerms(lang: Lang): Section[] {
       h: 'Scope and acceptance',
       p: [
         'These terms govern your use of the Hashi app and its online translation service, and the Hashi Standard and Hashi Pro subscriptions. By creating an account, you accept them. If you do not accept them, do not use Hashi.',
-        'Google Play’s terms also apply to the download and to payment. How your data is handled is described in Hashi’s privacy policy, at galernestudio.com/privacy/hashi.',
+        'The terms of the store you installed Hashi from (Google Play, or the App Store and Apple’s Standard License Agreement) also apply to the download and to payment. For the licence to use the app, these terms supplement Apple’s and do not set them aside. How your data is handled is described in Hashi’s privacy policy, at galernestudio.com/privacy/hashi.',
       ],
     },
     {
@@ -172,8 +174,8 @@ export function hashiTerms(lang: Lang): Section[] {
     {
       h: 'Your account',
       p: [
-        'A Hashi account is created with your Google account. It is personal: you may not share or resell it. You are responsible for access to the devices you are signed in on.',
-        'You can delete your account at any time from the app (Settings > Delete my account). Deleting your account does not cancel a running subscription: cancel it first in Google Play.',
+        'A Hashi account is created with your Google account or, on iPhone, with your Apple Account. Signing in with Google and with Apple creates two separate accounts, each with its own plan: always use the same one to find your subscription. Your account is personal: you may not share or resell it. You are responsible for access to the devices you are signed in on.',
+        'You can delete your account at any time from the app (Settings > Delete my account). Deleting your account does not cancel a running subscription: cancel it first in Google Play or in your Apple Account settings.',
       ],
     },
     {
@@ -196,11 +198,12 @@ export function hashiTerms(lang: Lang): Section[] {
     {
       h: 'Hashi Standard and Hashi Pro',
       p: [
-        `Hashi Standard (${l.standardMinutes} minutes per month, ${l.standardPrice} per month including VAT in France) and Hashi Pro (${l.proMinutes} minutes per month, ${l.proPrice} per month including VAT in France) are monthly subscriptions that include photo translation. The price for your country, taxes included, is shown by Google Play before you confirm.`,
+        `Hashi Standard (${l.standardMinutes} minutes per month, ${l.standardPrice} per month including VAT in France) and Hashi Pro (${l.proMinutes} minutes per month, ${l.proPrice} per month including VAT in France) are monthly subscriptions that include photo translation. The price for your country, taxes included, is shown by the store before you confirm.`,
         'Minutes renew every month on the day you subscribed. Unused minutes do not carry over to the next month. When they run out, translation pauses until the renewal, or until you upgrade.',
-        'Payment is handled by Google Play. The subscription renews automatically every month at the same price until you cancel. You can cancel at any time, in a few taps, in Google Play (Payments & subscriptions > Subscriptions) or from the Manage button in the app. Cancellation takes effect at the end of the period already paid: your plan stays active until then, and a started month is not refunded, except where the law or Google Play provide otherwise.',
-        'If a payment fails, Google Play gives you a few days to update your payment method, during which your plan stays active.',
-        'If the price goes up, Google Play will tell you in advance and ask for your agreement, or let you cancel at no cost before it applies. Launch or trial offers may be available; their conditions are shown before purchase.',
+        'Payment is handled by Google Play on Android, and by Apple on iPhone, charged to your Apple Account. The subscription renews automatically every month at the same price until you cancel; on iPhone, cancel at least 24 hours before the end of the period to avoid the renewal. You can cancel at any time, in a few taps, in Google Play (Payments & subscriptions > Subscriptions), on iPhone in Settings > [your name] > Subscriptions, or from the Manage button in the app. Cancellation takes effect at the end of the period already paid: your plan stays active until then, and a started month is not refunded, except where the law or the store provide otherwise.',
+        'A subscription is changed and cancelled in the store where you bought it. Your plan also works on your other phones, Android or iPhone, with the same Hashi account.',
+        'If a payment fails, the store may give you a few days to update your payment method, during which your plan may stay active.',
+        'If the price goes up, the store will tell you in advance and ask for your agreement, or let you cancel at no cost before it applies. Launch or trial offers may be available; their conditions are shown before purchase.',
       ],
     },
     {
@@ -208,7 +211,8 @@ export function hashiTerms(lang: Lang): Section[] {
       id: 'withdrawal',
       p: [
         'You have 14 days from subscribing to withdraw, without giving a reason. By subscribing, you ask for the subscription to start immediately. If you withdraw, you are refunded, minus an amount proportionate to the period already elapsed (article L221-25 of the French Consumer Code).',
-        `To withdraw, request a refund in Google Play (play.google.com > Order history) or send us a clear statement at ${p.email}, for example: “I hereby give notice that I withdraw from my contract for the Hashi subscription taken out on [date], account [email address], Google Play order number [GPA.…].” We refund you within 14 days using the payment method you used.`,
+        `To withdraw, request a refund in Google Play (play.google.com > Order history) or, on iPhone, from Apple (reportaproblem.apple.com), or send us a clear statement at ${p.email}, for example: “I hereby give notice that I withdraw from my contract for the Hashi subscription taken out on [date], account [email address], order number [Google Play or Apple].” For a Google Play purchase, we refund you within 14 days using the payment method you used.`,
+        `On iPhone, Apple takes the payment and handles refunds. If you write to us at ${p.email}, we will help you through it.`,
       ],
     },
     {
@@ -230,7 +234,7 @@ export function hashiTerms(lang: Lang): Section[] {
     {
       h: 'Availability and changes',
       p: [
-        'Hashi depends on the internet, Google Play and our AI providers. We do our best to keep the service available, but cannot guarantee uninterrupted operation, the same quality in every language, or that your phone has a text-to-speech voice for every language. A prolonged outage of a paid plan caused by us entitles you, on request, to a proportionate gesture.',
+        'Hashi depends on the internet, Google Play, the App Store and our AI providers. We do our best to keep the service available, but cannot guarantee uninterrupted operation, the same quality in every language, or that your phone has a text-to-speech voice for every language. A prolonged outage of a paid plan caused by us entitles you, on request, to a proportionate gesture.',
         'We may change Hashi (fixes, new features, change of provider) and provide the updates needed to keep it in conformity for the duration of your subscription.',
       ],
     },
