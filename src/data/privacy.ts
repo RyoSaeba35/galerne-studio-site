@@ -1611,4 +1611,263 @@ export const policies: Record<string, Policy> = {
       ],
     },
   },
+  karui: {
+    updated: '2027-01-02',
+    sections: {
+      en: [
+        controller.en,
+        {
+          h: 'In short',
+          ul: [
+            'Karui needs access to all your files to manage them, but your files, their names and your photos never leave your phone. Scanning and comparing happen entirely on the device.',
+            'No account, no server of ours for your files, no analytics.',
+            'The free version shows ads, which use the internet (see Advertising). Karui Pro, a one-time purchase, removes them.',
+            'Nothing is deleted without your action and your confirmation, apart from files that have been in the trash for 30 days.',
+          ],
+        },
+        {
+          h: 'Access to your files',
+          id: 'files',
+          p: [
+            'Karui is a file manager, so it asks for Android’s “All files access” permission. It uses it to show, search, open, move, copy, rename and delete your files, and to find what takes up space. You can withdraw it at any time in your Android settings; Karui can then no longer work.',
+            'To do this, Karui reads on your phone:',
+          ],
+          ul: [
+            'File and folder names, sizes, dates and locations.',
+            'The content of files that may be identical, to compare them.',
+            'Photos and some frames of videos, with the date they were taken, to find similar ones. Karui does not recognise faces, people or places.',
+            'Media that messaging apps (such as WhatsApp) leave in shared folders. Karui never opens your messages, chat databases or chat backups. It also checks whether those apps are installed, to offer a shortcut to their Android settings.',
+          ],
+        },
+        {
+          h: 'What Karui stores on your phone',
+          p: [
+            'In its private storage, which other apps cannot read: digital fingerprints of files so the next scan is faster, your settings, whether you own Karui Pro and how long a video unlock lasts. Your settings may be included in your Google device backup, if you have turned it on.',
+            'Files you delete are moved to a hidden trash folder in shared storage, with their original location and the date, so they can be restored. Like the rest of your shared storage, other apps you have allowed to access all files can read this folder.',
+          ],
+        },
+        {
+          h: 'Sharing and opening files',
+          p: [
+            'When you share or open a file, Karui hands it to the app you choose. What you then do in that app is covered by its own privacy policy.',
+          ],
+        },
+        {
+          h: 'Karui Pro',
+          p: [
+            'Karui Pro is bought through Google Play, which handles the payment under its own privacy policy. We never see your payment details. The app asks Google Play, on your phone, whether you own Pro. In our Google Play account, we see the order number, date, country, amount and status of each order, which we need for refunds and accounting.',
+            'With Karui Pro, the advertising services are not started: no ads, no consent form and no use of your advertising ID.',
+          ],
+        },
+        {
+          h: 'Advertising',
+          id: 'ads',
+          p: [
+            'The free version shows banner ads and, only if you choose to watch one, a video that unlocks features for a few days. Ads come from two sources: Unity LevelPlay, an ad mediation service operated by Unity Technologies that selects ads from several advertising networks (including Google AdMob, Unity Ads and ironSource Ads), and Galerne Studio’s own ad server, which promotes our apps and partner offers. Karui never gives them your files, file names or photos.',
+            'When you first open the app in the European Economic Area, the United Kingdom or Switzerland, a consent form from Google lets you choose whether ads can be personalised. With your consent, LevelPlay and its partner networks may use your device’s advertising ID, your IP address, approximate location derived from it, device information and your interactions with ads to personalise ads and measure their performance. Without consent, ads are not personalised, and limited data is still used for frequency capping, fraud prevention and aggregated reporting.',
+            'Our own ad server receives the app name and ad placement with each request, and sees your IP address as part of the network connection. It counts impressions and clicks per ad and does not build a profile of you. Ad images are downloaded from our storage provider.',
+            'To recognise our own test devices, the app reads your advertising ID and compares it on the device with a built-in list. It is never sent to us.',
+            'You can change your consent choice at any time in Karui’s settings (shown where the law requires it), and reset or delete your advertising ID in your Android settings. Unity’s privacy policy: unity.com/legal/game-player-and-app-user-privacy-policy. Google’s: policies.google.com/privacy.',
+          ],
+        },
+        {
+          h: 'Permissions',
+          ul: [
+            'All files access: to manage your files and find what takes up space.',
+            'Internet and network state: only for ads and for buying or checking Karui Pro.',
+            'Advertising ID: used by the ad networks, see Advertising.',
+            'Google Play billing: to buy Karui Pro.',
+            'Karui does not access your contacts, messages, precise location, camera or microphone.',
+          ],
+        },
+        {
+          h: 'Feedback and support',
+          p: [
+            'If you write to contact@galernestudio.com, we receive your email address, your message and, when you use the button in the app, the version of Karui and of Android. Karui never adds file names. We use this only to answer you.',
+          ],
+        },
+        {
+          h: 'Who processes your data',
+          p: ['We do not sell your data. Only these parties can see anything:'],
+          ul: [
+            'Google (Google Play): installation, updates, reviews and payment, under Google’s privacy policy.',
+            'Unity Technologies (LevelPlay) and its partner networks, including Google AdMob: advertising and consent management, in the free version only.',
+            'Oracle (Oracle Cloud Infrastructure): hosting of our ad server, in France.',
+            'Wasabi: storage of our own ad images.',
+            'Our email provider: messages you send to contact@galernestudio.com.',
+            'The app you choose to share or open a file with.',
+          ],
+        },
+        {
+          h: 'Transfers outside the EU',
+          p: [
+            'Google, Unity and its advertising partners may process data in the United States and other countries outside the EU, under the European Commission’s standard contractual clauses and, where applicable, the EU-U.S. Data Privacy Framework.',
+          ],
+        },
+        {
+          h: 'Why we process your data (legal bases)',
+          ul: [
+            'Personalised ads: your consent, which you can withdraw at any time.',
+            'Non-personalised ads, our own ads, ad measurement and fraud prevention: our legitimate interest in funding a free app.',
+            'Karui Pro: performance of the contract, and our legal accounting obligations.',
+            'Answering your messages: steps you asked us to take, or our legitimate interest in supporting the app.',
+          ],
+        },
+        {
+          h: 'How long we keep it',
+          ul: [
+            'File fingerprints and settings: on your phone only, until you clear the app’s data or uninstall it. We have no copy.',
+            'Files in the trash: 30 days, then deleted the next time Karui is opened, or sooner if you empty the trash.',
+            'Our ad server: counts of impressions and clicks per ad, with no identifier. IP addresses appear only in short-lived technical logs, automatically overwritten.',
+            'Ad networks: according to their own privacy policies.',
+            'Karui Pro orders: 10 years for accounting records, as French law requires.',
+            'Support emails: up to 3 years after our last exchange.',
+          ],
+        },
+        {
+          h: 'Delete your data',
+          id: 'delete-data',
+          p: ['Karui has no account, so there is nothing to close.'],
+          ul: [
+            'Before uninstalling, restore the files you want to keep, then empty the trash: this folder stays on the phone after Karui is uninstalled.',
+            'Delete fingerprints and settings: uninstall Karui, or go to Android Settings > Apps > Karui > Storage > Clear data. We keep no copy. Your other files are not affected.',
+            'Support emails: ask us at contact@galernestudio.com and we will delete them.',
+          ],
+        },
+        {
+          h: 'Children',
+          p: ['Karui is not directed at children under 13.'],
+        },
+        rights.en,
+        changes.en,
+      ],
+      fr: [
+        controller.fr,
+        {
+          h: 'En bref',
+          ul: [
+            'Karui a besoin d’accéder à tous vos fichiers pour les gérer, mais vos fichiers, leurs noms et vos photos ne quittent jamais votre téléphone. L’analyse et la comparaison se font entièrement sur l’appareil.',
+            'Pas de compte, pas de serveur chez nous pour vos fichiers, pas de statistiques d’usage.',
+            'La version gratuite affiche des publicités, qui utilisent internet (voir Publicité). Karui Pro, un achat unique, les supprime.',
+            'Rien n’est supprimé sans votre action et votre confirmation, à part les fichiers restés 30 jours dans la corbeille.',
+          ],
+        },
+        {
+          h: 'Accès à vos fichiers',
+          id: 'files',
+          p: [
+            'Karui est un gestionnaire de fichiers : elle demande donc l’autorisation Android « Accès à tous les fichiers ». Elle s’en sert pour afficher, rechercher, ouvrir, déplacer, copier, renommer et supprimer vos fichiers, et pour trouver ce qui prend de la place. Vous pouvez la retirer à tout moment dans les paramètres Android ; Karui ne peut alors plus fonctionner.',
+            'Pour cela, Karui lit sur votre téléphone :',
+          ],
+          ul: [
+            'Les noms, tailles, dates et emplacements des fichiers et dossiers.',
+            'Le contenu des fichiers susceptibles d’être identiques, pour les comparer.',
+            'Les photos et quelques images des vidéos, avec leur date de prise de vue, pour trouver celles qui se ressemblent. Karui ne reconnaît ni les visages, ni les personnes, ni les lieux.',
+            'Les médias que les messageries (comme WhatsApp) laissent dans des dossiers partagés. Karui n’ouvre jamais vos messages, ni les bases de données ou sauvegardes de vos conversations. Elle vérifie aussi si ces applications sont installées, pour proposer un raccourci vers leurs paramètres Android.',
+          ],
+        },
+        {
+          h: 'Ce que Karui enregistre sur votre téléphone',
+          p: [
+            'Dans son stockage privé, que les autres applications ne peuvent pas lire : des empreintes numériques de fichiers pour accélérer l’analyse suivante, vos réglages, le fait que vous possédez ou non Karui Pro et la durée d’un déblocage par vidéo. Vos réglages peuvent être inclus dans la sauvegarde Google de l’appareil, si vous l’avez activée.',
+            'Les fichiers que vous supprimez sont déplacés dans un dossier corbeille masqué du stockage partagé, avec leur emplacement d’origine et la date, pour pouvoir être restaurés. Comme le reste du stockage partagé, ce dossier peut être lu par les autres applications que vous avez autorisées à accéder à tous les fichiers.',
+          ],
+        },
+        {
+          h: 'Partager et ouvrir des fichiers',
+          p: [
+            'Quand vous partagez ou ouvrez un fichier, Karui le transmet à l’application que vous choisissez. Ce que vous faites ensuite dans cette application relève de sa propre politique de confidentialité.',
+          ],
+        },
+        {
+          h: 'Karui Pro',
+          p: [
+            'Karui Pro s’achète via Google Play, qui traite le paiement selon sa propre politique de confidentialité. Nous ne voyons jamais vos coordonnées bancaires. L’application demande à Google Play, sur votre téléphone, si vous possédez Pro. Dans notre compte Google Play, nous voyons le numéro, la date, le pays, le montant et l’état de chaque commande, nécessaires aux remboursements et à la comptabilité.',
+            'Avec Karui Pro, les services publicitaires ne sont pas démarrés : pas de publicité, pas de formulaire de consentement et aucune utilisation de votre identifiant publicitaire.',
+          ],
+        },
+        {
+          h: 'Publicité',
+          id: 'ads',
+          p: [
+            'La version gratuite affiche des bannières publicitaires et, seulement si vous choisissez d’en regarder une, une vidéo qui débloque des fonctions pendant quelques jours. Les publicités proviennent de deux sources : Unity LevelPlay, un service de médiation publicitaire exploité par Unity Technologies qui sélectionne des annonces auprès de plusieurs régies (dont Google AdMob, Unity Ads et ironSource Ads), et le serveur publicitaire de Galerne Studio, qui fait la promotion de nos applications et d’offres partenaires. Karui ne leur transmet jamais vos fichiers, leurs noms ni vos photos.',
+            'À la première ouverture de l’application dans l’Espace économique européen, au Royaume-Uni ou en Suisse, un formulaire de consentement de Google vous permet de choisir si les publicités peuvent être personnalisées. Avec votre consentement, LevelPlay et ses régies partenaires peuvent utiliser l’identifiant publicitaire de votre appareil, votre adresse IP, la localisation approximative qui en découle, des informations sur l’appareil et vos interactions avec les publicités pour les personnaliser et en mesurer les performances. Sans consentement, les publicités ne sont pas personnalisées, et des données limitées restent utilisées pour plafonner leur fréquence, lutter contre la fraude et produire des statistiques agrégées.',
+            'Notre propre serveur publicitaire reçoit, à chaque requête, le nom de l’application et l’emplacement publicitaire, et voit votre adresse IP du fait de la connexion réseau. Il compte les affichages et les clics par publicité et ne constitue aucun profil vous concernant. Les images publicitaires sont téléchargées depuis notre prestataire de stockage.',
+            'Pour reconnaître nos propres appareils de test, l’application lit votre identifiant publicitaire et le compare sur l’appareil à une liste intégrée. Il ne nous est jamais transmis.',
+            'Vous pouvez modifier votre choix à tout moment dans les réglages de Karui (option affichée lorsque la loi l’exige), et réinitialiser ou supprimer votre identifiant publicitaire dans les paramètres Android. Politique de confidentialité de Unity : unity.com/legal/game-player-and-app-user-privacy-policy. Celle de Google : policies.google.com/privacy.',
+          ],
+        },
+        {
+          h: 'Autorisations',
+          ul: [
+            'Accès à tous les fichiers : pour gérer vos fichiers et trouver ce qui prend de la place.',
+            'Internet et état du réseau : uniquement pour les publicités et pour acheter ou vérifier Karui Pro.',
+            'Identifiant publicitaire : utilisé par les régies, voir Publicité.',
+            'Facturation Google Play : pour acheter Karui Pro.',
+            'Karui n’accède ni à vos contacts, ni à vos messages, ni à votre position précise, ni à l’appareil photo, ni au micro.',
+          ],
+        },
+        {
+          h: 'Retours et assistance',
+          p: [
+            'Si vous écrivez à contact@galernestudio.com, nous recevons votre adresse e-mail, votre message et, si vous utilisez le bouton de l’application, la version de Karui et celle d’Android. Karui n’ajoute jamais de noms de fichiers. Nous utilisons ces informations uniquement pour vous répondre.',
+          ],
+        },
+        {
+          h: 'Qui traite vos données',
+          p: ['Nous ne vendons pas vos données. Seuls ces acteurs peuvent voir quelque chose :'],
+          ul: [
+            'Google (Google Play) : installation, mises à jour, avis et paiement, selon la politique de confidentialité de Google.',
+            'Unity Technologies (LevelPlay) et ses régies partenaires, dont Google AdMob : publicité et gestion du consentement, dans la version gratuite uniquement.',
+            'Oracle (Oracle Cloud Infrastructure) : hébergement de notre serveur publicitaire, en France.',
+            'Wasabi : stockage des images de nos propres publicités.',
+            'Notre fournisseur d’e-mail : les messages que vous envoyez à contact@galernestudio.com.',
+            'L’application avec laquelle vous choisissez de partager ou d’ouvrir un fichier.',
+          ],
+        },
+        {
+          h: 'Transferts hors de l’UE',
+          p: [
+            'Google, Unity et ses partenaires publicitaires peuvent traiter des données aux États-Unis et dans d’autres pays hors de l’UE, sur la base des clauses contractuelles types de la Commission européenne et, le cas échéant, du cadre de protection des données UE-États-Unis (Data Privacy Framework).',
+          ],
+        },
+        {
+          h: 'Pourquoi nous traitons vos données (bases légales)',
+          ul: [
+            'Publicités personnalisées : votre consentement, que vous pouvez retirer à tout moment.',
+            'Publicités non personnalisées, nos propres publicités, mesure des publicités et lutte contre la fraude : notre intérêt légitime à financer une application gratuite.',
+            'Karui Pro : exécution du contrat, et nos obligations comptables légales.',
+            'Réponse à vos messages : mesures prises à votre demande, ou notre intérêt légitime à assurer l’assistance de l’application.',
+          ],
+        },
+        {
+          h: 'Durées de conservation',
+          ul: [
+            'Empreintes de fichiers et réglages : uniquement sur votre téléphone, jusqu’à ce que vous effaciez les données de l’application ou la désinstalliez. Nous n’en avons aucune copie.',
+            'Fichiers dans la corbeille : 30 jours, puis suppression à l’ouverture suivante de Karui, ou plus tôt si vous videz la corbeille.',
+            'Notre serveur publicitaire : nombre d’affichages et de clics par publicité, sans identifiant. Les adresses IP n’apparaissent que dans des journaux techniques de courte durée, écrasés automatiquement.',
+            'Régies publicitaires : selon leurs propres politiques de confidentialité.',
+            'Commandes Karui Pro : 10 ans pour les pièces comptables, comme l’exige la loi française.',
+            'E-mails d’assistance : jusqu’à 3 ans après notre dernier échange.',
+          ],
+        },
+        {
+          h: 'Supprimer vos données',
+          id: 'delete-data',
+          p: ['Karui n’a pas de compte, il n’y a donc rien à clôturer.'],
+          ul: [
+            'Avant de désinstaller, restaurez les fichiers que vous voulez garder, puis videz la corbeille : ce dossier reste sur le téléphone après la désinstallation de Karui.',
+            'Supprimer les empreintes et les réglages : désinstallez Karui, ou allez dans Paramètres Android > Applications > Karui > Stockage > Effacer les données. Nous n’en gardons aucune copie. Vos autres fichiers ne sont pas touchés.',
+            'E-mails d’assistance : demandez-le-nous à contact@galernestudio.com et nous les supprimerons.',
+          ],
+        },
+        {
+          h: 'Enfants',
+          p: ['Karui ne s’adresse pas aux enfants de moins de 13 ans.'],
+        },
+        rights.fr,
+        changes.fr,
+      ],
+    },
+  },
 };

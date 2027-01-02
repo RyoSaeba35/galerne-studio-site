@@ -91,6 +91,17 @@ form. Emails are written to `.wrangler/tmp/email/` instead of being sent.
 - Terms of service: `https://galernestudio.com/terms/pintsu`
 - Store listing website: `https://galernestudio.com/apps/pintsu`
 
+## Karui
+
+- Play Console > App content > Privacy policy: `https://galernestudio.com/privacy/karui`
+- Data deletion info (Data safety form): `https://galernestudio.com/privacy/karui#delete-data`
+- Terms of service: `https://galernestudio.com/terms/karui` (withdrawal: `#withdrawal`, Karui Pro: `#pro`)
+- Store listing website: `https://galernestudio.com/apps/karui`
+- Data safety: files never leave the phone, but the ad SDKs collect data (device or other IDs, approximate location, app interactions).
+  Declare it from the data disclosure pages of LevelPlay, AdMob and Unity Ads. Do not answer "no data collected".
+- Keep the numbers in `src/data/terms-karui.ts` in sync with the app (price, 30-day trash, 3-day unlock, 3 free groups).
+- When Karui is public on Google Play, uncomment `playUrl` in `src/data/apps.ts` and remove "Coming soon" / "Bientôt" (two places).
+
 ## Adding an app
 
 Add an entry in `src/data/apps.ts` (home page counters update automatically). To give it a page on this site, set `hasPage: true`, add an

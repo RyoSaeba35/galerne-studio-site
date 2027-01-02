@@ -227,6 +227,22 @@ export const apps: AppEntry[] = [
     hasPage: true,
   },
   {
+    slug: 'karui',
+    name: 'Karui',
+    initial: 'K',
+    bg: '#C2411C',
+    fg: '#FFF6E9',
+    kinds: ['android'],
+    // At launch: uncomment playUrl and remove "Coming soon" / "Bientôt" here and in appPages.karui.meta.
+    platform: { en: 'Android · Coming soon', fr: 'Android · Bientôt' },
+    desc: {
+      en: 'File manager and storage cleaner. Find big files, WhatsApp media and lookalike photos, with a trash to change your mind.',
+      fr: 'Gestionnaire de fichiers et nettoyeur de stockage. Trouvez les gros fichiers, les médias WhatsApp et les photos en double, avec une corbeille pour changer d’avis.',
+    },
+    // playUrl: play('com.galernestudio.karui'),
+    hasPage: true,
+  },
+  {
     slug: 'gardien',
     name: 'Gardien',
     initial: 'G',
@@ -289,6 +305,76 @@ export interface AppPageData {
 }
 
 export const appPages: Record<string, AppPageData> = {
+  karui: {
+    tagline: {
+      en: 'Make room on your phone, and stay in control of what goes. Karui finds big files, WhatsApp media and lookalike photos, and lets you check everything before it is deleted.',
+      fr: 'Faites de la place sur votre téléphone en gardant la main. Karui trouve les gros fichiers, les médias WhatsApp et les photos qui se ressemblent, et vous laisse tout vérifier avant de supprimer.',
+    },
+    meta: { en: 'Coming soon · Free with ads · Pro €4.99 once · Android', fr: 'Bientôt · Gratuit avec pub · Pro 4,99 € une fois · Android' },
+    iconBg: '#F0603A',
+    iconFg: '#FFF6E9',
+    category: 'UtilitiesApplication',
+    languages: ['en', 'fr'],
+    screenshots: [],
+    supportHint: {
+      en: 'A file you can’t find, a wrong match, or a messaging app that is missing? Write to us.',
+      fr: 'Un fichier introuvable, une mauvaise correspondance, ou une messagerie qui manque ? Écrivez-nous.',
+    },
+    privacyBlurb: {
+      en: 'Karui needs access to your files to manage them, but your files, their names and your photos never leave your phone. The free version shows ads, personalised only if you agree, and Karui Pro removes them. Read exactly what Karui does with your data.',
+      fr: 'Karui a besoin d’accéder à vos fichiers pour les gérer, mais vos fichiers, leurs noms et vos photos ne quittent jamais votre téléphone. La version gratuite affiche des publicités, personnalisées seulement si vous l’acceptez, et Karui Pro les supprime. Découvrez précisément ce que Karui fait de vos données.',
+    },
+    features: [
+      {
+        icon: 'book',
+        title: { en: 'A real file manager', fr: 'Un vrai gestionnaire de fichiers' },
+        body: {
+          en: 'Browse your phone and SD card, search, sort, move, copy, rename and share. Big files are listed first when you need space.',
+          fr: 'Parcourez votre téléphone et votre carte SD, recherchez, triez, déplacez, copiez, renommez et partagez. Les plus gros fichiers d’abord quand il faut de la place.',
+        },
+      },
+      {
+        icon: 'cards',
+        title: { en: 'Duplicates and lookalikes', fr: 'Doublons et photos similaires' },
+        body: {
+          en: 'Karui finds identical files, and photos or videos that look the same, such as your original and the compressed copy WhatsApp keeps.',
+          fr: 'Karui trouve les fichiers identiques, et les photos ou vidéos qui se ressemblent, comme votre original et la copie compressée que garde WhatsApp.',
+        },
+      },
+      {
+        icon: 'share',
+        title: { en: 'Messaging apps, sorted', fr: 'Les messageries, triées' },
+        body: {
+          en: 'See what WhatsApp, Telegram and others left in your shared folders, largest first. Chat databases and backups are never touched.',
+          fr: 'Voyez ce que WhatsApp, Telegram et d’autres ont laissé dans vos dossiers partagés, du plus gros au plus petit. Les bases de données et sauvegardes de conversations ne sont jamais touchées.',
+        },
+      },
+      {
+        icon: 'clock',
+        title: { en: '30 days to change your mind', fr: '30 jours pour changer d’avis' },
+        body: {
+          en: 'Karui always asks before deleting, then keeps files in a trash for 30 days. Restoring is always free.',
+          fr: 'Karui demande toujours avant de supprimer, puis garde les fichiers 30 jours dans une corbeille. Restaurer est toujours gratuit.',
+        },
+      },
+      {
+        icon: 'lock',
+        title: { en: 'Your files stay yours', fr: 'Vos fichiers restent chez vous' },
+        body: {
+          en: 'No account. Everything is scanned and compared on your phone, and no file or file name is ever uploaded.',
+          fr: 'Pas de compte. Tout est analysé et comparé sur votre téléphone, et aucun fichier ni nom de fichier n’est envoyé.',
+        },
+      },
+      {
+        icon: 'sparkle',
+        title: { en: 'Pro, paid once', fr: 'Pro, payé une seule fois' },
+        body: {
+          en: 'No ads, every group of similar photos, and all extra copies selected in one tap. Or watch a short video to unlock the cleaning tools for 3 days.',
+          fr: 'Aucune pub, tous les groupes de photos similaires, et toutes les copies en trop sélectionnées en un geste. Ou regardez une courte vidéo pour débloquer les outils de nettoyage pendant 3 jours.',
+        },
+      },
+    ],
+  },
   pintsu: {
     tagline: {
       en: 'Turn your photos into clean, balanced collages in seconds. Pick up to 12 photos, drag the lines to resize, tap a photo to edit it.',
