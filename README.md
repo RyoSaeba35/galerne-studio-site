@@ -84,10 +84,11 @@ form. Emails are written to `.wrangler/tmp/email/` instead of being sent.
 
 - App Store Connect: privacy policy `https://galernestudio.com/privacy/pintsu`, support URL `https://galernestudio.com/apps/pintsu`,
   marketing URL `https://galernestudio.com/apps/pintsu`. These are the defaults in Pintsu's `asc_localize.py`.
-- App Store Connect > App Privacy: Data Not Collected.
+- App Store Connect > App Privacy: photos stay on the device, but the ad SDKs collect data (identifiers, approximate location, usage data).
+  Declare it from the disclosure pages of LevelPlay, AdMob and Unity Ads. Do not answer "Data Not Collected".
 - Play Console > App content > Privacy policy: `https://galernestudio.com/privacy/pintsu`
 - Data deletion info (Data safety form): `https://galernestudio.com/privacy/pintsu#delete-data`
-- Data safety: no data collected, no data shared (everything stays on the device).
+- Data safety: same as above. Do not answer "no data collected".
 - Terms of service: `https://galernestudio.com/terms/pintsu`
 - Store listing website: `https://galernestudio.com/apps/pintsu`
 
