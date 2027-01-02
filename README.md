@@ -102,6 +102,17 @@ form. Emails are written to `.wrangler/tmp/email/` instead of being sent.
 - Keep the numbers in `src/data/terms-karui.ts` in sync with the app (price, 30-day trash, 3-day unlock, 3 free groups).
 - When Karui is public on Google Play, uncomment `playUrl` in `src/data/apps.ts` and remove "Coming soon" / "Bientôt" (two places).
 
+## Ippo
+
+- Play Console > App content > Privacy policy: `https://galernestudio.com/privacy/ippo` (also opened from the app).
+- App Store Connect: privacy policy `https://galernestudio.com/privacy/ippo`, support and marketing URL `https://galernestudio.com/apps/ippo`.
+- Data deletion info (Data safety form): `https://galernestudio.com/privacy/ippo#delete-data`
+- Terms of service: `https://galernestudio.com/terms/ippo` (withdrawal: `#withdrawal`, Ippo Premium: `#premium`)
+- Data safety and App Privacy: notes and progress never leave the phone, but the ad SDKs collect data (device or other IDs, approximate location,
+  app interactions). Declare it from the data disclosure pages of LevelPlay, AdMob and Unity Ads. Do not answer "no data collected".
+- Keep `src/data/terms-ippo.ts` in sync with the app (what a video unlocks, what Premium includes).
+- When Ippo is public, uncomment `playUrl` and `appStoreUrl` in `src/data/apps.ts` and remove "Coming soon" / "Bientôt" (two places).
+
 ## Adding an app
 
 Add an entry in `src/data/apps.ts` (home page counters update automatically). To give it a page on this site, set `hasPage: true`, add an

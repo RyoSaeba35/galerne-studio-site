@@ -5,6 +5,7 @@ import { souffleTerms } from './terms-souffle';
 import { plumeTerms } from './terms-plume';
 import { hashiTerms } from './terms-hashi';
 import { karuiTerms } from './terms-karui';
+import { ippoTerms } from './terms-ippo';
 
 /**
  * Terms of use for the apps that have a page on galernestudio.com.
@@ -41,6 +42,8 @@ export const termsApps: Record<string, AppTerms> = {
   pintsu: { name: 'Pintsu', updated: '2026-12-16', ads: true, appStore: true },
   // Karui deletes files and has a one-time purchase: its own text, in terms-karui.ts.
   karui: { name: 'Karui', updated: '2027-01-02', ads: true, minAge: 13 },
+  // Ippo has video unlocks and a one-time purchase on two stores: its own text, in terms-ippo.ts.
+  ippo: { name: 'Ippo', updated: '2027-01-02', ads: true, minAge: 13, appStore: true },
 };
 
 const p = publisher;
@@ -50,6 +53,7 @@ export function termsFor(slug: string, lang: Lang): Section[] {
   if (slug === 'plume') return plumeTerms(lang);
   if (slug === 'hashi') return hashiTerms(lang);
   if (slug === 'karui') return karuiTerms(lang);
+  if (slug === 'ippo') return ippoTerms(lang);
   const app = termsApps[slug];
   const n = app.name;
   const ios = !!app.appStore;

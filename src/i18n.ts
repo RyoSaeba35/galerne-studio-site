@@ -20,6 +20,9 @@ export function localePath(lang: Lang, path: string): string {
   return lang === 'fr' ? `/fr${clean}` || '/fr' : clean || '/';
 }
 
+/** French “de”, or “d’” before a vowel (d’Ippo). */
+const de = (name: string) => (/^[aeiouyéèêà]/i.test(name) ? `d’${name}` : `de ${name}`);
+
 export const t = {
   en: {
     metaDesc: 'Galerne Studio is an independent software studio in Lyon, France, building focused apps for Android, iOS and Windows.',
@@ -127,7 +130,7 @@ export const t = {
       website: 'Site web',
       play: 'Google Play',
       appStore: 'App Store',
-      opensIn: (name: string) => `Site web de ${name}`,
+      opensIn: (name: string) => `Site web ${de(name)}`,
       showAll: (n: number) => `Afficher ${n} de plus`,
       showLess: 'Afficher moins',
     },
@@ -185,9 +188,9 @@ export const t = {
       title: 'Politiques de confidentialité',
       intro: 'Chaque application Galerne Studio a sa propre politique de confidentialité. Les applis qui ont leur propre site la publient sur celui-ci.',
       updated: 'Dernière mise à jour',
-      policyFor: (name: string) => `Politique de confidentialité de ${name}`,
+      policyFor: (name: string) => `Politique de confidentialité ${de(name)}`,
     },
-    terms: { termsFor: (name: string) => `Conditions d’utilisation de ${name}` },
+    terms: { termsFor: (name: string) => `Conditions d’utilisation ${de(name)}` },
     legal: { title: 'Mentions légales' },
     notFound: { title: 'Page introuvable', body: 'Cette page n’existe pas ou a été déplacée.', back: 'Retour à l’accueil' },
   },

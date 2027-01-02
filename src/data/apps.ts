@@ -243,6 +243,23 @@ export const apps: AppEntry[] = [
     hasPage: true,
   },
   {
+    slug: 'ippo',
+    name: 'Ippo',
+    initial: 'I',
+    bg: '#B33A28',
+    fg: '#F7F4EA',
+    kinds: ['android', 'ios'],
+    // At launch: uncomment the store links and remove "Coming soon" / "Bientôt" here and in appPages.ippo.meta.
+    platform: { en: 'Android · iOS · Coming soon', fr: 'Android · iOS · Bientôt' },
+    desc: {
+      en: 'One 2-minute action a day, drawn from a Japanese principle such as kaizen or wabi-sabi. Pick a goal and take one small step.',
+      fr: 'Un geste de 2 minutes par jour, tiré d’un principe japonais comme le kaizen ou le wabi-sabi. Choisissez un objectif et faites un petit pas.',
+    },
+    // playUrl: play('com.galernestudio.ippo'),
+    // appStoreUrl: appStore('APPLE_ID'),
+    hasPage: true,
+  },
+  {
     slug: 'gardien',
     name: 'Gardien',
     initial: 'G',
@@ -305,6 +322,76 @@ export interface AppPageData {
 }
 
 export const appPages: Record<string, AppPageData> = {
+  ippo: {
+    tagline: {
+      en: 'Ippo means “one step” in Japanese. Each day, one 2-minute action drawn from a Japanese principle, to feel calmer, keep a habit or spend better.',
+      fr: 'Ippo veut dire « un pas » en japonais. Chaque jour, un geste de 2 minutes tiré d’un principe japonais, pour trouver du calme, tenir une habitude ou mieux dépenser.',
+    },
+    meta: { en: 'Coming soon · Free with ads · Premium paid once · Android · iOS · 12 languages', fr: 'Bientôt · Gratuit avec pub · Premium en un seul achat · Android · iOS · 12 langues' },
+    iconBg: '#B33A28',
+    iconFg: '#F7F4EA',
+    category: 'LifestyleApplication',
+    languages: ['en', 'fr', 'es', 'pt-BR', 'zh-Hans', 'ja', 'ko', 'vi', 'th', 'hi', 'ar', 'bn'],
+    screenshots: [],
+    supportHint: {
+      en: 'A reminder that doesn’t arrive, an odd translation, or a principle you would like to see? Write to us.',
+      fr: 'Un rappel qui n’arrive pas, une traduction étrange, ou un principe que vous aimeriez voir ? Écrivez-nous.',
+    },
+    privacyBlurb: {
+      en: 'No account, and your goal, notes and progress never leave your phone unless you back it up. The free version shows ads, personalised only if you agree, and Ippo Premium removes them. Read exactly what Ippo does with your data.',
+      fr: 'Pas de compte, et votre objectif, vos notes et votre progression ne quittent jamais votre téléphone, sauf si vous le sauvegardez. La version gratuite affiche des publicités, personnalisées seulement si vous l’acceptez, et Ippo Premium les supprime. Découvrez précisément ce qu’Ippo fait de vos données.',
+    },
+    features: [
+      {
+        icon: 'clock',
+        title: { en: 'Two minutes a day', fr: 'Deux minutes par jour' },
+        body: {
+          en: 'Choose calm, discipline, money, tidiness or relationships. Ippo gives you one small action a day, and adjusts it if it was too hard or too easy.',
+          fr: 'Choisissez calme, discipline, argent, rangement ou relations. Ippo vous donne un petit geste par jour, et l’adapte s’il était trop dur ou trop facile.',
+        },
+      },
+      {
+        icon: 'book',
+        title: { en: 'Principles with their real story', fr: 'Des principes et leur vraie histoire' },
+        body: {
+          en: 'Kaizen, kakeibo, danshari, omoiyari… Eleven principles, each with its origin explained and seven actions written for the app.',
+          fr: 'Kaizen, kakeibo, danshari, omoiyari… Onze principes, chacun avec son origine expliquée et sept gestes écrits pour l’application.',
+        },
+      },
+      {
+        icon: 'hint',
+        title: { en: 'Write it to remember it', fr: 'Écrire pour s’en souvenir' },
+        body: {
+          en: 'Some actions invite you to write a line: the habit you choose, the person you thank. Ippo shows it again when you need it.',
+          fr: 'Certains gestes invitent à écrire une ligne : l’habitude choisie, la personne à remercier. Ippo vous la remontre au bon moment.',
+        },
+      },
+      {
+        icon: 'trophy',
+        title: { en: 'Progress without pressure', fr: 'Progresser sans pression' },
+        body: {
+          en: 'Points, levels and a daily streak open new principles and themes. One rest day a week never breaks your streak.',
+          fr: 'Des points, des niveaux et une série ouvrent de nouveaux principes et thèmes. Un jour de repos par semaine ne casse jamais votre série.',
+        },
+      },
+      {
+        icon: 'lock',
+        title: { en: 'Your notes stay yours', fr: 'Vos notes restent chez vous' },
+        body: {
+          en: 'No account. Your goal, notes and progress stay on your phone, and reminders work without any server.',
+          fr: 'Pas de compte. Votre objectif, vos notes et votre progression restent sur votre téléphone, et les rappels fonctionnent sans serveur.',
+        },
+      },
+      {
+        icon: 'sparkle',
+        title: { en: 'Premium, paid once', fr: 'Premium, payé une seule fois' },
+        body: {
+          en: 'No ads, every principle and every theme. Or stay free and watch a short video when you want to open something early.',
+          fr: 'Aucune pub, tous les principes et tous les thèmes. Ou restez en gratuit et regardez une courte vidéo pour ouvrir un contenu en avance.',
+        },
+      },
+    ],
+  },
   karui: {
     tagline: {
       en: 'Make room on your phone, and stay in control of what goes. Karui finds big files, WhatsApp media and lookalike photos, and lets you check everything before it is deleted.',

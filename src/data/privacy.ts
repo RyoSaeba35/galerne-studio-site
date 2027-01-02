@@ -1611,6 +1611,243 @@ export const policies: Record<string, Policy> = {
       ],
     },
   },
+  ippo: {
+    updated: '2027-01-02',
+    sections: {
+      en: [
+        controller.en,
+        {
+          h: 'In short',
+          ul: [
+            'No account. Your goal, notes, progress and settings stay on your phone and are never sent to us.',
+            'No analytics.',
+            'The free version shows ads, which use the internet (see Advertising). Ippo Premium, a one-time purchase, removes them.',
+          ],
+        },
+        {
+          h: 'What Ippo stores on your phone',
+          id: 'notes',
+          p: [
+            'In the app’s private storage: the goal you chose, the actions you did, your evening reviews, the notes you write, your points, streak and unlocked content, your reminder times, theme and language, and whether you own Ippo Premium.',
+            'You are free to write what you like in your notes, or nothing at all. We cannot read them, and they are never given to the ad networks.',
+            'This data may be included in your Google device backup on Android, or in your iCloud or computer backups on iPhone, if you have turned those on. These backups are made by Google or Apple under your account; we have no access to them.',
+          ],
+        },
+        {
+          h: 'Reminders',
+          p: [
+            'Reminders are off until you turn them on. They are scheduled by your phone itself: no server of ours is involved. You can change the times or turn them off in the app, or block notifications in your phone’s settings.',
+          ],
+        },
+        {
+          h: 'Ippo Premium and tips',
+          p: [
+            'Ippo Premium, and tips where offered, are bought through Google Play on Android and the App Store on iPhone. The store handles the payment under its own privacy policy, and we never see your payment details. The app asks the store, on your phone, whether you own Premium; we run no server for this.',
+            'For refunds and accounting, Google Play gives us an order record for each purchase (order number, product, date, price, country, status), and Apple gives us sales reports (product, date, price, country).',
+            'Once the app knows you own Ippo Premium, it no longer starts the advertising services: no ads, no consent form and no use of your advertising ID.',
+          ],
+        },
+        {
+          h: 'Advertising',
+          id: 'ads',
+          p: [
+            'The free version shows a banner at the bottom of the screen and, only if you choose to watch one, a video that unlocks content. Ads come from two sources: Unity LevelPlay, an ad mediation service operated by Unity Technologies that selects ads from several advertising networks (including Google AdMob, Unity Ads and ironSource Ads), and Galerne Studio’s own ad server, which promotes our apps and partner offers. Ippo never gives them your goal, notes or progress.',
+            'In the European Economic Area, the United Kingdom and Switzerland, a consent form from Google lets you choose whether ads can be personalised. It appears after you choose your first goal. With your consent, LevelPlay and its partner networks may use your device’s advertising ID, your IP address, approximate location derived from it, device information and your interactions with ads to personalise ads and measure their performance. Without consent, ads are not personalised, and limited data is still used for frequency capping, fraud prevention and aggregated reporting.',
+            'On iPhone, Ippo may show Apple’s “Allow Ippo to track your activity” prompt once, after the consent form. If you allow it, the advertising identifier (IDFA) is shared with LevelPlay and its partner networks to personalise ads and measure them across apps and websites of other companies. If you ask Ippo not to track, the IDFA is not available and ads are not personalised with it. You can change this at any time in Settings > Privacy & Security > Tracking.',
+            'Our own ad server receives the app name and ad placement with each request, and sees your IP address as part of the network connection. It counts impressions and clicks per ad and does not build a profile of you. Ad images are downloaded from our storage provider.',
+            'To recognise our own test devices, the app reads your advertising ID on Android, or the vendor identifier that iOS gives to our apps on iPhone, and compares it on the device with a built-in list. It is never sent to us.',
+            'You can change your consent choice at any time in Ippo > Settings > Personalised ads (shown where the law requires it). On Android you can reset or delete your advertising ID in your device settings. Unity’s privacy policy: unity.com/legal/game-player-and-app-user-privacy-policy. Google’s: policies.google.com/privacy.',
+          ],
+        },
+        {
+          h: 'Permissions',
+          ul: [
+            'Notifications: only for your reminders, if you turn them on.',
+            'Start at boot (Android): to keep your reminders after the phone restarts.',
+            'Internet and network state: for ads and for store purchases.',
+            'Advertising ID (Android) and tracking (iPhone): used by the ad networks, see Advertising.',
+            'Ippo does not access your contacts, photos, precise location, camera or microphone.',
+          ],
+        },
+        {
+          h: 'Sharing, rating and support',
+          p: [
+            'When you share Ippo, the app only hands a short text and a link to the app you choose. Ratings are handled by Google Play or the App Store, under their own privacy policies.',
+            'If you write to us, we receive your email address, your message and, when you use the button in the app, the version of Ippo. We use this only to answer you.',
+          ],
+        },
+        {
+          h: 'Who processes your data',
+          p: ['We do not sell your data. Only these parties can see anything:'],
+          ul: [
+            'Google (Google Play) on Android and Apple (App Store) on iPhone: installation, updates, reviews and payments, under their own privacy policies.',
+            'Unity Technologies (LevelPlay) and its partner networks, including Google AdMob: advertising, in the free version only. Google also provides the consent form.',
+            'Oracle (Oracle Cloud Infrastructure): hosting of our ad server, in France.',
+            'Wasabi: storage of our own ad images.',
+            'Our email provider: messages you send us.',
+          ],
+        },
+        {
+          h: 'Transfers outside the EU',
+          p: [
+            'Google, Apple, Unity and its advertising partners may process data in the United States and other countries outside the EU, under the European Commission’s standard contractual clauses and, where applicable, the EU-U.S. Data Privacy Framework.',
+          ],
+        },
+        {
+          h: 'Why we process your data (legal bases)',
+          ul: [
+            'Personalised ads: your consent, which you can withdraw at any time.',
+            'Non-personalised ads, our own ads, ad measurement and fraud prevention: our legitimate interest in funding a free app.',
+            'Ippo Premium and tips: performance of the contract, and our legal accounting obligations.',
+            'Answering your messages: steps you asked us to take, or our legitimate interest in supporting the app.',
+          ],
+        },
+        {
+          h: 'How long we keep it',
+          ul: [
+            'Notes, progress and settings: on your phone only, until you delete them or uninstall the app. We have no copy.',
+            'Our ad server: counts of impressions and clicks per ad, with no identifier. IP addresses appear only in short-lived technical logs, automatically overwritten.',
+            'Ad networks: according to their own privacy policies.',
+            'Orders: 10 years for accounting records, as French law requires.',
+            'Support emails: up to 3 years after our last exchange.',
+          ],
+        },
+        {
+          h: 'Delete your data',
+          id: 'delete-data',
+          p: ['Ippo has no account, so there is nothing to close.'],
+          ul: [
+            'Delete one note: in Ippo, open your notes and tap the delete button next to it.',
+            'Delete everything on Android: uninstall Ippo, or go to Settings > Apps > Ippo > Storage > Clear data.',
+            'Delete everything on iPhone: touch and hold the Ippo icon > Remove App > Delete App. Copies in your iCloud backups go as Apple replaces old backups, or delete them in Settings > [your name] > iCloud.',
+            'Support emails: ask us at contact@galernestudio.com and we will delete them.',
+          ],
+        },
+        {
+          h: 'Children',
+          p: ['Ippo is not directed at children under 13.'],
+        },
+        rights.en,
+        changes.en,
+      ],
+      fr: [
+        controller.fr,
+        {
+          h: 'En bref',
+          ul: [
+            'Pas de compte. Votre objectif, vos notes, votre progression et vos réglages restent sur votre téléphone et ne nous sont jamais envoyés.',
+            'Pas de statistiques d’usage.',
+            'La version gratuite affiche des publicités, qui utilisent internet (voir Publicité). Ippo Premium, un achat unique, les supprime.',
+          ],
+        },
+        {
+          h: 'Ce qu’Ippo enregistre sur votre téléphone',
+          id: 'notes',
+          p: [
+            'Dans le stockage privé de l’application : l’objectif choisi, les gestes faits, vos bilans du soir, les notes que vous écrivez, vos points, votre série et les contenus débloqués, les heures de vos rappels, le thème et la langue, et le fait que vous possédez ou non Ippo Premium.',
+            'Vous êtes libre d’écrire ce que vous voulez dans vos notes, ou de ne rien écrire. Nous ne pouvons pas les lire, et elles ne sont jamais transmises aux régies publicitaires.',
+            'Ces données peuvent être incluses dans la sauvegarde Google de l’appareil sur Android, ou dans vos sauvegardes iCloud ou sur ordinateur sur iPhone, si vous les avez activées. Ces sauvegardes sont réalisées par Google ou Apple sous votre compte ; nous n’y avons pas accès.',
+          ],
+        },
+        {
+          h: 'Rappels',
+          p: [
+            'Les rappels sont désactivés tant que vous ne les activez pas. C’est votre téléphone qui les programme, sans passer par un serveur. Vous pouvez changer les heures ou les désactiver dans l’application, ou bloquer les notifications dans les réglages du téléphone.',
+          ],
+        },
+        {
+          h: 'Ippo Premium et pourboires',
+          p: [
+            'Ippo Premium, et les pourboires lorsqu’ils sont proposés, s’achètent via Google Play sur Android et l’App Store sur iPhone. La boutique traite le paiement selon sa propre politique de confidentialité, et nous ne voyons jamais vos coordonnées bancaires. L’application lui demande, sur votre téléphone, si vous possédez Premium ; nous n’utilisons aucun serveur pour cela.',
+            'Pour les remboursements et la comptabilité, Google Play nous fournit un relevé de chaque commande (numéro de commande, produit, date, prix, pays, état), et Apple des rapports de ventes (produit, date, prix, pays).',
+            'Une fois que l’application sait que vous possédez Ippo Premium, elle ne démarre plus les services publicitaires : pas de publicité, pas de formulaire de consentement et aucune utilisation de votre identifiant publicitaire.',
+          ],
+        },
+        {
+          h: 'Publicité',
+          id: 'ads',
+          p: [
+            'La version gratuite affiche une bannière en bas de l’écran et, seulement si vous choisissez d’en regarder une, une vidéo qui débloque du contenu. Les publicités proviennent de deux sources : Unity LevelPlay, un service de médiation publicitaire exploité par Unity Technologies qui sélectionne des annonces auprès de plusieurs régies (dont Google AdMob, Unity Ads et ironSource Ads), et le serveur publicitaire de Galerne Studio, qui fait la promotion de nos applications et d’offres partenaires. Ippo ne leur transmet jamais votre objectif, vos notes ni votre progression.',
+            'Dans l’Espace économique européen, au Royaume-Uni et en Suisse, un formulaire de consentement de Google vous permet de choisir si les publicités peuvent être personnalisées. Il s’affiche après le choix de votre premier objectif. Avec votre consentement, LevelPlay et ses régies partenaires peuvent utiliser l’identifiant publicitaire de votre appareil, votre adresse IP, la localisation approximative qui en découle, des informations sur l’appareil et vos interactions avec les publicités pour les personnaliser et en mesurer les performances. Sans consentement, les publicités ne sont pas personnalisées, et des données limitées restent utilisées pour plafonner leur fréquence, lutter contre la fraude et produire des statistiques agrégées.',
+            'Sur iPhone, Ippo peut afficher une fois la demande d’Apple « Autoriser Ippo à suivre votre activité », après le formulaire de consentement. Si vous l’autorisez, l’identifiant publicitaire (IDFA) est partagé avec LevelPlay et ses régies partenaires pour personnaliser les publicités et les mesurer dans les applications et sites d’autres entreprises. Si vous demandez à Ippo de ne pas vous suivre, l’IDFA n’est pas accessible et les publicités ne sont pas personnalisées avec lui. Vous pouvez changer ce choix à tout moment dans Réglages > Confidentialité et sécurité > Suivi.',
+            'Notre propre serveur publicitaire reçoit, à chaque requête, le nom de l’application et l’emplacement publicitaire, et voit votre adresse IP du fait de la connexion réseau. Il compte les affichages et les clics par publicité et ne constitue aucun profil vous concernant. Les images publicitaires sont téléchargées depuis notre prestataire de stockage.',
+            'Pour reconnaître nos propres appareils de test, l’application lit votre identifiant publicitaire sur Android, ou l’identifiant fournisseur qu’iOS attribue à nos applications sur iPhone, et le compare sur l’appareil à une liste intégrée. Il ne nous est jamais transmis.',
+            'Vous pouvez modifier votre choix à tout moment dans Ippo > Réglages > Publicité personnalisée (affiché lorsque la loi l’exige). Sur Android, vous pouvez réinitialiser ou supprimer votre identifiant publicitaire dans les réglages de l’appareil. Politique de confidentialité de Unity : unity.com/legal/game-player-and-app-user-privacy-policy. Celle de Google : policies.google.com/privacy.',
+          ],
+        },
+        {
+          h: 'Autorisations',
+          ul: [
+            'Notifications : uniquement pour vos rappels, si vous les activez.',
+            'Lancement au démarrage (Android) : pour garder vos rappels après un redémarrage du téléphone.',
+            'Internet et état du réseau : pour les publicités et les achats via la boutique.',
+            'Identifiant publicitaire (Android) et suivi (iPhone) : utilisés par les régies, voir Publicité.',
+            'Ippo n’accède ni à vos contacts, ni à vos photos, ni à votre position précise, ni à l’appareil photo, ni au micro.',
+          ],
+        },
+        {
+          h: 'Partage, avis et assistance',
+          p: [
+            'Quand vous partagez Ippo, l’application transmet seulement un court texte et un lien à l’application que vous choisissez. Les avis sont gérés par Google Play ou l’App Store, selon leurs propres politiques de confidentialité.',
+            'Si vous nous écrivez, nous recevons votre adresse e-mail, votre message et, si vous utilisez le bouton de l’application, la version d’Ippo. Nous utilisons ces informations uniquement pour vous répondre.',
+          ],
+        },
+        {
+          h: 'Qui traite vos données',
+          p: ['Nous ne vendons pas vos données. Seuls ces acteurs peuvent voir quelque chose :'],
+          ul: [
+            'Google (Google Play) sur Android et Apple (App Store) sur iPhone : installation, mises à jour, avis et paiements, selon leurs propres politiques de confidentialité.',
+            'Unity Technologies (LevelPlay) et ses régies partenaires, dont Google AdMob : publicité, dans la version gratuite uniquement. Google fournit aussi le formulaire de consentement.',
+            'Oracle (Oracle Cloud Infrastructure) : hébergement de notre serveur publicitaire, en France.',
+            'Wasabi : stockage des images de nos propres publicités.',
+            'Notre fournisseur d’e-mail : les messages que vous nous envoyez.',
+          ],
+        },
+        {
+          h: 'Transferts hors de l’UE',
+          p: [
+            'Google, Apple, Unity et ses partenaires publicitaires peuvent traiter des données aux États-Unis et dans d’autres pays hors de l’UE, sur la base des clauses contractuelles types de la Commission européenne et, le cas échéant, du cadre de protection des données UE-États-Unis (Data Privacy Framework).',
+          ],
+        },
+        {
+          h: 'Pourquoi nous traitons vos données (bases légales)',
+          ul: [
+            'Publicités personnalisées : votre consentement, que vous pouvez retirer à tout moment.',
+            'Publicités non personnalisées, nos propres publicités, mesure des publicités et lutte contre la fraude : notre intérêt légitime à financer une application gratuite.',
+            'Ippo Premium et pourboires : exécution du contrat, et nos obligations comptables légales.',
+            'Réponse à vos messages : mesures prises à votre demande, ou notre intérêt légitime à assurer l’assistance de l’application.',
+          ],
+        },
+        {
+          h: 'Durées de conservation',
+          ul: [
+            'Notes, progression et réglages : uniquement sur votre téléphone, jusqu’à ce que vous les supprimiez ou désinstalliez l’application. Nous n’en avons aucune copie.',
+            'Notre serveur publicitaire : nombre d’affichages et de clics par publicité, sans identifiant. Les adresses IP n’apparaissent que dans des journaux techniques de courte durée, écrasés automatiquement.',
+            'Régies publicitaires : selon leurs propres politiques de confidentialité.',
+            'Commandes : 10 ans pour les pièces comptables, comme l’exige la loi française.',
+            'E-mails d’assistance : jusqu’à 3 ans après notre dernier échange.',
+          ],
+        },
+        {
+          h: 'Supprimer vos données',
+          id: 'delete-data',
+          p: ['Ippo n’a pas de compte, il n’y a donc rien à clôturer.'],
+          ul: [
+            'Supprimer une note : dans Ippo, ouvrez vos notes et touchez le bouton de suppression à côté.',
+            'Tout supprimer sur Android : désinstallez Ippo, ou allez dans Paramètres > Applications > Ippo > Stockage > Effacer les données.',
+            'Tout supprimer sur iPhone : maintenez l’icône d’Ippo > Supprimer l’app > Supprimer l’app. Les copies dans vos sauvegardes iCloud disparaissent quand Apple remplace les anciennes sauvegardes, ou supprimez-les dans Réglages > [votre nom] > iCloud.',
+            'E-mails d’assistance : demandez-le-nous à contact@galernestudio.com et nous les supprimerons.',
+          ],
+        },
+        {
+          h: 'Enfants',
+          p: ['Ippo ne s’adresse pas aux enfants de moins de 13 ans.'],
+        },
+        rights.fr,
+        changes.fr,
+      ],
+    },
+  },
   karui: {
     updated: '2027-01-02',
     sections: {
